@@ -12,12 +12,14 @@ import fr.univamu.iut.santavillage.simulation.Difficulty;
 import fr.univamu.iut.santavillage.simulation.SantaVillageGame;
 import fr.univamu.iut.santavillage.ui.console.ConsoleIO;
 import fr.univamu.iut.santavillage.ui.console.ConsoleUI;
+import fr.univamu.iut.santavillage.ui.gui.GuiLauncher;
 
 /**
  * Point d'entrée de l'application « Village du Père Noël ».
  *
  * <p>Options de la ligne de commande :</p>
  * <ul>
+ *   <li>{@code --gui} : interface graphique Swing (console par défaut) ;</li>
  *   <li>{@code --difficulty=easy|normal|hard} : difficulté (demandée sinon) ;</li>
  *   <li>{@code --seed=N} : graine aléatoire, pour rejouer une partie à l'identique.</li>
  * </ul>
@@ -39,10 +41,11 @@ public final class App {
     /**
      * Options de lancement.
      *
+     * @param gui        {@code true} pour l'interface graphique
      * @param difficulty difficulté choisie, si elle est fournie
      * @param seed       graine aléatoire
      */
-    record Options(Optional<Difficulty> difficulty, long seed) {
+    record Options(boolean gui, Optional<Difficulty> difficulty, long seed) {
 
         /**
          * Analyse les arguments de la ligne de commande.
@@ -52,10 +55,13 @@ public final class App {
          * @throws IllegalArgumentException si un argument est invalide
          */
         static Options parse(String[] args) {
+            boolean gui = false;
             Optional<Difficulty> difficulty = Optional.empty();
             long seed = System.nanoTime();
             for (String arg : args) {
-                if (arg.startsWith("--difficulty=")) {
+                if (arg.equals("--gui")) {
+                    gui = true;
+                } else if (arg.startsWith("--difficulty=")) {
                     String value = arg.substring("--difficulty=".length()).toUpperCase();
                     difficulty = Optional.of(Arrays.stream(Difficulty.values())
                             .filter(level -> level.name().equals(value)).findFirst()
@@ -66,12 +72,12 @@ public final class App {
                     throw new IllegalArgumentException("Option inconnue : " + arg);
                 }
             }
-            return new Options(difficulty, seed);
+            return new Options(gui, difficulty, seed);
         }
     }
 
     /**
-     * Lance l'application en mode console.
+     * Lance l'application (console ou interface graphique).
      *
      * @param args arguments de la ligne de commande
      */
@@ -82,7 +88,11 @@ public final class App {
             options = Options.parse(args);
         } catch (IllegalArgumentException e) {
             out.println(e.getMessage());
-            out.println("Usage : java -jar pere-noel.jar [--difficulty=easy|normal|hard] [--seed=N]");
+            out.println("Usage : java -jar pere-noel.jar [--gui] [--difficulty=easy|normal|hard] [--seed=N]");
+            return;
+        }
+        if (options.gui()) {
+            GuiLauncher.launch(options.difficulty(), options.seed());
             return;
         }
         ConsoleIO io = new ConsoleIO(new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8)), out);

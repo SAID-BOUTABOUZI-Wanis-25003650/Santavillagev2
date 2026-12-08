@@ -1,0 +1,86 @@
+package fr.univamu.iut.santavillage.ui.gui;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.swing.table.AbstractTableModel;
+
+import fr.univamu.iut.santavillage.model.resident.Resident;
+
+/**
+ * Modèle de tableau affichant les personnages d'un bâtiment (adaptateur
+ * entre le modèle métier et le composant Swing {@code JTable}).
+ *
+ * @author DAMEZ Jean
+ * @author Wanis Said Boutabouzi
+ * @author Tasnim
+ */
+public class ResidentTableModel extends AbstractTableModel {
+
+    private static final long serialVersionUID = 1L;
+
+    private static final String[] COLUMNS = {
+        "N°", "Nom", "Espèce", "Sexe", "Âge", "Faim", "Fatigue", "Magie", "Activité"
+    };
+
+    private final transient List<Resident> residents = new ArrayList<>();
+
+    /**
+     * Remplace les personnages affichés.
+     *
+     * @param newResidents personnages à afficher
+     */
+    public void setResidents(List<? extends Resident> newResidents) {
+        residents.clear();
+        residents.addAll(newResidents);
+        fireTableDataChanged();
+    }
+
+    /**
+     * @param row ligne du tableau
+     * @return le personnage affiché sur cette ligne
+     */
+    public Resident getResidentAt(int row) {
+        return residents.get(row);
+    }
+
+    @Override
+    public int getRowCount() {
+        return residents.size();
+    }
+
+    @Override
+    public int getColumnCount() {
+        return COLUMNS.length;
+    }
+
+    @Override
+    public String getColumnName(int column) {
+        return COLUMNS[column];
+    }
+
+    @Override
+    public Class<?> getColumnClass(int column) {
+        return switch (column) {
+            case 0, 4, 5, 6, 7 -> Integer.class;
+            default -> String.class;
+        };
+    }
+
+    @Override
+    public Object getValueAt(int row, int column) {
+        Resident resident = residents.get(row);
+        return switch (column) {
+            case 0 -> resident.getId();
+            case 1 -> resident.getName();
+            case 2 -> resident.getSpeciesName();
+            case 3 -> resident.getSex().toString();
+            case 4 -> resident.getAge();
+            case 5 -> resident.getHunger();
+            case 6 -> resident.getFatigue();
+            case 7 -> resident.getChristmasMagic();
+            case 8 -> resident.getActivity().toString();
+            default -> throw new IndexOutOfBoundsException("Colonne inconnue : " + column);
+        };
+    }
+}

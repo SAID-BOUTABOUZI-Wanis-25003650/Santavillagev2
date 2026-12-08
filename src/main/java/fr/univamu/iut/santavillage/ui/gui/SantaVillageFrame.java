@@ -1,0 +1,385 @@
+package fr.univamu.iut.santavillage.ui.gui;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+
+import javax.swing.BorderFactory;
+import javax.swing.DefaultListCellRenderer;
+import javax.swing.DefaultListModel;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JList;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JProgressBar;
+import javax.swing.JScrollPane;
+import javax.swing.JSplitPane;
+import javax.swing.JTable;
+import javax.swing.JTextArea;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+import javax.swing.WindowConstants;
+
+import fr.univamu.iut.santavillage.exception.VillageException;
+import fr.univamu.iut.santavillage.model.building.Building;
+import fr.univamu.iut.santavillage.model.building.BuildingType;
+import fr.univamu.iut.santavillage.model.resident.Resident;
+import fr.univamu.iut.santavillage.model.village.Village;
+import fr.univamu.iut.santavillage.simulation.GameStatus;
+import fr.univamu.iut.santavillage.simulation.SantaVillageGame;
+import fr.univamu.iut.santavillage.simulation.SimulationEngine;
+import fr.univamu.iut.santavillage.simulation.SimulationListener;
+import fr.univamu.iut.santavillage.simulation.TurnReport;
+import fr.univamu.iut.santavillage.util.sort.MergeSort;
+
+/**
+ * Fenêtre principale de l'interface graphique Swing : liste des bâtiments,
+ * personnages du bâtiment sélectionné, jauge de magie de Noël, journal des
+ * événements et boutons d'action du Père Noël.
+ *
+ * @author DAMEZ Jean
+ * @author Wanis Said Boutabouzi
+ * @author Tasnim
+ */
+public class SantaVillageFrame extends JFrame implements SimulationListener {
+
+    private static final long serialVersionUID = 1L;
+    private static final Color CHRISTMAS_RED = new Color(178, 34, 34);
+    private static final Color CHRISTMAS_GREEN = new Color(0, 110, 51);
+
+    private final transient SantaVillageGame game;
+    private final transient Village village;
+    private final DefaultListModel<Building> buildingListModel = new DefaultListModel<>();
+    private final JList<Building> buildingList = new JList<>(buildingListModel);
+    private final ResidentTableModel residentTableModel = new ResidentTableModel();
+    private final JTable residentTable = new JTable(residentTableModel);
+    private final JTextArea logArea = new JTextArea();
+    private final JLabel summaryLabel = new JLabel();
+    private final JLabel clockLabel = new JLabel();
+    private final JProgressBar magicBar = new JProgressBar();
+    private final JButton nextTurnButton = new JButton("Temps suivant ▶");
+    private final Timer clockTimer;
+
+    /**
+     * Construit la fenêtre.
+     *
+     * @param game partie à diriger
+     */
+    public SantaVillageFrame(SantaVillageGame game) {
+        super(game.getVillage().getName());
+        this.game = Objects.requireNonNull(game);
+        this.village = game.getVillage();
+        setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        setLayout(new BorderLayout(8, 8));
+        add(createHeader(), BorderLayout.NORTH);
+        add(createCenter(), BorderLayout.CENTER);
+        add(createActions(), BorderLayout.SOUTH);
+        setPreferredSize(new Dimension(1200, 760));
+        pack();
+        setLocationRelativeTo(null);
+
+        game.addListener(this);
+        clockTimer = new Timer(1000, event -> clockLabel.setText(currentTime()));
+        clockTimer.start();
+        addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosed(WindowEvent event) {
+                clockTimer.stop();
+                game.close();
+            }
+        });
+        log("Bienvenue au " + village.getName() + " ! Faites monter la magie de Noël pour lancer la tournée.");
+        log("La tournée ne peut partir qu'après " + SimulationEngine.PREPARATION_TURNS + " unités de temps de préparation.");
+        refresh();
+    }
+
+    // ------------------------------------------------------------------
+    // Construction de l'interface
+    // ------------------------------------------------------------------
+
+    private JPanel createHeader() {
+        JPanel header = new JPanel(new BorderLayout(8, 4));
+        header.setBorder(BorderFactory.createEmptyBorder(8, 8, 0, 16));
+        JLabel title = new JLabel("Village du Père Noël — difficulté " + game.getDifficulty());
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 18f));
+        title.setForeground(CHRISTMAS_RED);
+        clockLabel.setFont(clockLabel.getFont().deriveFont(Font.BOLD, 16f));
+        magicBar.setStringPainted(true);
+        magicBar.setForeground(CHRISTMAS_GREEN);
+        JPanel top = new JPanel(new BorderLayout());
+        top.add(title, BorderLayout.WEST);
+        top.add(clockLabel, BorderLayout.EAST);
+        header.add(top, BorderLayout.NORTH);
+        header.add(magicBar, BorderLayout.CENTER);
+        header.add(summaryLabel, BorderLayout.SOUTH);
+        return header;
+    }
+
+    private JSplitPane createCenter() {
+        buildingList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        buildingList.setCellRenderer(new BuildingRenderer());
+        buildingList.addListSelectionListener(event -> {
+            if (!event.getValueIsAdjusting()) {
+                refreshResidents();
+            }
+        });
+        JScrollPane buildingScroll = new JScrollPane(buildingList);
+        buildingScroll.setBorder(BorderFactory.createTitledBorder("Bâtiments"));
+
+        residentTable.setAutoCreateRowSorter(true);
+        residentTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        JScrollPane residentScroll = new JScrollPane(residentTable);
+        residentScroll.setBorder(BorderFactory.createTitledBorder("Personnages du bâtiment sélectionné"));
+
+        logArea.setEditable(false);
+        logArea.setLineWrap(true);
+        logArea.setWrapStyleWord(true);
+        JScrollPane logScroll = new JScrollPane(logArea);
+        logScroll.setBorder(BorderFactory.createTitledBorder("Journal du village"));
+
+        JSplitPane right = new JSplitPane(JSplitPane.VERTICAL_SPLIT, residentScroll, logScroll);
+        right.setResizeWeight(0.6);
+        JSplitPane center = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, buildingScroll, right);
+        center.setResizeWeight(0.3);
+        center.setDividerLocation(460);
+        return center;
+    }
+
+    private JPanel createActions() {
+        JPanel actions = new JPanel(new GridLayout(1, 0, 6, 6));
+        actions.setBorder(BorderFactory.createEmptyBorder(0, 8, 8, 8));
+        actions.add(button("Examiner", this::examine));
+        actions.add(button("Faire entretenir", this::maintain));
+        actions.add(button("Transférer", this::transfer));
+        actions.add(button("Construire", this::build));
+        actions.add(button("Colonie", this::showColony));
+        actions.add(button("Classement", this::showRanking));
+        nextTurnButton.addActionListener(event -> nextTurn());
+        nextTurnButton.setForeground(CHRISTMAS_RED);
+        actions.add(nextTurnButton);
+        return actions;
+    }
+
+    private static JButton button(String label, Runnable action) {
+        JButton button = new JButton(label);
+        button.addActionListener(event -> action.run());
+        return button;
+    }
+
+    // ------------------------------------------------------------------
+    // Actions
+    // ------------------------------------------------------------------
+
+    private void examine() {
+        selectedBuilding().ifPresent(building -> perform(() -> showText("Examen", game.examine(building))));
+    }
+
+    private void maintain() {
+        selectedBuilding().ifPresent(building -> perform(() -> {
+            game.requestMaintenance(building);
+            log(building.getName() + " a été entretenu.");
+        }));
+    }
+
+    private void transfer() {
+        Optional<Resident> resident = selectedResident();
+        if (resident.isEmpty()) {
+            warn("Sélectionnez d'abord un personnage dans le tableau.");
+            return;
+        }
+        Building source = buildingList.getSelectedValue();
+        List<Building> destinations = village.getHostingBuildings().stream()
+                .filter(building -> building != source && building.admits(resident.get())).toList();
+        if (destinations.isEmpty()) {
+            warn("Aucun bâtiment ne peut accueillir " + resident.get() + ".");
+            return;
+        }
+        JComboBox<Building> choice = new JComboBox<>(destinations.toArray(new Building[0]));
+        choice.setRenderer(new BuildingRenderer());
+        int answer = JOptionPane.showConfirmDialog(this, choice, "Transférer " + resident.get() + " vers…",
+                JOptionPane.OK_CANCEL_OPTION);
+        if (answer == JOptionPane.OK_OPTION && choice.getSelectedItem() instanceof Building destination) {
+            perform(() -> {
+                game.transfer(resident.get(), destination);
+                log(resident.get() + " a été transféré vers " + destination.getName() + ".");
+            });
+        }
+    }
+
+    private void build() {
+        JComboBox<BuildingType> type = new JComboBox<>(BuildingType.values());
+        int answer = JOptionPane.showConfirmDialog(this, type,
+                String.format("Construire (%.0f m² libres)", village.getMaxArea() - village.getUsedArea()),
+                JOptionPane.OK_CANCEL_OPTION);
+        if (answer != JOptionPane.OK_OPTION) {
+            return;
+        }
+        String name = JOptionPane.showInputDialog(this, "Nom du nouveau bâtiment :");
+        if (name != null && !name.isBlank()) {
+            perform(() -> log(game.build((BuildingType) type.getSelectedItem(), name).getName() + " a été construit."));
+        }
+    }
+
+    private void showColony() {
+        showText("Colonie de lycanthropes", village.getColony().describeAllWerewolves());
+    }
+
+    private void showRanking() {
+        StringBuilder text = new StringBuilder();
+        List<Resident> ranking = village.getRanking(new MergeSort());
+        for (int index = 0; index < ranking.size(); index++) {
+            Resident resident = ranking.get(index);
+            text.append(String.format("%2d. %-32s magie %3d%n", index + 1, resident, resident.getChristmasMagic()));
+        }
+        showText("Classement par magie de Noël", text.toString());
+    }
+
+    private void nextTurn() {
+        if (!game.getStatus().isOver()) {
+            game.endTurn();
+        }
+    }
+
+    /**
+     * Action du Père Noël pouvant échouer.
+     */
+    @FunctionalInterface
+    private interface SantaAction {
+
+        /**
+         * Exécute l'action.
+         *
+         * @throws VillageException si l'action échoue
+         */
+        void run() throws VillageException;
+    }
+
+    private void perform(SantaAction action) {
+        try {
+            action.run();
+        } catch (VillageException e) {
+            warn(e.getMessage());
+        }
+        refresh();
+    }
+
+    // ------------------------------------------------------------------
+    // Observateur de la simulation
+    // ------------------------------------------------------------------
+
+    @Override
+    public void onTurnCompleted(TurnReport report) {
+        SwingUtilities.invokeLater(() -> {
+            log("— Unité de temps n°" + report.turn() + " (" + report.time() + "), magie " + report.totalMagic() + " —");
+            report.events().forEach(event -> log("  • " + event));
+            refresh();
+            if (report.status().isOver()) {
+                nextTurnButton.setEnabled(false);
+                JOptionPane.showMessageDialog(this, report.status().toString(), "Fin de la partie",
+                        report.status() == GameStatus.WON ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.WARNING_MESSAGE);
+            }
+        });
+    }
+
+    // ------------------------------------------------------------------
+    // Rafraîchissement
+    // ------------------------------------------------------------------
+
+    private void refresh() {
+        Building selected = buildingList.getSelectedValue();
+        buildingListModel.clear();
+        village.getBuildings().forEach(buildingListModel::addElement);
+        Building toSelect = selected != null ? selected
+                : village.getHostingBuildings().stream().findFirst().orElse(buildingListModel.firstElement());
+        buildingList.setSelectedValue(toSelect, true);
+        refreshResidents();
+        int magic = village.getTotalMagic();
+        int lose = game.getEngine().getLoseThreshold();
+        int win = game.getEngine().getWinThreshold();
+        magicBar.setMinimum(lose);
+        magicBar.setMaximum(win);
+        magicBar.setValue(Math.max(lose, Math.min(win, magic)));
+        magicBar.setString("Magie de Noël : " + magic + "  (défaite ≤ " + lose + " — tournée ≥ " + win + ")");
+        summaryLabel.setText(String.format("%s  |  actions restantes : %d  |  unité de temps n°%d",
+                village.describe(), game.getRemainingActions(), game.getEngine().getTurn()));
+        clockLabel.setText(currentTime());
+    }
+
+    private void refreshResidents() {
+        Building building = buildingList.getSelectedValue();
+        residentTableModel.setResidents(building == null ? List.of() : List.copyOf(building.getResidents()));
+    }
+
+    private String currentTime() {
+        return "Horloge : " + village.getClockTower().map(tower -> tower.tellTime()).orElse("?");
+    }
+
+    private Optional<Building> selectedBuilding() {
+        Building building = buildingList.getSelectedValue();
+        if (building == null) {
+            warn("Sélectionnez d'abord un bâtiment.");
+        }
+        return Optional.ofNullable(building);
+    }
+
+    private Optional<Resident> selectedResident() {
+        int row = residentTable.getSelectedRow();
+        return row < 0 ? Optional.empty()
+                : Optional.of(residentTableModel.getResidentAt(residentTable.convertRowIndexToModel(row)));
+    }
+
+    private void log(String line) {
+        logArea.append(line + System.lineSeparator());
+        logArea.setCaretPosition(logArea.getDocument().getLength());
+    }
+
+    private void warn(String message) {
+        JOptionPane.showMessageDialog(this, message, "Action impossible", JOptionPane.WARNING_MESSAGE);
+    }
+
+    private void showText(String title, String text) {
+        JTextArea area = new JTextArea(text, 25, 110);
+        area.setEditable(false);
+        area.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        JOptionPane.showMessageDialog(this, new JScrollPane(area), title, JOptionPane.PLAIN_MESSAGE);
+    }
+
+    /**
+     * Affichage d'un bâtiment dans une liste : nom, type, occupation et propreté.
+     */
+    private static final class BuildingRenderer extends DefaultListCellRenderer {
+
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public Component getListCellRendererComponent(JList<?> list, Object value, int index, boolean selected,
+                boolean focused) {
+            super.getListCellRendererComponent(list, value, index, selected, focused);
+            if (value instanceof Building building) {
+                StringBuilder text = new StringBuilder("<html><b>").append(building.getName()).append("</b> <i>")
+                        .append(building.getKindName()).append("</i>");
+                if (building.canHostResidents()) {
+                    text.append(" — ").append(building.getResidentCount()).append('/').append(building.getCapacity());
+                }
+                if (building.requiresMaintenance()) {
+                    text.append(" — ").append(building.getCleanliness().isDirty()
+                            ? "<font color='red'>sale</font>" : "propreté " + building.getCleanliness());
+                }
+                setText(text.append("</html>").toString());
+            }
+            return this;
+        }
+    }
+}

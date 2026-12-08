@@ -28,6 +28,7 @@ class AppTest {
         assertEquals(Optional.of(Difficulty.HARD), options.difficulty());
         assertEquals(12, options.seed());
         assertTrue(App.Options.parse(new String[0]).difficulty().isEmpty());
+        assertTrue(App.Options.parse(new String[] {"--gui"}).gui());
         assertThrows(IllegalArgumentException.class, () -> App.Options.parse(new String[] {"--difficulty=x"}));
         assertThrows(IllegalArgumentException.class, () -> App.Options.parse(new String[] {"--oops"}));
     }
