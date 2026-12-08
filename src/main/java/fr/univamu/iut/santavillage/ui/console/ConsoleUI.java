@@ -1,0 +1,253 @@
+package fr.univamu.iut.santavillage.ui.console;
+
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+
+import fr.univamu.iut.santavillage.exception.VillageException;
+import fr.univamu.iut.santavillage.model.building.Building;
+import fr.univamu.iut.santavillage.model.building.BuildingType;
+import fr.univamu.iut.santavillage.model.resident.Resident;
+import fr.univamu.iut.santavillage.model.village.Village;
+import fr.univamu.iut.santavillage.simulation.GameStatus;
+import fr.univamu.iut.santavillage.simulation.SantaVillageGame;
+import fr.univamu.iut.santavillage.simulation.SimulationListener;
+import fr.univamu.iut.santavillage.simulation.TurnReport;
+import fr.univamu.iut.santavillage.util.sort.MergeSort;
+
+/**
+ * Interface en ligne de commande : un menu permet de diriger le Père Noël.
+ * Chaque entrée du menu est une commande (modèle de conception
+ * <em>Commande</em>) associée à son numéro.
+ *
+ * @author DAMEZ Jean
+ * @author Wanis Said Boutabouzi
+ * @author Tasnim
+ */
+public class ConsoleUI implements SimulationListener {
+
+    /** Nombre maximal de personnages affichés dans le classement. */
+    public static final int RANKING_SIZE = 10;
+
+    private final SantaVillageGame game;
+    private final Village village;
+    private final ConsoleIO io;
+    private final Map<Integer, MenuCommand> commands;
+    private boolean running;
+
+    /**
+     * Action déclenchée par une entrée du menu.
+     */
+    @FunctionalInterface
+    private interface Action {
+
+        /**
+         * Exécute l'action.
+         *
+         * @throws VillageException si l'action du Père Noël échoue
+         */
+        void run() throws VillageException;
+    }
+
+    /**
+     * Entrée du menu.
+     *
+     * @param label  libellé affiché
+     * @param cost   coût en actions du Père Noël
+     * @param action action déclenchée
+     */
+    private record MenuCommand(String label, int cost, Action action) {
+    }
+
+    /**
+     * Construit l'interface en ligne de commande.
+     *
+     * @param game partie à diriger
+     * @param io   entrées / sorties
+     */
+    public ConsoleUI(SantaVillageGame game, ConsoleIO io) {
+        this.game = Objects.requireNonNull(game);
+        this.village = game.getVillage();
+        this.io = Objects.requireNonNull(io);
+        this.commands = new LinkedHashMap<>();
+        commands.put(1, new MenuCommand("Afficher le village et ses bâtiments", 0, this::showVillage));
+        commands.put(2, new MenuCommand("Afficher tous les personnages", 0, this::showResidents));
+        commands.put(3, new MenuCommand("Afficher la colonie de lycanthropes", 0, this::showColony));
+        commands.put(4, new MenuCommand("Classement des personnages par magie de Noël", 0, this::showRanking));
+        commands.put(5, new MenuCommand("Examiner un bâtiment", 1, this::examine));
+        commands.put(6, new MenuCommand("Demander l'entretien d'un bâtiment", 1, this::maintain));
+        commands.put(7, new MenuCommand("Transférer un personnage", 1, this::transfer));
+        commands.put(8, new MenuCommand("Construire un bâtiment", 1, this::build));
+        commands.put(9, new MenuCommand("Passer à l'unité de temps suivante", 0, this::endTurn));
+        commands.put(0, new MenuCommand("Quitter", 0, this::quit));
+        game.addListener(this);
+    }
+
+    /**
+     * Lance la boucle principale du menu, jusqu'à la fin de la partie ou
+     * jusqu'à ce que l'utilisateur quitte.
+     */
+    public void run() {
+        running = true;
+        io.println("=== Bienvenue au " + village.getName() + " (difficulté " + game.getDifficulty() + ") ===");
+        io.println("Objectif : faire monter la magie de Noël pour lancer la tournée du Père Noël.");
+        io.println(village.describe());
+        while (running && !game.getStatus().isOver()) {
+            showMenu();
+            Optional<Integer> choice = io.readInt("Votre choix : ", 0, commands.size() - 1);
+            if (choice.isEmpty()) {
+                break;
+            }
+            execute(commands.get(choice.get()));
+        }
+        if (game.getStatus().isOver()) {
+            io.println(game.getStatus() == GameStatus.WON
+                    ? "*** Bravo ! La magie de Noël est au plus haut : la tournée du Père Noël est lancée ! ***"
+                    : "*** Hélas… la magie de Noël s'est éteinte, Noël est annulé. ***");
+        }
+        io.println("Au revoir !");
+    }
+
+    private void showMenu() {
+        io.println("");
+        io.println("--- " + game.summary() + " ---");
+        commands.forEach((number, command) -> io.println(String.format(" %d. %s%s", number, command.label(),
+                command.cost() > 0 ? " [" + command.cost() + " action]" : "")));
+    }
+
+    private void execute(MenuCommand command) {
+        try {
+            command.action().run();
+        } catch (VillageException e) {
+            io.println("  Impossible : " + e.getMessage());
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Commandes
+    // ------------------------------------------------------------------
+
+    private void showVillage() {
+        io.println(village.describe());
+        List<Building> buildings = village.getBuildings();
+        for (int index = 0; index < buildings.size(); index++) {
+            io.println(String.format("  %2d. %s", index + 1, shortDescription(buildings.get(index))));
+        }
+    }
+
+    private void showResidents() {
+        io.println(village.describeAllResidents());
+    }
+
+    private void showColony() {
+        io.println(village.getColony().describeAllWerewolves());
+    }
+
+    private void showRanking() {
+        List<Resident> ranking = village.getRanking(new MergeSort());
+        io.println("Classement par magie de Noël (tri fusion) :");
+        for (int index = 0; index < Math.min(RANKING_SIZE, ranking.size()); index++) {
+            Resident resident = ranking.get(index);
+            io.println(String.format("  %2d. %-30s magie %3d", index + 1, resident, resident.getChristmasMagic()));
+        }
+    }
+
+    private void examine() throws VillageException {
+        Optional<Building> building = chooseBuilding("Quel bâtiment examiner ?", village.getBuildings());
+        if (building.isPresent()) {
+            io.println(game.examine(building.get()));
+        }
+    }
+
+    private void maintain() throws VillageException {
+        List<Building> candidates = village.getBuildings().stream().filter(Building::requiresMaintenance).toList();
+        Optional<Building> building = chooseBuilding("Quel bâtiment faire entretenir ? (il doit être sale et vide)",
+                candidates);
+        if (building.isPresent()) {
+            game.requestMaintenance(building.get());
+            io.println("  " + building.get().getName() + " est maintenant propre.");
+        }
+    }
+
+    private void transfer() throws VillageException {
+        Optional<Building> source = chooseBuilding("Depuis quel bâtiment ?", village.getHostingBuildings().stream()
+                .filter(building -> building.getResidentCount() > 0).toList());
+        if (source.isEmpty()) {
+            return;
+        }
+        List<Resident> residents = List.copyOf(source.get().getResidents());
+        Optional<Resident> resident = io.choose("Quel personnage ?", residents, Resident::describe);
+        if (resident.isEmpty()) {
+            return;
+        }
+        List<Building> destinations = village.getHostingBuildings().stream()
+                .filter(building -> building != source.get() && building.admits(resident.get())).toList();
+        Optional<Building> destination = chooseBuilding("Vers quel bâtiment ? (seuls ceux qui l'admettent sont proposés)",
+                destinations);
+        if (destination.isPresent()) {
+            game.transfer(resident.get(), destination.get());
+            io.println("  " + resident.get() + " a été transféré vers " + destination.get().getName() + ".");
+        }
+    }
+
+    private void build() throws VillageException {
+        Optional<BuildingType> type = io.choose(String.format("Quel bâtiment construire ? (%.0f m² libres)",
+                village.getMaxArea() - village.getUsedArea()), Arrays.asList(BuildingType.values()),
+                buildingType -> String.format("%s (%.0f m²)", buildingType, buildingType.getArea()));
+        if (type.isEmpty()) {
+            return;
+        }
+        Optional<String> name = io.readLine("Nom du nouveau bâtiment : ").filter(text -> !text.isBlank());
+        if (name.isPresent()) {
+            Building building = game.build(type.get(), name.get());
+            io.println("  " + building.getName() + " a été construit.");
+        }
+    }
+
+    private void endTurn() {
+        game.endTurn();
+    }
+
+    private void quit() {
+        running = false;
+    }
+
+    // ------------------------------------------------------------------
+    // Observateur de la simulation
+    // ------------------------------------------------------------------
+
+    @Override
+    public void onTurnCompleted(TurnReport report) {
+        io.println("");
+        io.println("=== Unité de temps n°" + report.turn() + " terminée (" + report.time() + ") — magie de Noël "
+                + report.totalMagic() + " ===");
+        if (report.events().isEmpty()) {
+            io.println("  Rien de notable.");
+        }
+        for (String event : report.events()) {
+            io.println("  • " + event);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // Outils
+    // ------------------------------------------------------------------
+
+    private Optional<Building> chooseBuilding(String title, List<Building> buildings) {
+        return io.choose(title, buildings, this::shortDescription);
+    }
+
+    private String shortDescription(Building building) {
+        StringBuilder text = new StringBuilder(String.format("%-28s %-28s", building.getName(), building.getKindName()));
+        if (building.canHostResidents()) {
+            text.append(String.format(" %2d/%-2d", building.getResidentCount(), building.getCapacity()));
+        }
+        if (building.requiresMaintenance()) {
+            text.append(" propreté ").append(building.getCleanliness());
+        }
+        return text.toString();
+    }
+}
