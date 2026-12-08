@@ -77,11 +77,16 @@ public final class ResidentFactory {
         String name = names.get(random.nextInt(names.size()));
         int age = switch (type) {
             case VISITING_CHILD -> 4 + random.nextInt(8);
-            case WEREWOLF -> 1 + random.nextInt(10);
+            case WEREWOLF -> 2 + random.nextInt(6);
             case REINDEER -> 1 + random.nextInt(15);
             case LIVING_SNOWMAN -> random.nextInt(3);
             default -> 20 + random.nextInt(300);
         };
+        if (type == ResidentType.WEREWOLF) {
+            int strength = 20 + random.nextInt(Werewolf.MAX_STRENGTH - 19);
+            int impetuosity = random.nextInt(Werewolf.MAX_IMPETUOSITY + 1);
+            return new Werewolf(name, sex, age, strength, impetuosity);
+        }
         return create(type, name, sex, age);
     }
 }
