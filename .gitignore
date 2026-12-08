@@ -1,0 +1,17 @@
+# Build output
+target/
+bin/
+out/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.metadata/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
