@@ -363,6 +363,17 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
     }
 
     /**
+     * Indique si le personnage peut se rendre dans les lieux réservés aux
+     * humanoïdes. Par défaut, seuls les humanoïdes le peuvent ; un
+     * lycanthrope transformé en humain le peut aussi.
+     *
+     * @return {@code true} si le personnage est admis dans les lieux interdits aux créatures
+     */
+    public boolean canPassAsHumanoid() {
+        return isHumanoid();
+    }
+
+    /**
      * @return une description lisible de toutes les caractéristiques du personnage
      */
     public String describe() {
