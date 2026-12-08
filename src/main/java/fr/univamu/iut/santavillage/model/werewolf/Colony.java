@@ -34,7 +34,7 @@ public class Colony {
     /** Durée (en jours) de la saison des amours au sein d'un cycle. */
     public static final int MATING_SEASON_DAYS = 1;
     /** Probabilité qu'un lycanthrope vieillisse d'un an à chaque unité de temps. */
-    public static final double AGEING_PROBABILITY = 0.08;
+    public static final double AGEING_PROBABILITY = 0.04;
     /** Âge au-delà duquel un lycanthrope meurt de vieillesse. */
     public static final int MAX_AGE = 14;
     /** Probabilité qu'un lycanthrope se transforme en humain à chaque unité de temps. */
@@ -43,6 +43,10 @@ public class Colony {
     public static final double DISPERSAL_PROBABILITY = 0.25;
     /** Probabilité qu'un membre agresse un ω. */
     public static final double OMEGA_AGGRESSION_PROBABILITY = 0.3;
+    /** Faim apaisée par une chasse en meute. */
+    public static final int PACK_HUNT_FOOD = 10;
+    /** Faim apaisée par une chasse en solitaire. */
+    public static final int SOLITARY_HUNT_FOOD = 5;
 
     private final Supplier<? extends Collection<Enclosure>> territories;
     private final Map<Enclosure, Pack> packsByTerritory;
@@ -213,6 +217,7 @@ public class Colony {
         for (Pack pack : getPacks()) {
             evolveHierarchy(pack, random, log);
         }
+        hunt();
         ageWerewolves(random, log);
         randomHowl(random, log);
         transformSomeIntoHumans(random, log);
@@ -272,6 +277,18 @@ public class Colony {
         }
         for (Werewolf omega : pack.declareOmegas()) {
             log.add(omega.getName() + " est déclaré ω de la meute " + pack.getName() + ".");
+        }
+    }
+
+    /**
+     * Les lycanthropes éveillés chassent pour se nourrir : la chasse en meute
+     * est plus efficace que la chasse en solitaire.
+     */
+    private void hunt() {
+        for (Werewolf werewolf : getAllWerewolves()) {
+            if (!werewolf.isResting() && !werewolf.isInHumanForm()) {
+                werewolf.feed(werewolf.isSolitary() ? SOLITARY_HUNT_FOOD : PACK_HUNT_FOOD);
+            }
         }
     }
 

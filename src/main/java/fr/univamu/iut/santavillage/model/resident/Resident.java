@@ -26,17 +26,17 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
     public static final int INITIAL_MAGIC = 50;
 
     /** Fatigue gagnée à chaque activité propre. */
-    static final int ACTIVITY_FATIGUE = 8;
+    static final int ACTIVITY_FATIGUE = 6;
     /** Faim gagnée à chaque activité propre. */
-    static final int ACTIVITY_HUNGER = 5;
+    static final int ACTIVITY_HUNGER = 4;
     /** Fatigue récupérée par unité de temps de repos. */
     static final int REST_RECOVERY = 15;
     /** Fatigue gagnée par unité de temps hors repos. */
     static final int TIME_FATIGUE = 2;
     /** Faim gagnée par unité de temps. */
-    static final int TIME_HUNGER = 3;
+    static final int TIME_HUNGER = 2;
     /** Magie perdue par unité de temps lorsque le personnage est affamé ou épuisé. */
-    static final int DISTRESS_MAGIC_LOSS = 3;
+    static final int DISTRESS_MAGIC_LOSS = 4;
     /** Seuil à partir duquel la faim ou la fatigue est considérée critique. */
     static final int DISTRESS_THRESHOLD = 80;
 
@@ -134,6 +134,16 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
         ensureAwake();
         hunger = clamp(hunger - food.getNutritionalValue());
         activity = Activity.EATING;
+    }
+
+    /**
+     * Nourrit le personnage sans passer par une nourriture du village (chasse, cueillette…).
+     *
+     * @param amount points de faim apaisés (positifs ou nuls)
+     */
+    public void feed(int amount) {
+        requirePositive(amount);
+        hunger = clamp(hunger - amount);
     }
 
     /**

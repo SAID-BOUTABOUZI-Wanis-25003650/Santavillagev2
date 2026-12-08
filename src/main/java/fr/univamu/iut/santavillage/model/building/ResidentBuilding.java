@@ -29,7 +29,7 @@ import fr.univamu.iut.santavillage.model.resident.VisitingChild;
  */
 public abstract class ResidentBuilding<T extends Resident> extends Building {
 
-    /** Magie de Noël perdue par unité de temps par chaque personnage d'un bâtiment sale. */
+    /** Magie de Noël perdue par unité de temps par chaque humanoïde d'un bâtiment sale (les créatures n'en ont cure). */
     public static final int DIRTY_MAGIC_LOSS = 1;
 
     private final Class<T> residentType;
@@ -121,7 +121,7 @@ public abstract class ResidentBuilding<T extends Resident> extends Building {
                 iterator.remove();
                 continue;
             }
-            if (getCleanliness().isDirty()) {
+            if (getCleanliness().isDirty() && resident.isHumanoid()) {
                 resident.decreaseMagic(DIRTY_MAGIC_LOSS);
             }
             try {
