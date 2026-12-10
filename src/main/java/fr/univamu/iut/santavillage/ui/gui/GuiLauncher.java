@@ -1,5 +1,6 @@
 package fr.univamu.iut.santavillage.ui.gui;
 
+import java.awt.Font;
 import java.util.Optional;
 
 import javax.swing.JOptionPane;
@@ -33,7 +34,9 @@ public final class GuiLauncher {
     public static void launch(Optional<Difficulty> difficulty, long seed) {
         SwingUtilities.invokeLater(() -> {
             try {
-                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+                // Nimbus : même rendu partout, et la taille du texte est réglable.
+                UIManager.setLookAndFeel("javax.swing.plaf.nimbus.NimbusLookAndFeel");
+                UIManager.put("defaultFont", new Font(Font.SANS_SERIF, Font.PLAIN, 15));
             } catch (ReflectiveOperationException | UnsupportedLookAndFeelException e) {
                 // L'apparence par défaut de Swing convient aussi.
             }

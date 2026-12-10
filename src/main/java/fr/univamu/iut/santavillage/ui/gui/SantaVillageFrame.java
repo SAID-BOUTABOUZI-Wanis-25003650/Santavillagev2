@@ -31,10 +31,12 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 import javax.swing.WindowConstants;
+import javax.swing.table.DefaultTableCellRenderer;
 
 import fr.univamu.iut.santavillage.exception.VillageException;
 import fr.univamu.iut.santavillage.model.building.Building;
 import fr.univamu.iut.santavillage.model.building.BuildingType;
+import fr.univamu.iut.santavillage.model.building.Cleanliness;
 import fr.univamu.iut.santavillage.model.resident.Resident;
 import fr.univamu.iut.santavillage.model.village.Village;
 import fr.univamu.iut.santavillage.simulation.GameStatus;
@@ -58,6 +60,11 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
     private static final long serialVersionUID = 1L;
     private static final Color CHRISTMAS_RED = new Color(178, 34, 34);
     private static final Color CHRISTMAS_GREEN = new Color(0, 110, 51);
+    private static final Color WARNING_ORANGE = new Color(230, 120, 0);
+    private static final Color LIGHT_RED = new Color(255, 205, 210);
+    private static final Color SELECTION_BLUE = new Color(187, 222, 251);
+    private static final Color LIGHT_ORANGE = new Color(255, 224, 178);
+    private static final Font TEXT_FONT = new Font(Font.SANS_SERIF, Font.PLAIN, 15);
 
     private final transient SantaVillageGame game;
     private final transient Village village;
@@ -68,6 +75,7 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
     private final JTextArea logArea = new JTextArea();
     private final JLabel summaryLabel = new JLabel();
     private final JLabel clockLabel = new JLabel();
+    private final JLabel magicLabel = new JLabel();
     private final JProgressBar magicBar = new JProgressBar();
     private final JButton nextTurnButton = new JButton("Temps suivant ▶");
     private final Timer clockTimer;
@@ -86,7 +94,7 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         this.add(this.createHeader(), BorderLayout.NORTH);
         this.add(this.createCenter(), BorderLayout.CENTER);
         this.add(this.createActions(), BorderLayout.SOUTH);
-        this.setPreferredSize(new Dimension(1200, 760));
+        this.setPreferredSize(new Dimension(1400, 860));
         this.pack();
         this.setLocationRelativeTo(null);
 
@@ -109,16 +117,22 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         JPanel header = new JPanel(new BorderLayout(8, 4));
         header.setBorder(BorderFactory.createEmptyBorder(8, 8, 0, 16));
         JLabel title = new JLabel("Village du Père Noël — difficulté " + game.getDifficulty());
-        title.setFont(title.getFont().deriveFont(Font.BOLD, 18f));
+        title.setFont(title.getFont().deriveFont(Font.BOLD, 22f));
         title.setForeground(CHRISTMAS_RED);
-        this.clockLabel.setFont(this.clockLabel.getFont().deriveFont(Font.BOLD, 16f));
-        this.magicBar.setStringPainted(true);
+        this.clockLabel.setFont(this.clockLabel.getFont().deriveFont(Font.BOLD, 18f));
+        this.magicBar.setStringPainted(false);
+        this.magicBar.setPreferredSize(new Dimension(0, 18));
+        this.magicLabel.setFont(TEXT_FONT.deriveFont(Font.BOLD, 18f));
+        this.summaryLabel.setFont(TEXT_FONT);
         this.magicBar.setForeground(CHRISTMAS_GREEN);
         JPanel top = new JPanel(new BorderLayout());
         top.add(title, BorderLayout.WEST);
         top.add(this.clockLabel, BorderLayout.EAST);
         header.add(top, BorderLayout.NORTH);
-        header.add(this.magicBar, BorderLayout.CENTER);
+        JPanel magicPanel = new JPanel(new BorderLayout(4, 2));
+        magicPanel.add(this.magicLabel, BorderLayout.NORTH);
+        magicPanel.add(this.magicBar, BorderLayout.CENTER);
+        header.add(magicPanel, BorderLayout.CENTER);
         header.add(this.summaryLabel, BorderLayout.SOUTH);
         return header;
     }
@@ -126,6 +140,9 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
     private JSplitPane createCenter() {
         this.buildingList.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         this.buildingList.setCellRenderer(new BuildingRenderer());
+        this.buildingList.setFont(TEXT_FONT);
+        this.buildingList.setSelectionBackground(SELECTION_BLUE);
+        this.buildingList.setSelectionForeground(Color.BLACK);
         this.buildingList.addListSelectionListener(event -> {
             if (!event.getValueIsAdjusting()) {
                 this.refreshResidents();
@@ -136,12 +153,25 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
 
         this.residentTable.setAutoCreateRowSorter(true);
         this.residentTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        this.residentTable.setFont(TEXT_FONT);
+        this.residentTable.setSelectionBackground(SELECTION_BLUE);
+        this.residentTable.setSelectionForeground(Color.BLACK);
+        this.residentTable.setRowHeight(28);
+        this.residentTable.getTableHeader().setFont(TEXT_FONT.deriveFont(Font.BOLD));
+        // Faim et fatigue en couleur : orange à 50, rouge à 80 (le personnage perd de la magie).
+        GaugeRenderer gauge = new GaugeRenderer();
+        this.residentTable.getColumnModel().getColumn(5).setCellRenderer(gauge);
+        this.residentTable.getColumnModel().getColumn(6).setCellRenderer(gauge);
+        this.residentTable.getColumnModel().getColumn(0).setMaxWidth(50);
+        this.residentTable.getColumnModel().getColumn(1).setPreferredWidth(170);
         JScrollPane residentScroll = new JScrollPane(residentTable);
         residentScroll.setBorder(BorderFactory.createTitledBorder("Personnages du bâtiment sélectionné"));
 
         this.logArea.setEditable(false);
         this.logArea.setLineWrap(true);
         this.logArea.setWrapStyleWord(true);
+        this.logArea.setFont(TEXT_FONT);
+        this.logArea.setMargin(new java.awt.Insets(6, 8, 6, 8));
         JScrollPane logScroll = new JScrollPane(logArea);
         logScroll.setBorder(BorderFactory.createTitledBorder("Journal du village"));
 
@@ -149,28 +179,32 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         right.setResizeWeight(0.6);
         JSplitPane center = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, buildingScroll, right);
         center.setResizeWeight(0.3);
-        center.setDividerLocation(460);
+        center.setDividerLocation(500);
         return center;
     }
 
     private JPanel createActions() {
-        JPanel actions = new JPanel(new GridLayout(1, 0, 6, 6));
+        JPanel actions = new JPanel(new GridLayout(2, 0, 6, 6));
         actions.setBorder(BorderFactory.createEmptyBorder(0, 8, 8, 8));
-        actions.add(button("Examiner", this::examine));
-        actions.add(button("Faire entretenir", this::maintain));
-        actions.add(button("Transférer", this::transfer));
-        actions.add(button("Construire", this::build));
-        actions.add(button("Colonie", this::showColony));
-        actions.add(button("Classement", this::showRanking));
-        actions.add(button("Comment jouer ?", this::showHelp));
+        actions.add(button("Examiner", "Voir le détail du bâtiment sélectionné (1 action)", this::examine));
+        actions.add(button("Faire entretenir", "Nettoyer le bâtiment sélectionné : il doit être sale et vide (1 action)", this::maintain));
+        actions.add(button("Transférer", "Déplacer le personnage sélectionné dans le tableau (1 action)", this::transfer));
+        actions.add(button("Construire", "Construire un nouveau bâtiment (1 action)", this::build));
+        actions.add(button("Colonie", "Voir les meutes de lycanthropes (gratuit)", this::showColony));
+        actions.add(button("Classement", "Personnages triés par magie de Noël (gratuit)", this::showRanking));
+        actions.add(button("Comment jouer ?", "Revoir le but du jeu et les règles", this::showHelp));
         this.nextTurnButton.addActionListener(event -> this.nextTurn());
         this.nextTurnButton.setForeground(CHRISTMAS_RED);
+        this.nextTurnButton.setFont(TEXT_FONT.deriveFont(Font.BOLD));
+        this.nextTurnButton.setToolTipText("Passer à l'unité de temps suivante : les personnages agissent et tu récupères tes actions");
         actions.add(this.nextTurnButton);
         return actions;
     }
 
-    private static JButton button(String label, Runnable action) {
+    private static JButton button(String label, String tooltip, Runnable action) {
         JButton button = new JButton(label);
+        button.setFont(TEXT_FONT);
+        button.setToolTipText(tooltip);
         button.addActionListener(event -> action.run());
         return button;
     }
@@ -296,7 +330,10 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         this.magicBar.setMinimum(lose);
         this.magicBar.setMaximum(win);
         this.magicBar.setValue(Math.max(lose, Math.min(win, magic)));
-        this.magicBar.setString("Magie de Noël : " + magic + "  (défaite ≤ " + lose + " — tournée ≥ " + win + ")");
+        // La barre change de couleur quand on se rapproche de la défaite.
+        double ratio = (magic - lose) / (double) (win - lose);
+        this.magicLabel.setForeground(ratio < 0.33 ? CHRISTMAS_RED : ratio < 0.6 ? WARNING_ORANGE : CHRISTMAS_GREEN);
+        this.magicLabel.setText("Magie de Noël : " + magic + "   (défaite à " + lose + ", victoire à " + win + ")");
         this.summaryLabel.setText(String.format("%s  |  actions restantes : %d  |  unité de temps n°%d",
                 this.village.describe(), this.game.getRemainingActions(), this.game.getEngine().getTurn()));
         this.clockLabel.setText(this.currentTime());
@@ -342,9 +379,10 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
     }
 
     private void showText(String title, String text) {
-        JTextArea area = new JTextArea(text, 25, 110);
+        JTextArea area = new JTextArea(text, 22, 100);
         area.setEditable(false);
-        area.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        area.setMargin(new java.awt.Insets(8, 10, 8, 10));
+        area.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 15));
         JOptionPane.showMessageDialog(this, new JScrollPane(area), title, JOptionPane.PLAIN_MESSAGE);
     }
 
@@ -360,16 +398,42 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
                 boolean focused) {
             super.getListCellRendererComponent(list, value, index, selected, focused);
             if (value instanceof Building building) {
-                StringBuilder text = new StringBuilder("<html><b>").append(building.getName()).append("</b> <i>")
-                        .append(building.getKindName()).append("</i>");
+                // Deux lignes : le nom, puis le type, l'occupation et la propreté en couleur.
+                StringBuilder text = new StringBuilder("<html><b>").append(building.getName()).append("</b><br>")
+                        .append(building.getKindName());
                 if (building.canHostResidents()) {
-                    text.append(" — ").append(building.getResidentCount()).append('/').append(building.getCapacity());
+                    text.append(" · ").append(building.getResidentCount()).append('/').append(building.getCapacity())
+                            .append(" pers.");
                 }
                 if (building.requiresMaintenance()) {
-                    text.append(" — ").append(building.getCleanliness().isDirty()
-                            ? "<font color='red'>sale</font>" : "propreté " + building.getCleanliness());
+                    Cleanliness cleanliness = building.getCleanliness();
+                    String color = cleanliness == Cleanliness.BAD ? "#c62828"
+                            : cleanliness == Cleanliness.CORRECT ? "#e67800" : "#2e7d32";
+                    text.append(" · <font color='").append(color).append("'>● ")
+                            .append(cleanliness.isDirty() ? "sale" : "propreté " + cleanliness).append("</font>");
                 }
                 this.setText(text.append("</html>").toString());
+                this.setBorder(BorderFactory.createEmptyBorder(5, 8, 5, 8));
+            }
+            return this;
+        }
+    }
+
+    /**
+     * Affichage d'une jauge (faim ou fatigue) : fond orange à 50, rouge à 80.
+     */
+    private static final class GaugeRenderer extends DefaultTableCellRenderer {
+
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean selected, boolean focused,
+                int row, int column) {
+            super.getTableCellRendererComponent(table, value, selected, focused, row, column);
+            this.setHorizontalAlignment(CENTER);
+            if (!selected) {
+                int gauge = value instanceof Integer number ? number : 0;
+                this.setBackground(gauge >= 80 ? LIGHT_RED : gauge >= 50 ? LIGHT_ORANGE : table.getBackground());
             }
             return this;
         }
