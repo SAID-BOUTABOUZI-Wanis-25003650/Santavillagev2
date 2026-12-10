@@ -16,6 +16,7 @@ import fr.univamu.iut.santavillage.simulation.GameStatus;
 import fr.univamu.iut.santavillage.simulation.SantaVillageGame;
 import fr.univamu.iut.santavillage.simulation.SimulationListener;
 import fr.univamu.iut.santavillage.simulation.TurnReport;
+import fr.univamu.iut.santavillage.simulation.TutorialPage;
 import fr.univamu.iut.santavillage.util.sort.MergeSort;
 
 /**
@@ -97,8 +98,11 @@ public class ConsoleUI implements SimulationListener {
         this.running = true;
         this.io.println("=== Bienvenue au " + this.village.getName() + " (difficulté " + this.game.getDifficulty() + ") ===");
         this.io.println("Objectif : faire monter la magie de Noël pour lancer la tournée du Père Noël.");
-        this.io.println(this.game.howToPlay());
-        this.io.println("(tape 10 pour revoir cette aide)");
+        // Au lancement : seulement la page « L'essentiel », le reste avec le choix 10.
+        TutorialPage essential = this.game.tutorial().get(0);
+        this.io.println("=== Comment jouer ? " + essential.title() + " ===");
+        this.io.println(essential.text());
+        this.io.println("(tape 10 pour le tutoriel complet : actions, personnages, bâtiments, loups...)");
         this.io.println(this.village.describe());
         while (this.running && !this.game.getStatus().isOver()) {
             this.showMenu();
@@ -140,7 +144,15 @@ public class ConsoleUI implements SimulationListener {
     }
 
     private void showHelp() {
-        this.io.println(this.game.howToPlay());
+        List<TutorialPage> pages = this.game.tutorial();
+        Optional<TutorialPage> page = this.io.choose("Quelle page du tutoriel ?", pages, TutorialPage::title);
+        while (page.isPresent()) {
+            this.io.println("");
+            this.io.println("=== " + page.get().title() + " ===");
+            this.io.println(page.get().text());
+            this.io.println("");
+            page = this.io.choose("Autre page ?", pages, TutorialPage::title);
+        }
     }
 
     private void showResidents() {

@@ -431,14 +431,7 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
      * Affiche le tutoriel « Comment jouer ? ».
      */
     public void showHelp() {
-        String legend = String.join("\n", "",
-                "=== Les couleurs de l'écran ===",
-                "  Magie de Noël : verte = ça va, orange = attention, rouge = proche de la défaite",
-                "  Bâtiments : ● vert propre, ● orange correct, ● rouge sale (à vider puis entretenir)",
-                "  Faim / fatigue : case orange à 50, rouge à 80 (le personnage perd de la magie)",
-                "  Espèce : bleu = humanoïde, marron = créature, rouge = lycanthrope (avec son rang α, β... ou solitaire)",
-                "  Journal : rouge = drame, orange = saleté, violet = farce, marron = loups, vert = tes actions");
-        this.showText("Comment jouer ?", this.game.howToPlay() + "\n" + legend);
+        new TutorialDialog(this, this.game.tutorial()).setVisible(true);
     }
 
     private void showText(String title, String text) {

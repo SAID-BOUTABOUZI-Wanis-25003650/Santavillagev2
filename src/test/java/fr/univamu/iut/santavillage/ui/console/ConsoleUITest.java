@@ -46,9 +46,11 @@ class ConsoleUITest {
     @Test
     void helpExplainsTheGoal() throws VillageException {
         try (SantaVillageGame game = SantaVillageGame.newDefaultGame(Difficulty.NORMAL, 1)) {
-            String output = run(game, "10\n0\n");
+            int pages = game.tutorial().size();
+            String output = run(game, "10\n" + pages + "\n0\n0\n");
             assertTrue(output.contains("Comment jouer"));
             assertTrue(output.contains(String.valueOf(game.getEngine().getWinThreshold())));
+            assertTrue(output.contains("lycanthropes"));
             assertEquals(Difficulty.NORMAL.getActionsPerTurn(), game.getRemainingActions());
         }
     }
