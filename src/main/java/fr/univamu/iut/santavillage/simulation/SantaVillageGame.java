@@ -197,6 +197,39 @@ public class SantaVillageGame implements AutoCloseable {
                 this.engine.getLoseThreshold(), this.engine.getWinThreshold(), this.budget.getRemaining(), this.budget.getMaxActions());
     }
 
+    /**
+     * Petit tutoriel : le but du jeu et comment gagner de la magie.
+     *
+     * @return le texte d'aide, avec les seuils de la partie en cours
+     */
+    public String howToPlay() {
+        return String.join(System.lineSeparator(),
+                "=== Comment jouer ? ===",
+                "Tu es le Père Noël. But : faire monter la magie de Noël du village jusqu'à "
+                        + this.engine.getWinThreshold() + " pour lancer la tournée",
+                "(possible seulement après " + SimulationEngine.PREPARATION_TURNS
+                        + " unités de temps). Si elle tombe à " + this.engine.getLoseThreshold()
+                        + " ou moins, Noël est annulé.",
+                "",
+                "À chaque unité de temps : les personnages ont faim et se fatiguent, les bâtiments se salissent",
+                "et des événements arrivent (farces des lutins, rencontres avec les loups...).",
+                "",
+                "Un personnage gagne de la magie quand il est dans le bon bâtiment :",
+                "  - atelier / bureau de poste : il travaille",
+                "  - aire de jeux / boutique de jouets : il se divertit",
+                "  - école de magie : il se comporte en être fantastique",
+                "  - confiserie : il mange (quand il a faim), dortoir ou enclos : il se repose",
+                "Il en perd s'il a trop faim ou est trop fatigué (80 ou plus), si le bâtiment est sale,",
+                "ou s'il voit un humanoïde se faire dévorer par une créature.",
+                "",
+                "Tes actions (" + this.budget.getMaxActions() + " par unité de temps) : transférer un personnage,",
+                "faire entretenir un bâtiment (il doit être sale ET vide), construire, examiner.",
+                "Ensuite, passe à l'unité de temps suivante pour récupérer tes actions.",
+                "",
+                "Conseils : envoie les affamés à la confiserie et les fatigués au dortoir,",
+                "ne laisse pas les humanoïdes avec les loups, vide puis nettoie les bâtiments sales.");
+    }
+
     private void ensurePlaying() throws ActionLimitReachedException {
         if (this.getStatus().isOver()) {
             throw new ActionLimitReachedException("La partie est terminée : " + getStatus());

@@ -162,6 +162,7 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         actions.add(button("Construire", this::build));
         actions.add(button("Colonie", this::showColony));
         actions.add(button("Classement", this::showRanking));
+        actions.add(button("Comment jouer ?", () -> this.showText("Comment jouer ?", this.game.howToPlay())));
         this.nextTurnButton.addActionListener(event -> this.nextTurn());
         this.nextTurnButton.setForeground(CHRISTMAS_RED);
         actions.add(this.nextTurnButton);

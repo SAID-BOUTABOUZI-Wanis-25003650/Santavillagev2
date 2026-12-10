@@ -44,6 +44,16 @@ class ConsoleUITest {
     }
 
     @Test
+    void helpExplainsTheGoal() throws VillageException {
+        try (SantaVillageGame game = SantaVillageGame.newDefaultGame(Difficulty.NORMAL, 1)) {
+            String output = run(game, "10\n0\n");
+            assertTrue(output.contains("Comment jouer"));
+            assertTrue(output.contains(String.valueOf(game.getEngine().getWinThreshold())));
+            assertEquals(Difficulty.NORMAL.getActionsPerTurn(), game.getRemainingActions());
+        }
+    }
+
+    @Test
     void invalidInputIsAskedAgain() throws VillageException {
         try (SantaVillageGame game = SantaVillageGame.newDefaultGame(Difficulty.NORMAL, 1)) {
             String output = run(game, "abc\n42\n0\n");

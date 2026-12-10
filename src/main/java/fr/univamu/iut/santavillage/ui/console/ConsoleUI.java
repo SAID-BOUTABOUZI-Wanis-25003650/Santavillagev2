@@ -84,6 +84,7 @@ public class ConsoleUI implements SimulationListener {
         this.commands.put(7, new MenuCommand("Transférer un personnage", 1, this::transfer));
         this.commands.put(8, new MenuCommand("Construire un bâtiment", 1, this::build));
         this.commands.put(9, new MenuCommand("Passer à l'unité de temps suivante", 0, this::endTurn));
+        this.commands.put(10, new MenuCommand("Comment jouer ?", 0, this::showHelp));
         this.commands.put(0, new MenuCommand("Quitter", 0, this::quit));
         game.addListener(this);
     }
@@ -96,6 +97,7 @@ public class ConsoleUI implements SimulationListener {
         this.running = true;
         this.io.println("=== Bienvenue au " + this.village.getName() + " (difficulté " + this.game.getDifficulty() + ") ===");
         this.io.println("Objectif : faire monter la magie de Noël pour lancer la tournée du Père Noël.");
+        this.io.println("Première partie ? Tape 10 pour savoir comment jouer.");
         this.io.println(this.village.describe());
         while (this.running && !this.game.getStatus().isOver()) {
             this.showMenu();
@@ -134,6 +136,10 @@ public class ConsoleUI implements SimulationListener {
         for (int index = 0; index < buildings.size(); index++) {
             this.io.println(String.format("  %2d. %s", index + 1, this.shortDescription(buildings.get(index))));
         }
+    }
+
+    private void showHelp() {
+        this.io.println(this.game.howToPlay());
     }
 
     private void showResidents() {

@@ -44,10 +44,11 @@ Ce qui en fait **perdre** : être affamé ou épuisé (faim ou fatigue ≥ 80), 
  7. Transférer un personnage [1 action]
  8. Construire un bâtiment [1 action]
  9. Passer à l'unité de temps suivante
+10. Comment jouer ?
  0. Quitter
 ```
 
-Les choix 1 à 4 sont gratuits. Les choix 5 à 8 consomment une action du Père Noël (6, 4 ou 3 par unité
+Les choix 1 à 4 et 10 sont gratuits. Le choix 10 explique le but du jeu et comment gagner de la magie. Les choix 5 à 8 consomment une action du Père Noël (6, 4 ou 3 par unité
 de temps selon la difficulté) ; une action refusée ne consomme rien. Dans les sous-menus, tapez le
 numéro voulu, ou `0` pour annuler. Une saisie invalide est simplement redemandée.
 
@@ -130,5 +131,5 @@ Lancez `java -jar target/pere-noel-1.0.0.jar --gui` et choisissez la difficulté
 Reproduire le scénario 2 : sélectionnez *Chalet des Sapins* à gauche, cliquez sur la ligne *Bushy*,
 cliquez sur **Transférer**, choisissez *Confiserie Sucre d'Orge* dans la liste puis **OK**, et enfin
 **Temps suivant ▶**. Les autres scénarios se font de la même manière avec les boutons **Faire
-entretenir**, **Construire**, **Colonie** et **Classement**. Une boîte de dialogue annonce la fin de
+entretenir**, **Construire**, **Colonie** et **Classement**. Le bouton **Comment jouer ?** affiche le même tutoriel que la console. Une boîte de dialogue annonce la fin de
 la partie.
