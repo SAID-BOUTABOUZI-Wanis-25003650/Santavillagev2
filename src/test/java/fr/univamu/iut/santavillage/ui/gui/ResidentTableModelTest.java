@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 import fr.univamu.iut.santavillage.model.resident.Elf;
 import fr.univamu.iut.santavillage.model.resident.Reindeer;
 import fr.univamu.iut.santavillage.model.resident.Sex;
+import fr.univamu.iut.santavillage.model.resident.Werewolf;
 
 class ResidentTableModelTest {
 
@@ -36,6 +37,8 @@ class ResidentTableModelTest {
         assertEquals("inactif", model.getValueAt(0, 8));
         assertSame(reindeer, model.getResidentAt(1));
         assertThrows(IndexOutOfBoundsException.class, () -> model.getValueAt(0, 9));
+        model.setResidents(List.of(new Werewolf("Nyx", Sex.FEMALE, 4)));
+        assertEquals("loup solitaire", model.getValueAt(0, 2));
         model.setResidents(List.of());
         assertEquals(0, model.getRowCount());
     }

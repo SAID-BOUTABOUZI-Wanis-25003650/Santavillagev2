@@ -3,6 +3,7 @@ package fr.univamu.iut.santavillage.simulation;
 import java.time.Duration;
 import java.util.Objects;
 
+import fr.univamu.iut.santavillage.model.werewolf.Colony;
 import fr.univamu.iut.santavillage.exception.ActionLimitReachedException;
 import fr.univamu.iut.santavillage.exception.ResidentNotFoundException;
 import fr.univamu.iut.santavillage.exception.VillageException;
@@ -227,7 +228,24 @@ public class SantaVillageGame implements AutoCloseable {
                 "Ensuite, passe à l'unité de temps suivante pour récupérer tes actions.",
                 "",
                 "Conseils : envoie les affamés à la confiserie et les fatigués au dortoir,",
-                "ne laisse pas les humanoïdes avec les loups, vide puis nettoie les bâtiments sales.");
+                "ne laisse pas les humanoïdes avec les loups, vide puis nettoie les bâtiments sales.",
+                "",
+                "=== Les lycanthropes (loups-garous) ===",
+                "Ils vivent en meutes, une par enclos. Tu ne les contrôles PAS : la meute vit toute seule.",
+                "  - Rangs : α (alpha, le chef), puis β, γ, δ... et ω (oméga, le souffre-douleur).",
+                "    Le mâle α et la femelle α forment le couple qui a les petits.",
+                "  - Les loups se défient entre eux pour monter en rang : le plus fort (force, âge, rang)",
+                "    gagne et prend la place de l'autre. Un loup vaincu ou un ω peut quitter la meute :",
+                "    il devient solitaire.",
+                "  - Saison des amours un jour sur " + Colony.MATING_CYCLE_DAYS
+                        + " : le couple α a de 1 à 7 louveteaux. Les meutes chassent pour manger.",
+                "  - Parfois un loup prend forme humaine pendant quelques unités de temps.",
+                "Ce que tu peux faire :",
+                "  - déplacer un loup SOLITAIRE (un loup en meute ne peut pas être déplacé seul) ;",
+                "  - un mâle et une femelle adultes solitaires dans le même enclos fondent une nouvelle meute ;",
+                "  - surveiller : un loup dans le même bâtiment que des humanoïdes peut en dévorer un",
+                "    (surtout s'ils dorment). Les humanoïdes qui le voient perdent de la magie.",
+                "Pour voir les meutes, les rangs et les solitaires : choix 3 en console, bouton Colonie à l'écran.");
     }
 
     private void ensurePlaying() throws ActionLimitReachedException {

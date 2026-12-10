@@ -6,6 +6,7 @@ import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
 import fr.univamu.iut.santavillage.model.resident.Resident;
+import fr.univamu.iut.santavillage.model.resident.Werewolf;
 
 /**
  * Modèle de tableau affichant les personnages d'un bâtiment (adaptateur
@@ -44,6 +45,19 @@ public class ResidentTableModel extends AbstractTableModel {
         return this.residents.get(row);
     }
 
+    /**
+     * Espèce affichée ; pour un lycanthrope on ajoute son rang ou « solitaire ».
+     *
+     * @param resident le personnage
+     * @return le texte de la colonne Espèce
+     */
+    private String speciesOf(Resident resident) {
+        if (resident instanceof Werewolf werewolf) {
+            return "loup " + (werewolf.isSolitary() ? "solitaire" : "rang " + werewolf.getRank().getLetter());
+        }
+        return resident.getSpeciesName();
+    }
+
     @Override
     public int getRowCount() {
         return this.residents.size();
@@ -73,7 +87,7 @@ public class ResidentTableModel extends AbstractTableModel {
         return switch (column) {
             case 0 -> resident.getId();
             case 1 -> resident.getName();
-            case 2 -> resident.getSpeciesName();
+            case 2 -> this.speciesOf(resident);
             case 3 -> resident.getSex().toString();
             case 4 -> resident.getAge();
             case 5 -> resident.getHunger();

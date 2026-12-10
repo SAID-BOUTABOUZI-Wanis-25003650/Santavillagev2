@@ -27,6 +27,10 @@ import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.JTable;
 import javax.swing.JTextArea;
+import javax.swing.JTextPane;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.SimpleAttributeSet;
+import javax.swing.text.StyleConstants;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.Timer;
@@ -38,6 +42,7 @@ import fr.univamu.iut.santavillage.model.building.Building;
 import fr.univamu.iut.santavillage.model.building.BuildingType;
 import fr.univamu.iut.santavillage.model.building.Cleanliness;
 import fr.univamu.iut.santavillage.model.resident.Resident;
+import fr.univamu.iut.santavillage.model.resident.Werewolf;
 import fr.univamu.iut.santavillage.model.village.Village;
 import fr.univamu.iut.santavillage.simulation.GameStatus;
 import fr.univamu.iut.santavillage.simulation.SantaVillageGame;
@@ -63,6 +68,10 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
     private static final Color WARNING_ORANGE = new Color(230, 120, 0);
     private static final Color LIGHT_RED = new Color(255, 205, 210);
     private static final Color SELECTION_BLUE = new Color(187, 222, 251);
+    private static final Color INFO_BLUE = new Color(21, 101, 192);
+    private static final Color WOLF_BROWN = new Color(121, 63, 20);
+    private static final Color PRANK_PURPLE = new Color(123, 31, 162);
+    private static final Color GREY = new Color(110, 110, 110);
     private static final Color LIGHT_ORANGE = new Color(255, 224, 178);
     private static final Font TEXT_FONT = new Font(Font.SANS_SERIF, Font.PLAIN, 15);
 
@@ -72,7 +81,7 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
     private final JList<Building> buildingList = new JList<>(buildingListModel);
     private final ResidentTableModel residentTableModel = new ResidentTableModel();
     private final JTable residentTable = new JTable(residentTableModel);
-    private final JTextArea logArea = new JTextArea();
+    private final JTextPane logArea = new JTextPane();
     private final JLabel summaryLabel = new JLabel();
     private final JLabel clockLabel = new JLabel();
     private final JLabel magicLabel = new JLabel();
@@ -162,14 +171,19 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         GaugeRenderer gauge = new GaugeRenderer();
         this.residentTable.getColumnModel().getColumn(5).setCellRenderer(gauge);
         this.residentTable.getColumnModel().getColumn(6).setCellRenderer(gauge);
+        // Espèce, magie et activité en couleur.
+        ResidentRenderer colored = new ResidentRenderer();
+        this.residentTable.getColumnModel().getColumn(2).setCellRenderer(colored);
+        this.residentTable.getColumnModel().getColumn(7).setCellRenderer(colored);
+        this.residentTable.getColumnModel().getColumn(8).setCellRenderer(colored);
         this.residentTable.getColumnModel().getColumn(0).setMaxWidth(50);
         this.residentTable.getColumnModel().getColumn(1).setPreferredWidth(170);
+        this.residentTable.getColumnModel().getColumn(2).setPreferredWidth(150);
         JScrollPane residentScroll = new JScrollPane(residentTable);
-        residentScroll.setBorder(BorderFactory.createTitledBorder("Personnages du bâtiment sélectionné"));
+        residentScroll.setBorder(BorderFactory.createTitledBorder(
+                "Personnages du bâtiment sélectionné   (faim / fatigue : orange à 50, rouge à 80)"));
 
         this.logArea.setEditable(false);
-        this.logArea.setLineWrap(true);
-        this.logArea.setWrapStyleWord(true);
         this.logArea.setFont(TEXT_FONT);
         this.logArea.setMargin(new java.awt.Insets(6, 8, 6, 8));
         JScrollPane logScroll = new JScrollPane(logArea);
@@ -334,8 +348,13 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         double ratio = (magic - lose) / (double) (win - lose);
         this.magicLabel.setForeground(ratio < 0.33 ? CHRISTMAS_RED : ratio < 0.6 ? WARNING_ORANGE : CHRISTMAS_GREEN);
         this.magicLabel.setText("Magie de Noël : " + magic + "   (défaite à " + lose + ", victoire à " + win + ")");
-        this.summaryLabel.setText(String.format("%s  |  actions restantes : %d  |  unité de temps n°%d",
-                this.village.describe(), this.game.getRemainingActions(), this.game.getEngine().getTurn()));
+        int actions = this.game.getRemainingActions();
+        this.summaryLabel.setText(String.format("<html><font color='%s'><b>Actions restantes : %d / %d</b></font>"
+                + " &nbsp;&nbsp;|&nbsp;&nbsp; <font color='#7b1fa2'><b>Unité de temps n°%d</b></font> (tournée possible à partir de %d)"
+                + " &nbsp;&nbsp;|&nbsp;&nbsp; <font color='#555555'>%d personnages, %d bâtiments</font></html>",
+                actions == 0 ? "#c62828" : "#1565c0", actions, this.game.getDifficulty().getActionsPerTurn(),
+                this.game.getEngine().getTurn(), SimulationEngine.PREPARATION_TURNS,
+                this.village.getResidentCount(), this.village.getBuildings().size()));
         this.clockLabel.setText(this.currentTime());
     }
 
@@ -363,8 +382,45 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
     }
 
     private void log(String line) {
-        this.logArea.append(line + System.lineSeparator());
+        SimpleAttributeSet style = new SimpleAttributeSet();
+        StyleConstants.setForeground(style, colorOf(line));
+        StyleConstants.setBold(style, line.startsWith("—") || line.contains("dévoré"));
+        try {
+            this.logArea.getDocument().insertString(this.logArea.getDocument().getLength(), line + "\n", style);
+        } catch (BadLocationException e) {
+            // Impossible : on écrit toujours à la fin du texte.
+        }
         this.logArea.setCaretPosition(this.logArea.getDocument().getLength());
+    }
+
+    /**
+     * Couleur d'une ligne du journal selon ce qui s'est passé.
+     *
+     * @param line la ligne du journal
+     * @return la couleur à utiliser
+     */
+    private static Color colorOf(String line) {
+        String text = line.toLowerCase();
+        if (line.startsWith("—")) {
+            return INFO_BLUE;
+        }
+        if (text.contains("dévoré") || text.contains("fondu") || text.contains("s'éteint") || text.contains("rien à manger")) {
+            return CHRISTMAS_RED;
+        }
+        if (text.contains("sale")) {
+            return WARNING_ORANGE;
+        }
+        if (text.contains("farce") || text.contains("farceur")) {
+            return PRANK_PURPLE;
+        }
+        if (text.contains("meute") || text.contains("domin") || text.contains("hurlement") || text.contains("louveteau")
+                || text.contains("solitaire") || text.contains("ω") || text.contains("rang") || text.contains("humain")) {
+            return WOLF_BROWN;
+        }
+        if (text.contains("livraison") || text.contains("entretenu") || text.contains("transféré") || text.contains("construit")) {
+            return CHRISTMAS_GREEN;
+        }
+        return Color.DARK_GRAY;
     }
 
     private void warn(String message) {
@@ -375,7 +431,14 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
      * Affiche le tutoriel « Comment jouer ? ».
      */
     public void showHelp() {
-        this.showText("Comment jouer ?", this.game.howToPlay());
+        String legend = String.join("\n", "",
+                "=== Les couleurs de l'écran ===",
+                "  Magie de Noël : verte = ça va, orange = attention, rouge = proche de la défaite",
+                "  Bâtiments : ● vert propre, ● orange correct, ● rouge sale (à vider puis entretenir)",
+                "  Faim / fatigue : case orange à 50, rouge à 80 (le personnage perd de la magie)",
+                "  Espèce : bleu = humanoïde, marron = créature, rouge = lycanthrope (avec son rang α, β... ou solitaire)",
+                "  Journal : rouge = drame, orange = saleté, violet = farce, marron = loups, vert = tes actions");
+        this.showText("Comment jouer ?", this.game.howToPlay() + "\n" + legend);
     }
 
     private void showText(String title, String text) {
@@ -435,6 +498,42 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
                 int gauge = value instanceof Integer number ? number : 0;
                 this.setBackground(gauge >= 80 ? LIGHT_RED : gauge >= 50 ? LIGHT_ORANGE : table.getBackground());
             }
+            return this;
+        }
+    }
+
+    /**
+     * Couleurs du tableau : espèce (humanoïde, créature, loup), magie et activité.
+     */
+    private final class ResidentRenderer extends DefaultTableCellRenderer {
+
+        private static final long serialVersionUID = 1L;
+
+        @Override
+        public Component getTableCellRendererComponent(JTable table, Object value, boolean selected, boolean focused,
+                int row, int column) {
+            super.getTableCellRendererComponent(table, value, selected, focused, row, column);
+            Resident resident = SantaVillageFrame.this.residentTableModel.getResidentAt(table.convertRowIndexToModel(row));
+            Color color = Color.BLACK;
+            this.setFont(table.getFont());
+            this.setHorizontalAlignment(LEFT);
+            if (column == 2) {
+                color = resident instanceof Werewolf ? CHRISTMAS_RED : resident.isHumanoid() ? INFO_BLUE : WOLF_BROWN;
+            } else if (column == 7) {
+                int magic = resident.getChristmasMagic();
+                color = magic >= Resident.INITIAL_MAGIC ? CHRISTMAS_GREEN : magic >= Resident.INITIAL_MAGIC / 2 ? WARNING_ORANGE
+                        : CHRISTMAS_RED;
+                this.setFont(table.getFont().deriveFont(Font.BOLD));
+                this.setHorizontalAlignment(CENTER);
+            } else if (column == 8) {
+                color = switch (resident.getActivity()) {
+                    case IDLE -> GREY;
+                    case RESTING -> INFO_BLUE;
+                    case EATING -> WARNING_ORANGE;
+                    default -> CHRISTMAS_GREEN;
+                };
+            }
+            this.setForeground(color);
             return this;
         }
     }
