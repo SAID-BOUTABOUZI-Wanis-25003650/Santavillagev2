@@ -162,7 +162,7 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         actions.add(button("Construire", this::build));
         actions.add(button("Colonie", this::showColony));
         actions.add(button("Classement", this::showRanking));
-        actions.add(button("Comment jouer ?", () -> this.showText("Comment jouer ?", this.game.howToPlay())));
+        actions.add(button("Comment jouer ?", this::showHelp));
         this.nextTurnButton.addActionListener(event -> this.nextTurn());
         this.nextTurnButton.setForeground(CHRISTMAS_RED);
         actions.add(this.nextTurnButton);
@@ -332,6 +332,13 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
 
     private void warn(String message) {
         JOptionPane.showMessageDialog(this, message, "Action impossible", JOptionPane.WARNING_MESSAGE);
+    }
+
+    /**
+     * Affiche le tutoriel « Comment jouer ? ».
+     */
+    public void showHelp() {
+        this.showText("Comment jouer ?", this.game.howToPlay());
     }
 
     private void showText(String title, String text) {

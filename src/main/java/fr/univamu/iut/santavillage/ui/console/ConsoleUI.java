@@ -97,7 +97,8 @@ public class ConsoleUI implements SimulationListener {
         this.running = true;
         this.io.println("=== Bienvenue au " + this.village.getName() + " (difficulté " + this.game.getDifficulty() + ") ===");
         this.io.println("Objectif : faire monter la magie de Noël pour lancer la tournée du Père Noël.");
-        this.io.println("Première partie ? Tape 10 pour savoir comment jouer.");
+        this.io.println(this.game.howToPlay());
+        this.io.println("(tape 10 pour revoir cette aide)");
         this.io.println(this.village.describe());
         while (this.running && !this.game.getStatus().isOver()) {
             this.showMenu();

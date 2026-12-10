@@ -44,7 +44,10 @@ public final class GuiLauncher {
             try {
                 SantaVillageGame game = SantaVillageGame.newDefaultGame(chosen.get(), seed);
                 game.startClock();
-                new SantaVillageFrame(game).setVisible(true);
+                SantaVillageFrame frame = new SantaVillageFrame(game);
+                frame.setVisible(true);
+                // Le tutoriel s'affiche au lancement.
+                frame.showHelp();
             } catch (VillageException e) {
                 JOptionPane.showMessageDialog(null, e.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
             }
