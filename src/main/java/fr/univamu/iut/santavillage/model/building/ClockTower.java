@@ -9,7 +9,7 @@ import java.time.LocalTime;
  * l'heure. Ses méthodes sont synchronisées car l'heure avance dans un fil
  * d'exécution dédié.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class ClockTower extends NonHostingBuilding {
 

@@ -10,7 +10,7 @@ import fr.univamu.iut.santavillage.model.resident.Sex;
  * Chalet dortoir : non mixte, il permet aux humanoïdes (et aux lycanthropes
  * sous forme humaine) de se reposer.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class Dormitory extends ResidentBuilding<Resident> {
 

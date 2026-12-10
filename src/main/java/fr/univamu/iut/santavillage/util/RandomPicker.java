@@ -9,7 +9,7 @@ import java.util.random.RandomGenerator;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public final class RandomPicker {
 

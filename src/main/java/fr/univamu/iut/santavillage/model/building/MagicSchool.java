@@ -10,7 +10,7 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
  * École de magie : lieu où les êtres fantastiques peuvent se comporter
  * librement comme tels.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class MagicSchool extends ResidentBuilding<Resident> {
 

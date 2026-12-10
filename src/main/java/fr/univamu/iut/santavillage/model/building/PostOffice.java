@@ -8,7 +8,7 @@ import fr.univamu.iut.santavillage.model.resident.PostalElf;
 /**
  * Bureau de poste : lieu de travail des elfes postiers, interdit aux créatures.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class PostOffice extends ResidentBuilding<PostalElf> {
 

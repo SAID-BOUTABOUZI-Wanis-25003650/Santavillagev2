@@ -22,7 +22,7 @@ import fr.univamu.iut.santavillage.simulation.TutorialPage;
  * Fenêtre du tutoriel, une page à la fois avec Précédent / Suivant.
  *
  * @author DAMEZ Jean
- * @author Tasnim
+ * @author Tasnim Sebri
  * @author Wanis Said Boutabouzi
  */
 public class TutorialDialog extends JDialog {

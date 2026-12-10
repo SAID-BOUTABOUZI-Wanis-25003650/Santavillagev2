@@ -25,7 +25,7 @@ import fr.univamu.iut.santavillage.model.resident.VisitingChild;
  * parcours et les cas communs, puis délègue à performActivity.
  *
  * @param <T> type des personnages accueillis
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public abstract class ResidentBuilding<T extends Resident> extends Building {
 

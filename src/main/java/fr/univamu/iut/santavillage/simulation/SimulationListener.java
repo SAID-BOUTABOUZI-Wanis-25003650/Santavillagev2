@@ -7,7 +7,7 @@ package fr.univamu.iut.santavillage.simulation;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 @FunctionalInterface
 public interface SimulationListener {

@@ -16,7 +16,7 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
  * (maison du Père Noël, tour de l'horloge, réserves) ne peuvent accueillir
  * aucun personnage.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public abstract class Building {
 

@@ -8,7 +8,7 @@ import java.util.List;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public interface SortAlgorithm {
 

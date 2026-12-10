@@ -14,7 +14,7 @@ bonshommes de neige et esprits du Nord. S'il ne fait rien, la magie s'éteint et
 |-----|--------|------|
 | DAMEZ | Jean | Père Noël, colonie de lycanthropes (TD4) |
 | SAID BOUTABOUZI | Wanis | Personnages et nourriture |
-| *à compléter* | Tasnim | Bâtiments |
+| SEBRI | Tasnim | Bâtiments |
 
 Le village, la simulation, les interfaces (console et Swing), les tests et la documentation ont été
 réalisés ensemble.
@@ -27,7 +27,7 @@ réalisés ensemble.
 ## Compiler, tester, lancer
 
 ```bash
-mvn verify                      # compilation + 171 tests JUnit 5 + rapport JaCoCo
+mvn verify                      # compilation + 175 tests JUnit 5 + rapport JaCoCo
 mvn javadoc:javadoc             # Javadoc dans target/reports/apidocs
 mvn package -DskipTests         # jar exécutable dans target/
 java -jar target/pere-noel-1.0.0.jar             # mode console
@@ -37,7 +37,7 @@ java -jar target/pere-noel-1.0.0.jar --gui       # interface graphique Swing
 Options : `--difficulty=easy|normal|hard` (sinon demandée au lancement), `--seed=N` pour rejouer
 exactement la même partie.
 
-- Rapport de couverture : `target/site/jacoco/index.html` (environ 94 % des instructions)
+- Rapport de couverture : `target/site/jacoco/index.html` (environ 93 % des instructions)
 - Intégration continue : GitHub Actions (`.github/workflows/ci.yml`) à chaque *push* et *pull request*,
   avec publication du rapport JaCoCo et de la Javadoc en artefacts.
 

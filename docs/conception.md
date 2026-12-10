@@ -272,7 +272,7 @@ Père Noël, et un transfert refusé laisse le personnage à sa place.
 
 ### 3.8 Stratégie de tests
 
-- 171 tests JUnit 5 (dont tests paramétrés) couvrant chaque paquetage ; couverture JaCoCo ≈ 94 %.
+- 175 tests JUnit 5 (dont tests paramétrés) couvrant chaque paquetage ; couverture JaCoCo ≈ 93 %.
 - Générateurs aléatoires injectés (graines fixes) pour des tests déterministes.
 - Test de simulation longue de la colonie (300 unités) vérifiant les invariants (un seul α par sexe,
   membres vivants et présents dans l'enclos de la meute).

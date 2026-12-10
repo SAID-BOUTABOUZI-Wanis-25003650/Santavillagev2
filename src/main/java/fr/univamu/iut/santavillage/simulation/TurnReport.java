@@ -12,7 +12,7 @@ import java.util.List;
  * @param status     état de la partie
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public record TurnReport(int turn, String time, List<String> events, int totalMagic, GameStatus status) {
 

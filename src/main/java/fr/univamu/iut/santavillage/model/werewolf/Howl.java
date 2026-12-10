@@ -24,6 +24,8 @@ public sealed interface Howl permits BelongingHowl, DominationHowl, SubmissionHo
      * @return les caractéristiques du hurlement
      */
     default String describe() {
-        return "Hurlement de " + this.kind() + " émis par " + this.emitter().getName();
+        // « d'agressivité » mais « de meute » : on élide devant une voyelle.
+        String article = "aeiouéè".indexOf(this.kind().charAt(0)) >= 0 ? "d'" : "de ";
+        return "Hurlement " + article + this.kind() + " émis par " + this.emitter().getName();
     }
 }

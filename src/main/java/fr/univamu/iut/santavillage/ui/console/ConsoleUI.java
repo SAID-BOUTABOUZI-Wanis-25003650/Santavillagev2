@@ -26,7 +26,7 @@ import fr.univamu.iut.santavillage.util.sort.MergeSort;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class ConsoleUI implements SimulationListener {
 

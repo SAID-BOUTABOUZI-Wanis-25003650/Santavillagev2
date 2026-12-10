@@ -9,9 +9,9 @@ sans intervention, la partie est perdue ; une gestion attentive permet de lancer
 
 | Indicateur | Valeur |
 |---|---|
-| Lignes de code Java (sources + tests) | environ 9 500 |
-| Tests unitaires JUnit 5 | 171, tous au vert |
-| Couverture JaCoCo (instructions) | environ 94 % |
+| Lignes de code Java (sources + tests) | environ 10 200 |
+| Tests unitaires JUnit 5 | 175, tous au vert |
+| Couverture JaCoCo (instructions) | environ 93 % |
 | Pull requests | 8 (une par fonctionnalité, intégration continue verte) |
 | Issues GitHub | 8 (une par fonctionnalité) |
 

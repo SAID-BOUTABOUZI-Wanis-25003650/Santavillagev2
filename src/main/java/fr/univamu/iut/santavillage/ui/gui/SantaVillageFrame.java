@@ -58,7 +58,7 @@ import fr.univamu.iut.santavillage.util.sort.MergeSort;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class SantaVillageFrame extends JFrame implements SimulationListener {
 
@@ -190,7 +190,8 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         logScroll.setBorder(BorderFactory.createTitledBorder("Journal du village"));
 
         JSplitPane right = new JSplitPane(JSplitPane.VERTICAL_SPLIT, residentScroll, logScroll);
-        right.setResizeWeight(0.6);
+        right.setResizeWeight(0.5);
+        right.setDividerLocation(330);
         JSplitPane center = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, buildingScroll, right);
         center.setResizeWeight(0.3);
         center.setDividerLocation(500);

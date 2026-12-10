@@ -10,7 +10,7 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
  * Bâtiment ne pouvant accueillir aucun personnage (maison du Père Noël,
  * tour de l'horloge, réserves).
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public abstract class NonHostingBuilding extends Building {
 

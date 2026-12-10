@@ -3,6 +3,7 @@ package fr.univamu.iut.santavillage.model.werewolf;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -78,7 +79,9 @@ public class Colony {
      */
     public Colony(Supplier<? extends Collection<Enclosure>> territories) {
         this.territories = Objects.requireNonNull(territories);
-        this.packsByTerritory = new HashMap<>();
+        // LinkedHashMap : les meutes sont parcourues dans l'ordre de création,
+        // donc une partie avec la même graine se déroule toujours pareil.
+        this.packsByTerritory = new LinkedHashMap<>();
         this.lastMatingSeason = new HashMap<>();
     }
 

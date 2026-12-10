@@ -3,7 +3,7 @@ package fr.univamu.iut.santavillage.model.building;
 /**
  * Degré de propreté d'un bâtiment.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public enum Cleanliness {
 

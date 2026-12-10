@@ -6,7 +6,7 @@ package fr.univamu.iut.santavillage.exception;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class VillageException extends Exception {
 

@@ -3,7 +3,7 @@ package fr.univamu.iut.santavillage.model.building;
 /**
  * Maison du Père Noël : bâtiment unique ne pouvant accueillir aucun personnage.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class SantaHouse extends NonHostingBuilding {
 

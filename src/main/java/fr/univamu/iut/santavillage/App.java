@@ -25,7 +25,7 @@ import fr.univamu.iut.santavillage.ui.gui.GuiLauncher;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  * @version 1.0.0
  */
 public final class App {

@@ -14,7 +14,7 @@ import fr.univamu.iut.santavillage.model.resident.Werewolf;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class ResidentTableModel extends AbstractTableModel {
 

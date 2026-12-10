@@ -14,7 +14,7 @@ import fr.univamu.iut.santavillage.model.food.Food;
  * pas d'entretien. Les méthodes sont synchronisées car plusieurs confiseries
  * peuvent y puiser en parallèle.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class Storehouse extends NonHostingBuilding {
 

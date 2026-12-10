@@ -9,7 +9,7 @@ import fr.univamu.iut.santavillage.model.resident.ResidentType;
  * Enclos : il n'accueille qu'un type de créature à la fois et leur permet
  * de se reposer. Certains enclos sont ouverts.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class Enclosure extends ResidentBuilding<Creature> {
 

@@ -17,7 +17,7 @@ import fr.univamu.iut.santavillage.simulation.SantaVillageGame;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public final class GuiLauncher {
 

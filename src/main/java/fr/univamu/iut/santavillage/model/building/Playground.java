@@ -11,7 +11,7 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
  * Aire de jeux : lieu de divertissement ouvert, où les êtres fantastiques
  * peuvent se comporter librement. Elle se salit deux fois plus vite.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class Playground extends ResidentBuilding<Resident> {
 

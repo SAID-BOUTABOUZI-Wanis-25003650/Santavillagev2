@@ -25,7 +25,7 @@ import fr.univamu.iut.santavillage.util.sort.SortAlgorithm;
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class Village {
 

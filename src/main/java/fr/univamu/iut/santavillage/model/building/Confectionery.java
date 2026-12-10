@@ -12,7 +12,7 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
  * Confiserie : elle permet à tous les personnages de se restaurer, en
  * puisant dans la réserve qui l'approvisionne.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class Confectionery extends ResidentBuilding<Resident> {
 

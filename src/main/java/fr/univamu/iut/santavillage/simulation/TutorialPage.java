@@ -6,7 +6,7 @@ package fr.univamu.iut.santavillage.simulation;
  * @param title titre de la page
  * @param text  contenu de la page
  * @author DAMEZ Jean
- * @author Tasnim
+ * @author Tasnim Sebri
  * @author Wanis Said Boutabouzi
  */
 public record TutorialPage(String title, String text) {

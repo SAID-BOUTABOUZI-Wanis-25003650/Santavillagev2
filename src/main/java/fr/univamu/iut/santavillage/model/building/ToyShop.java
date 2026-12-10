@@ -9,7 +9,7 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
 /**
  * Boutique de jouets : lieu de divertissement interdit aux créatures.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class ToyShop extends ResidentBuilding<Resident> {
 

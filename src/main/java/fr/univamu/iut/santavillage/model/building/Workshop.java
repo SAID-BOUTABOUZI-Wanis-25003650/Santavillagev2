@@ -12,7 +12,7 @@ import fr.univamu.iut.santavillage.model.resident.Worker;
  * Atelier de fabrication : lieu de travail des lutins et des fées de Noël,
  * interdit aux créatures.
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public class Workshop extends ResidentBuilding<Humanoid> {
 

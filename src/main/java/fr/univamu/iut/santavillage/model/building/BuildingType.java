@@ -8,7 +8,7 @@ import fr.univamu.iut.santavillage.model.resident.Sex;
  * Types de bâtiments que le Père Noël peut faire construire, avec leurs
  * dimensions standard (modèle de conception Fabrique).
  *
- * @author Tasnim
+ * @author Tasnim Sebri
  */
 public enum BuildingType {
 
