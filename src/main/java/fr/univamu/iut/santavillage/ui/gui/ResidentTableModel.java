@@ -9,7 +9,7 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
 
 /**
  * Modèle de tableau affichant les personnages d'un bâtiment (adaptateur
- * entre le modèle métier et le composant Swing {@code JTable}).
+ * entre le modèle métier et le composant Swing JTable).
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi

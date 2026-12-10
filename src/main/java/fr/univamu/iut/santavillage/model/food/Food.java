@@ -58,7 +58,7 @@ public enum Food {
     }
 
     /**
-     * @return {@code true} si la nourriture est une friandise
+     * @return true si la nourriture est une friandise
      */
     public boolean isTreat() {
         return this.treat;

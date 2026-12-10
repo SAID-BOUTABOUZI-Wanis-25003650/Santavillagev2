@@ -79,10 +79,6 @@ public class Pack implements Iterable<Werewolf> {
         this.members = new ArrayList<>();
     }
 
-    // ------------------------------------------------------------------
-    // Composition de la meute
-    // ------------------------------------------------------------------
-
     /**
      * Crée une nouvelle hiérarchie de meute avec un ensemble de lycanthropes :
      * le couple α est formé du mâle adulte et de la femelle adulte les plus
@@ -151,7 +147,7 @@ public class Pack implements Iterable<Werewolf> {
      * membre du couple α, le couple est reconstitué.
      *
      * @param werewolf lycanthrope à retirer
-     * @return {@code true} s'il faisait partie de la meute
+     * @return true s'il faisait partie de la meute
      */
     public boolean remove(Werewolf werewolf) {
         if (!this.members.contains(werewolf)) {
@@ -198,10 +194,6 @@ public class Pack implements Iterable<Werewolf> {
         female.ifPresent(chosen -> chosen.setRank(Rank.ALPHA));
         this.alphaCouple = female.map(chosen -> new AlphaCouple(male, chosen)).orElse(null);
     }
-
-    // ------------------------------------------------------------------
-    // Dynamique de la hiérarchie
-    // ------------------------------------------------------------------
 
     /**
      * Un lycanthrope tente d'en dominer un autre. La tentative n'a lieu que
@@ -342,10 +334,6 @@ public class Pack implements Iterable<Werewolf> {
         return removed;
     }
 
-    // ------------------------------------------------------------------
-    // Consultation
-    // ------------------------------------------------------------------
-
     /**
      * @return les membres triés par ordre hiérarchique (copie)
      */
@@ -370,7 +358,7 @@ public class Pack implements Iterable<Werewolf> {
     }
 
     /**
-     * @return {@code true} si la meute n'a plus de membre
+     * @return true si la meute n'a plus de membre
      */
     public boolean isEmpty() {
         return this.members.isEmpty();
@@ -378,7 +366,7 @@ public class Pack implements Iterable<Werewolf> {
 
     /**
      * @param werewolf lycanthrope
-     * @return {@code true} s'il appartient à la meute
+     * @return true s'il appartient à la meute
      */
     public boolean contains(Werewolf werewolf) {
         return this.members.contains(werewolf);
@@ -448,10 +436,6 @@ public class Pack implements Iterable<Werewolf> {
     public String toString() {
         return this.name;
     }
-
-    // ------------------------------------------------------------------
-    // Outils internes
-    // ------------------------------------------------------------------
 
     private void enroll(Werewolf werewolf) {
         if (werewolf.getPack() != null && werewolf.getPack() != this) {

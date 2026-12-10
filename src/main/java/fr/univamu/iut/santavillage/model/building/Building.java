@@ -11,10 +11,10 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
 /**
  * Bâtiment du village du Père Noël.
  *
- * <p>Un bâtiment possède une superficie, une capacité d'accueil, un degré de
+ * Un bâtiment possède une superficie, une capacité d'accueil, un degré de
  * propreté et éventuellement des personnages présents. Certains bâtiments
  * (maison du Père Noël, tour de l'horloge, réserves) ne peuvent accueillir
- * aucun personnage.</p>
+ * aucun personnage.
  *
  * @author Tasnim
  */
@@ -32,7 +32,7 @@ public abstract class Building {
      * @param name     nom du bâtiment
      * @param area     superficie en m² (strictement positive)
      * @param capacity capacité d'accueil (positive ou nulle)
-     * @param open     {@code true} si le bâtiment est ouvert (en plein air)
+     * @param open     true si le bâtiment est ouvert (en plein air)
      */
     protected Building(String name, double area, int capacity, boolean open) {
         if (name == null || name.isBlank()) {
@@ -73,7 +73,7 @@ public abstract class Building {
      * Fait sortir un personnage du bâtiment.
      *
      * @param resident personnage à faire sortir
-     * @return {@code true} si le personnage était présent
+     * @return true si le personnage était présent
      */
     public abstract boolean remove(Resident resident);
 
@@ -82,7 +82,7 @@ public abstract class Building {
      * (indépendamment de la place disponible).
      *
      * @param resident personnage
-     * @return {@code true} s'il est admis
+     * @return true s'il est admis
      */
     public abstract boolean admits(Resident resident);
 
@@ -96,14 +96,14 @@ public abstract class Building {
     public abstract List<String> runActivities(RandomGenerator random);
 
     /**
-     * @return {@code true} si le bâtiment peut accueillir des personnages
+     * @return true si le bâtiment peut accueillir des personnages
      */
     public boolean canHostResidents() {
         return this.capacity > 0;
     }
 
     /**
-     * @return {@code true} si le bâtiment nécessite un entretien régulier
+     * @return true si le bâtiment nécessite un entretien régulier
      */
     public boolean requiresMaintenance() {
         return true;
@@ -144,7 +144,7 @@ public abstract class Building {
     }
 
     /**
-     * @return {@code true} si le bâtiment est sale et vide, donc entretenable
+     * @return true si le bâtiment est sale et vide, donc entretenable
      */
     public boolean canBeMaintained() {
         return this.requiresMaintenance() && this.cleanliness.isDirty() && this.getResidentCount() == 0;
@@ -158,7 +158,7 @@ public abstract class Building {
     }
 
     /**
-     * @return {@code true} si la capacité d'accueil est atteinte
+     * @return true si la capacité d'accueil est atteinte
      */
     public boolean isFull() {
         return this.getResidentCount() >= this.capacity;
@@ -197,7 +197,7 @@ public abstract class Building {
     }
 
     /**
-     * @return {@code true} si le bâtiment est ouvert (en plein air)
+     * @return true si le bâtiment est ouvert (en plein air)
      */
     public boolean isOpen() {
         return this.open;

@@ -9,7 +9,7 @@ import fr.univamu.iut.santavillage.model.resident.Werewolf;
  *
  * @param emitter lycanthrope émetteur
  * @param pack    meute revendiquée
- * @param reply   {@code true} s'il s'agit d'une réponse à un autre hurlement
+ * @param reply   true s'il s'agit d'une réponse à un autre hurlement
  * @author DAMEZ Jean
  */
 public record BelongingHowl(Werewolf emitter, Pack pack, boolean reply) implements Howl {

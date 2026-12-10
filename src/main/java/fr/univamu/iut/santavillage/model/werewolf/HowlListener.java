@@ -3,7 +3,7 @@ package fr.univamu.iut.santavillage.model.werewolf;
 import java.util.Optional;
 
 /**
- * Observateur des hurlements (modèle de conception <em>Observateur</em>) :
+ * Observateur des hurlements (modèle de conception Observateur) :
  * la colonie diffuse chaque hurlement à tous ses lycanthropes, qui peuvent
  * y répondre.
  *

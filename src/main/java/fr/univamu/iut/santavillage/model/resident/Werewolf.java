@@ -15,9 +15,9 @@ import fr.univamu.iut.santavillage.model.werewolf.Rank;
  * Lycanthrope (loup-garou) : créature fantastique vivant en meute (TD4) ou
  * en solitaire.
  *
- * <p>En plus des caractéristiques communes, un lycanthrope possède une
+ * En plus des caractéristiques communes, un lycanthrope possède une
  * catégorie d'âge, une force, un facteur de domination, un rang, un niveau
- * calculé, un facteur d'impétuosité et éventuellement une meute.</p>
+ * calculé, un facteur d'impétuosité et éventuellement une meute.
  *
  * @author Wanis Said Boutabouzi
  */
@@ -72,8 +72,8 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @param name        nom
      * @param sex         sexe
      * @param age         âge en années
-     * @param strength    force (1 à {@link #MAX_STRENGTH})
-     * @param impetuosity impétuosité (0 à {@link #MAX_IMPETUOSITY})
+     * @param strength    force (1 à MAX_STRENGTH)
+     * @param impetuosity impétuosité (0 à MAX_IMPETUOSITY)
      */
     public Werewolf(String name, Sex sex, int age, int strength, int impetuosity) {
         super(name, sex, age);
@@ -103,10 +103,6 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
         return this.getName() + " hurle à la lune.";
     }
 
-    // ------------------------------------------------------------------
-    // Caractéristiques propres (TD4)
-    // ------------------------------------------------------------------
-
     /**
      * @return la catégorie d'âge, déduite de l'âge
      */
@@ -115,7 +111,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
     }
 
     /**
-     * @return {@code true} si le lycanthrope est adulte
+     * @return true si le lycanthrope est adulte
      */
     public boolean isAdult() {
         return this.getAgeCategory() == AgeCategory.ADULT;
@@ -138,7 +134,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * adversaire (jusqu'à moitié).
      *
      * @param other autre lycanthrope
-     * @return {@code true} s'il pense pouvoir le dominer
+     * @return true s'il pense pouvoir le dominer
      */
     public boolean considersWeakerOrEqual(Werewolf other) {
         double perceivedStrength = other.strength * (1.0 - this.impetuosity / (2.0 * MAX_IMPETUOSITY));
@@ -186,7 +182,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
     }
 
     /**
-     * @return {@code true} si le lycanthrope est en capacité d'entendre et de hurler
+     * @return true si le lycanthrope est en capacité d'entendre et de hurler
      */
     public boolean canHowl() {
         return this.isAlive() && !this.isInHumanForm();
@@ -195,7 +191,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
     /**
      * Quitte sa meute pour devenir solitaire.
      *
-     * @return {@code true} si le lycanthrope appartenait à une meute
+     * @return true si le lycanthrope appartenait à une meute
      */
     public boolean leavePack() {
         if (this.pack == null) {
@@ -212,7 +208,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * (ce qui équivaut à sa mort dans la simulation).
      *
      * @param random générateur aléatoire
-     * @return {@code true} si le lycanthrope a définitivement quitté le village
+     * @return true si le lycanthrope a définitivement quitté le village
      * @throws ActionNotAllowedException si le lycanthrope n'est plus actif
      */
     public boolean transformIntoHuman(RandomGenerator random) throws ActionNotAllowedException {
@@ -237,7 +233,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
     }
 
     /**
-     * @return {@code true} si le lycanthrope est actuellement sous forme humaine
+     * @return true si le lycanthrope est actuellement sous forme humaine
      */
     public boolean isInHumanForm() {
         return this.humanFormTurnsLeft > 0;
@@ -247,7 +243,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * Sous forme humaine et solitaire, un lycanthrope peut se rendre dans les
      * mêmes lieux que les humanoïdes.
      *
-     * @return {@code true} s'il est sous forme humaine et solitaire
+     * @return true s'il est sous forme humaine et solitaire
      */
     @Override
     public boolean canPassAsHumanoid() {
@@ -261,10 +257,6 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
             this.humanFormTurnsLeft--;
         }
     }
-
-    // ------------------------------------------------------------------
-    // Accesseurs et mutateurs utilisés par la meute
-    // ------------------------------------------------------------------
 
     /**
      * @return la force
@@ -309,7 +301,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
     }
 
     /**
-     * @return le rang de domination, ou {@code null} si le lycanthrope est solitaire
+     * @return le rang de domination, ou null si le lycanthrope est solitaire
      */
     public Rank getRank() {
         return this.rank;
@@ -318,14 +310,14 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
     /**
      * Modifie le rang. Réservé à la gestion de la meute.
      *
-     * @param rank nouveau rang ({@code null} pour un solitaire)
+     * @param rank nouveau rang (null pour un solitaire)
      */
     public void setRank(Rank rank) {
         this.rank = rank;
     }
 
     /**
-     * @return la meute, ou {@code null} si le lycanthrope est solitaire
+     * @return la meute, ou null si le lycanthrope est solitaire
      */
     public Pack getPack() {
         return this.pack;
@@ -334,14 +326,14 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
     /**
      * Modifie la meute. Réservé à la gestion de la meute.
      *
-     * @param pack nouvelle meute ({@code null} pour un solitaire)
+     * @param pack nouvelle meute (null pour un solitaire)
      */
     public void setPack(Pack pack) {
         this.pack = pack;
     }
 
     /**
-     * @return {@code true} si le lycanthrope n'appartient à aucune meute
+     * @return true si le lycanthrope n'appartient à aucune meute
      */
     public boolean isSolitary() {
         return this.pack == null;

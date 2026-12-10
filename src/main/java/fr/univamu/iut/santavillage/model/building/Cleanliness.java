@@ -30,7 +30,7 @@ public enum Cleanliness {
      * Dégrade la propreté d'un certain nombre de niveaux.
      *
      * @param steps nombre de niveaux perdus (positif ou nul)
-     * @return la nouvelle propreté (jamais en dessous de {@link #BAD})
+     * @return la nouvelle propreté (jamais en dessous de BAD)
      */
     public Cleanliness degrade(int steps) {
         if (steps < 0) {
@@ -40,7 +40,7 @@ public enum Cleanliness {
     }
 
     /**
-     * @return {@code true} si le bâtiment est sale
+     * @return true si le bâtiment est sale
      */
     public boolean isDirty() {
         return this == BAD;

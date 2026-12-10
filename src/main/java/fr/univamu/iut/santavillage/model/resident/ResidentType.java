@@ -1,7 +1,7 @@
 package fr.univamu.iut.santavillage.model.resident;
 
 /**
- * Types de personnages pouvant être créés par la {@link ResidentFactory}.
+ * Types de personnages pouvant être créés par la ResidentFactory.
  *
  * @author Wanis Said Boutabouzi
  */
@@ -49,7 +49,7 @@ public enum ResidentType {
     }
 
     /**
-     * @return {@code true} si ce type est un humanoïde
+     * @return true si ce type est un humanoïde
      */
     public boolean isHumanoid() {
         return this.humanoid;

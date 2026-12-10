@@ -5,7 +5,7 @@ import java.util.Objects;
 import java.util.random.RandomGenerator;
 
 /**
- * Fabrique de personnages (modèle de conception <em>Fabrique</em>) :
+ * Fabrique de personnages (modèle de conception Fabrique) :
  * centralise l'instanciation des différentes espèces et la génération de
  * personnages aléatoires.
  *

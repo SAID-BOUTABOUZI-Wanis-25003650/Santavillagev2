@@ -29,7 +29,7 @@ public enum GameStatus {
     }
 
     /**
-     * @return {@code true} si la partie est terminée
+     * @return true si la partie est terminée
      */
     public boolean isOver() {
         return this != RUNNING;

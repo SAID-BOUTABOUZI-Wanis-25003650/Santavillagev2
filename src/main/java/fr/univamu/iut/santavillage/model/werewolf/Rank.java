@@ -9,30 +9,31 @@ package fr.univamu.iut.santavillage.model.werewolf;
  */
 public enum Rank {
 
-    /** Alpha. */ ALPHA('α'),
-    /** Bêta. */ BETA('β'),
-    /** Gamma. */ GAMMA('γ'),
-    /** Delta. */ DELTA('δ'),
-    /** Epsilon. */ EPSILON('ε'),
-    /** Zêta. */ ZETA('ζ'),
-    /** Êta. */ ETA('η'),
-    /** Thêta. */ THETA('θ'),
-    /** Iota. */ IOTA('ι'),
-    /** Kappa. */ KAPPA('κ'),
-    /** Lambda. */ LAMBDA('λ'),
-    /** Mu. */ MU('μ'),
-    /** Nu. */ NU('ν'),
-    /** Xi. */ XI('ξ'),
-    /** Omicron. */ OMICRON('ο'),
-    /** Pi. */ PI('π'),
-    /** Rhô. */ RHO('ρ'),
-    /** Sigma. */ SIGMA('σ'),
-    /** Tau. */ TAU('τ'),
-    /** Upsilon. */ UPSILON('υ'),
-    /** Phi. */ PHI('φ'),
-    /** Chi. */ CHI('χ'),
-    /** Psi. */ PSI('ψ'),
-    /** Oméga : souffre-douleur de la meute. */ OMEGA('ω');
+    ALPHA('α'),
+    BETA('β'),
+    GAMMA('γ'),
+    DELTA('δ'),
+    EPSILON('ε'),
+    ZETA('ζ'),
+    ETA('η'),
+    THETA('θ'),
+    IOTA('ι'),
+    KAPPA('κ'),
+    LAMBDA('λ'),
+    MU('μ'),
+    NU('ν'),
+    XI('ξ'),
+    OMICRON('ο'),
+    PI('π'),
+    RHO('ρ'),
+    SIGMA('σ'),
+    TAU('τ'),
+    UPSILON('υ'),
+    PHI('φ'),
+    CHI('χ'),
+    PSI('ψ'),
+    // Oméga : souffre-douleur de la meute.
+    OMEGA('ω');
 
     private final char letter;
 
@@ -42,14 +43,14 @@ public enum Rank {
 
     /**
      * @param other autre rang
-     * @return {@code true} si ce rang domine strictement l'autre
+     * @return true si ce rang domine strictement l'autre
      */
     public boolean dominates(Rank other) {
         return this.ordinal() < other.ordinal();
     }
 
     /**
-     * Rang immédiatement inférieur, sans jamais atteindre {@link #OMEGA}
+     * Rang immédiatement inférieur, sans jamais atteindre OMEGA
      * (l'oméga est déclaré par la meute, pas atteint naturellement).
      *
      * @return le rang inférieur, ou ce rang s'il n'y en a pas

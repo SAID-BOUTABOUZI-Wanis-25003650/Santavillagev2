@@ -18,11 +18,11 @@ import fr.univamu.iut.santavillage.model.resident.VisitingChild;
 /**
  * Bâtiment générique pouvant accueillir des personnages d'un type donné.
  *
- * <p>Le paramètre de type {@code T} restreint, à la compilation, le type des
+ * Le paramètre de type T restreint, à la compilation, le type des
  * personnages stockés ; le règlement propre à chaque bâtiment est défini par
- * {@link #admits(Resident)}. Les activités automatiques suivent le modèle
- * de conception <em>Patron de méthode</em> : {@link #runActivities} gère le
- * parcours et les cas communs, puis délègue à {@link #performActivity}.</p>
+ * admits. Les activités automatiques suivent le modèle
+ * de conception Patron de méthode : runActivities gère le
+ * parcours et les cas communs, puis délègue à performActivity.
  *
  * @param <T> type des personnages accueillis
  * @author Tasnim
@@ -43,7 +43,7 @@ public abstract class ResidentBuilding<T extends Resident> extends Building {
      * @param name         nom
      * @param area         superficie en m²
      * @param capacity     capacité d'accueil (strictement positive)
-     * @param open         {@code true} si le bâtiment est ouvert
+     * @param open         true si le bâtiment est ouvert
      * @param residentType classe des personnages accueillis
      */
     protected ResidentBuilding(String name, double area, int capacity, boolean open, Class<T> residentType) {
@@ -59,7 +59,7 @@ public abstract class ResidentBuilding<T extends Resident> extends Building {
      * Règlement spécifique du bâtiment, appliqué à un personnage déjà du bon type.
      *
      * @param resident personnage
-     * @return {@code true} s'il est admis
+     * @return true s'il est admis
      */
     protected abstract boolean isAllowed(T resident);
 

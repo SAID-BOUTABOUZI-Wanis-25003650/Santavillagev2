@@ -34,7 +34,7 @@ import fr.univamu.iut.santavillage.simulation.event.SoundEvent;
  * parallèle (un fil d'exécution par bâtiment) les activités des bâtiments,
  * fait évoluer naturellement les personnages, avance l'horloge et détermine
  * si la partie est gagnée ou perdue. La tournée du Père Noël ne peut partir
- * qu'après {@link #PREPARATION_TURNS} unités de temps de préparation.
+ * qu'après PREPARATION_TURNS unités de temps de préparation.
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi

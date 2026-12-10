@@ -7,7 +7,7 @@ import fr.univamu.iut.santavillage.model.village.Village;
 
 /**
  * Événement aléatoire appliqué au village à chaque unité de temps (modèle de
- * conception <em>Stratégie</em> : le moteur enchaîne une liste d'événements
+ * conception Stratégie : le moteur enchaîne une liste d'événements
  * interchangeables).
  *
  * @author DAMEZ Jean

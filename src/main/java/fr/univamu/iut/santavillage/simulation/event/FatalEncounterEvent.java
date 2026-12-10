@@ -38,9 +38,6 @@ public class FatalEncounterEvent implements SimulationEvent {
      */
     public static final double NOISY_FACTOR = 1.5;
 
-    /**
-     * Dangerosité de chaque espèce de créature (les lycanthropes sont de loin les plus dangereux).
-     */
     private static final Map<ResidentType, Double> DANGER = new EnumMap<>(Map.of(
             ResidentType.WEREWOLF, 1.0,
             ResidentType.NORTHERN_SPIRIT, 0.2,

@@ -64,7 +64,7 @@ public final class Elf extends Humanoid implements Worker, Entertainable, Fantas
     }
 
     /**
-     * @return {@code true} si le lutin est actuellement farceur
+     * @return true si le lutin est actuellement farceur
      */
     public boolean isPrankster() {
         return this.pranksterTurnsLeft > 0;

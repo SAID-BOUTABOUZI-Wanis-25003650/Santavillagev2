@@ -14,10 +14,10 @@ import fr.univamu.iut.santavillage.model.village.Santa;
 import fr.univamu.iut.santavillage.model.village.Village;
 
 /**
- * Partie en cours (modèle de conception <em>Façade</em>) : point d'accès
+ * Partie en cours (modèle de conception Façade) : point d'accès
  * unique des interfaces utilisateur. Elle dirige le Père Noël en limitant
  * son nombre d'actions par unité de temps et délègue l'écoulement du temps
- * au {@link SimulationEngine}.
+ * au SimulationEngine.
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
@@ -59,10 +59,6 @@ public class SantaVillageGame implements AutoCloseable {
     public static SantaVillageGame newDefaultGame(Difficulty difficulty, long seed) throws VillageException {
         return new SantaVillageGame(VillageScenario.createDefaultWithPacks(), difficulty, seed);
     }
-
-    // ------------------------------------------------------------------
-    // Actions du Père Noël (chacune consomme une action)
-    // ------------------------------------------------------------------
 
     /**
      * Le Père Noël examine un bâtiment.
@@ -129,10 +125,6 @@ public class SantaVillageGame implements AutoCloseable {
         return building;
     }
 
-    // ------------------------------------------------------------------
-    // Temps
-    // ------------------------------------------------------------------
-
     /**
      * Termine l'unité de temps courante : la simulation avance et le Père
      * Noël récupère toutes ses actions.
@@ -160,10 +152,6 @@ public class SantaVillageGame implements AutoCloseable {
     public void addListener(SimulationListener listener) {
         this.engine.addListener(listener);
     }
-
-    // ------------------------------------------------------------------
-    // Consultation (gratuite)
-    // ------------------------------------------------------------------
 
     /**
      * @return le village

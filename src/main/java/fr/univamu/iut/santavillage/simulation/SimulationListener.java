@@ -1,7 +1,7 @@
 package fr.univamu.iut.santavillage.simulation;
 
 /**
- * Observateur de la simulation (modèle de conception <em>Observateur</em>) :
+ * Observateur de la simulation (modèle de conception Observateur) :
  * les interfaces utilisateur s'abonnent pour être prévenues de chaque fin
  * d'unité de temps.
  *

@@ -56,7 +56,7 @@ public final class ClockTicker implements AutoCloseable {
     }
 
     /**
-     * @return {@code true} si l'horloge a été démarrée et n'est pas arrêtée
+     * @return true si l'horloge a été démarrée et n'est pas arrêtée
      */
     public synchronized boolean isRunning() {
         return this.started && !this.scheduler.isShutdown();

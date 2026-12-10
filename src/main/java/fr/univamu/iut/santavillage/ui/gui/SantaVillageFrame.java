@@ -105,10 +105,6 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         this.refresh();
     }
 
-    // ------------------------------------------------------------------
-    // Construction de l'interface
-    // ------------------------------------------------------------------
-
     private JPanel createHeader() {
         JPanel header = new JPanel(new BorderLayout(8, 4));
         header.setBorder(BorderFactory.createEmptyBorder(8, 8, 0, 16));
@@ -177,10 +173,6 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         button.addActionListener(event -> action.run());
         return button;
     }
-
-    // ------------------------------------------------------------------
-    // Actions
-    // ------------------------------------------------------------------
 
     private void examine() {
         this.selectedBuilding().ifPresent(building -> this.perform(() -> this.showText("Examen", this.game.examine(building))));
@@ -275,10 +267,6 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
         this.refresh();
     }
 
-    // ------------------------------------------------------------------
-    // Observateur de la simulation
-    // ------------------------------------------------------------------
-
     @Override
     public void onTurnCompleted(TurnReport report) {
         SwingUtilities.invokeLater(() -> {
@@ -292,10 +280,6 @@ public class SantaVillageFrame extends JFrame implements SimulationListener {
             }
         });
     }
-
-    // ------------------------------------------------------------------
-    // Rafraîchissement
-    // ------------------------------------------------------------------
 
     private void refresh() {
         Building selected = this.buildingList.getSelectedValue();

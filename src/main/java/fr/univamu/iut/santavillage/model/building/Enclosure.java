@@ -24,7 +24,7 @@ public class Enclosure extends ResidentBuilding<Creature> {
      * @param name     nom
      * @param area     superficie en m²
      * @param capacity capacité d'accueil
-     * @param open     {@code true} si l'enclos est ouvert
+     * @param open     true si l'enclos est ouvert
      */
     public Enclosure(String name, double area, int capacity, boolean open) {
         super(name, area, capacity, open, Creature.class);
@@ -49,7 +49,7 @@ public class Enclosure extends ResidentBuilding<Creature> {
     }
 
     /**
-     * @return le type de créature actuellement accueilli, ou {@code null} si l'enclos est vide
+     * @return le type de créature actuellement accueilli, ou null si l'enclos est vide
      */
     public ResidentType getHostedType() {
         List<Creature> residents = this.getResidents();

@@ -9,7 +9,7 @@ import fr.univamu.iut.santavillage.model.building.Building;
 import fr.univamu.iut.santavillage.model.resident.Resident;
 
 /**
- * Monteur de village (modèle de conception <em>Monteur</em>) : permet de
+ * Monteur de village (modèle de conception Monteur) : permet de
  * décrire un village de façon fluide puis de le construire en une fois, en
  * validant toutes les règles.
  *
@@ -72,7 +72,7 @@ public final class VillageBuilder {
 
     /**
      * @param resident personnage à installer
-     * @param building bâtiment d'accueil (déclaré avec {@link #withBuilding})
+     * @param building bâtiment d'accueil (déclaré avec withBuilding)
      * @return ce monteur
      */
     public VillageBuilder withResident(Resident resident, Building building) {

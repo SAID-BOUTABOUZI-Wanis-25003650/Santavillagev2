@@ -46,11 +46,11 @@ public final class LivingSnowman extends Creature implements FantasticBeing {
 
     /**
      * Signale au bonhomme de neige qu'il passe une unité de temps à
-     * l'intérieur ou à l'extérieur. Au-delà de {@link #MAX_INDOOR_TURNS}
+     * l'intérieur ou à l'extérieur. Au-delà de MAX_INDOOR_TURNS
      * unités consécutives en intérieur, il fond.
      *
-     * @param indoor {@code true} si le bonhomme de neige est en intérieur
-     * @return {@code true} si le bonhomme de neige vient de fondre
+     * @param indoor true si le bonhomme de neige est en intérieur
+     * @return true si le bonhomme de neige vient de fondre
      */
     public boolean spendTurn(boolean indoor) {
         if (!this.isAlive()) {

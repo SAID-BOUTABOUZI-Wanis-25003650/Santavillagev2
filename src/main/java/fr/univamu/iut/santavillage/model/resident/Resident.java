@@ -9,10 +9,10 @@ import fr.univamu.iut.santavillage.model.food.Food;
 /**
  * Personnage du village du Père Noël.
  *
- * <p>La hiérarchie est scellée : un personnage est soit un {@link Humanoid},
- * soit une {@link Creature}. Les jauges (faim, fatigue, magie de Noël) sont
- * bornées entre {@link #MIN_GAUGE} et {@link #MAX_GAUGE}. Une faim ou une
- * fatigue élevée est mauvaise ; une magie de Noël élevée est bonne.</p>
+ * La hiérarchie est scellée : un personnage est soit un Humanoid,
+ * soit une Creature. Les jauges (faim, fatigue, magie de Noël) sont
+ * bornées entre MIN_GAUGE et MAX_GAUGE. Une faim ou une
+ * fatigue élevée est mauvaise ; une magie de Noël élevée est bonne.
  *
  * @author Wanis Said Boutabouzi
  */
@@ -31,33 +31,12 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     public static final int INITIAL_MAGIC = 50;
 
-    /**
-     * Fatigue gagnée à chaque activité propre.
-     */
     static final int ACTIVITY_FATIGUE = 6;
-    /**
-     * Faim gagnée à chaque activité propre.
-     */
     static final int ACTIVITY_HUNGER = 4;
-    /**
-     * Fatigue récupérée par unité de temps de repos.
-     */
     static final int REST_RECOVERY = 15;
-    /**
-     * Fatigue gagnée par unité de temps hors repos.
-     */
     static final int TIME_FATIGUE = 2;
-    /**
-     * Faim gagnée par unité de temps.
-     */
     static final int TIME_HUNGER = 2;
-    /**
-     * Magie perdue par unité de temps lorsque le personnage est affamé ou épuisé.
-     */
     static final int DISTRESS_MAGIC_LOSS = 4;
-    /**
-     * Seuil à partir duquel la faim ou la fatigue est considérée critique.
-     */
     static final int DISTRESS_THRESHOLD = 80;
 
     private static final AtomicInteger NEXT_ID = new AtomicInteger(1);
@@ -97,10 +76,6 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
         this.alive = true;
     }
 
-    // ------------------------------------------------------------------
-    // Méthodes abstraites (spécificités des espèces)
-    // ------------------------------------------------------------------
-
     /**
      * @return le nom de l'espèce du personnage (par exemple « lutin »)
      */
@@ -110,10 +85,6 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * @return le son propre à l'espèce
      */
     protected abstract String sound();
-
-    // ------------------------------------------------------------------
-    // Actions communes
-    // ------------------------------------------------------------------
 
     /**
      * Fait émettre un son au personnage, qui devient bruyant jusqu'à la
@@ -283,10 +254,6 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
         this.hunger = clamp(this.hunger + ACTIVITY_HUNGER);
     }
 
-    // ------------------------------------------------------------------
-    // Accesseurs
-    // ------------------------------------------------------------------
-
     /**
      * @return l'identifiant unique du personnage
      */
@@ -354,35 +321,35 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
     }
 
     /**
-     * @return {@code true} si le personnage se repose
+     * @return true si le personnage se repose
      */
     public boolean isResting() {
         return this.activity == Activity.RESTING;
     }
 
     /**
-     * @return {@code true} si le personnage est en train de travailler
+     * @return true si le personnage est en train de travailler
      */
     public boolean isWorking() {
         return this.activity == Activity.WORKING;
     }
 
     /**
-     * @return {@code true} si le personnage a émis un son pendant l'unité de temps courante
+     * @return true si le personnage a émis un son pendant l'unité de temps courante
      */
     public boolean isNoisy() {
         return this.noisy;
     }
 
     /**
-     * @return {@code true} si le personnage fait toujours partie de la simulation
+     * @return true si le personnage fait toujours partie de la simulation
      */
     public boolean isAlive() {
         return this.alive;
     }
 
     /**
-     * @return {@code true} si le personnage est un humanoïde
+     * @return true si le personnage est un humanoïde
      */
     public final boolean isHumanoid() {
         // Filtrage par motif exhaustif sur une hiérarchie scellée : aucun cas par défaut.
@@ -397,7 +364,7 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * humanoïdes. Par défaut, seuls les humanoïdes le peuvent ; un
      * lycanthrope transformé en humain le peut aussi.
      *
-     * @return {@code true} si le personnage est admis dans les lieux interdits aux créatures
+     * @return true si le personnage est admis dans les lieux interdits aux créatures
      */
     public boolean canPassAsHumanoid() {
         return this.isHumanoid();
@@ -438,10 +405,6 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
     public String toString() {
         return this.name + " (" + this.getSpeciesName() + ")";
     }
-
-    // ------------------------------------------------------------------
-    // Outils internes
-    // ------------------------------------------------------------------
 
     /**
      * Vérifie que le personnage fait toujours partie de la simulation.

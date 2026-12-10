@@ -11,7 +11,7 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
 import fr.univamu.iut.santavillage.model.resident.Werewolf;
 
 /**
- * Le Père Noël : il est unique (modèle de conception <em>Singleton</em>,
+ * Le Père Noël : il est unique (modèle de conception Singleton,
  * implémenté par une énumération) et ne possède aucune caractéristique.
  * Il peut examiner un bâtiment, en demander l'entretien et transférer un
  * personnage d'un bâtiment à un autre.
@@ -20,9 +20,6 @@ import fr.univamu.iut.santavillage.model.resident.Werewolf;
  */
 public enum Santa {
 
-    /**
-     * L'unique Père Noël.
-     */
     INSTANCE;
 
     /**

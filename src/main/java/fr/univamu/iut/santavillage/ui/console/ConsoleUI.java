@@ -21,7 +21,7 @@ import fr.univamu.iut.santavillage.util.sort.MergeSort;
 /**
  * Interface en ligne de commande : un menu permet de diriger le Père Noël.
  * Chaque entrée du menu est une commande (modèle de conception
- * <em>Commande</em>) associée à son numéro.
+ * Commande) associée à son numéro.
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
@@ -128,10 +128,6 @@ public class ConsoleUI implements SimulationListener {
         }
     }
 
-    // ------------------------------------------------------------------
-    // Commandes
-    // ------------------------------------------------------------------
-
     private void showVillage() {
         this.io.println(this.village.describe());
         List<Building> buildings = this.village.getBuildings();
@@ -217,10 +213,6 @@ public class ConsoleUI implements SimulationListener {
         this.running = false;
     }
 
-    // ------------------------------------------------------------------
-    // Observateur de la simulation
-    // ------------------------------------------------------------------
-
     @Override
     public void onTurnCompleted(TurnReport report) {
         this.io.println("");
@@ -233,10 +225,6 @@ public class ConsoleUI implements SimulationListener {
             this.io.println("  • " + event);
         }
     }
-
-    // ------------------------------------------------------------------
-    // Outils
-    // ------------------------------------------------------------------
 
     private Optional<Building> chooseBuilding(String title, List<Building> buildings) {
         return this.io.choose(title, buildings, this::shortDescription);

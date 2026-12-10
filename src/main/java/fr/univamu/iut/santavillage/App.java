@@ -17,12 +17,11 @@ import fr.univamu.iut.santavillage.ui.gui.GuiLauncher;
 /**
  * Point d'entrée de l'application « Village du Père Noël ».
  *
- * <p>Options de la ligne de commande :</p>
- * <ul>
- *   <li>{@code --gui} : interface graphique Swing (console par défaut) ;</li>
- *   <li>{@code --difficulty=easy|normal|hard} : difficulté (demandée sinon) ;</li>
- *   <li>{@code --seed=N} : graine aléatoire, pour rejouer une partie à l'identique.</li>
- * </ul>
+ * Options de la ligne de commande :
+ *
+ *   --gui : interface graphique Swing (console par défaut) ;
+ *   --difficulty=easy|normal|hard : difficulté (demandée sinon) ;
+ *   --seed=N : graine aléatoire, pour rejouer une partie à l'identique.
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi
@@ -43,7 +42,7 @@ public final class App {
     /**
      * Options de lancement.
      *
-     * @param gui        {@code true} pour l'interface graphique
+     * @param gui        true pour l'interface graphique
      * @param difficulty difficulté choisie, si elle est fournie
      * @param seed       graine aléatoire
      */

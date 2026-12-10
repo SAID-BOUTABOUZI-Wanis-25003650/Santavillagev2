@@ -21,9 +21,9 @@ import fr.univamu.iut.santavillage.util.RandomPicker;
  * Colonie de lycanthropes : ensemble des meutes du village. Il y a au plus
  * une meute par enclos, éventuellement accompagnée de lycanthropes solitaires.
  *
- * <p>La colonie diffuse les hurlements à tous les lycanthropes (modèle
- * <em>Observateur</em>) et modélise l'aspect temporel de la vie des meutes
- * avec {@link #evolve(int, RandomGenerator)}.</p>
+ * La colonie diffuse les hurlements à tous les lycanthropes (modèle
+ * Observateur) et modélise l'aspect temporel de la vie des meutes
+ * avec evolve.
  *
  * @author DAMEZ Jean
  */
@@ -81,10 +81,6 @@ public class Colony {
         this.packsByTerritory = new HashMap<>();
         this.lastMatingSeason = new HashMap<>();
     }
-
-    // ------------------------------------------------------------------
-    // Meutes
-    // ------------------------------------------------------------------
 
     /**
      * Fonde une meute dans un enclos à partir d'un ensemble de lycanthropes.
@@ -181,10 +177,6 @@ public class Colony {
         return text.toString();
     }
 
-    // ------------------------------------------------------------------
-    // Hurlements
-    // ------------------------------------------------------------------
-
     /**
      * Diffuse un hurlement à tous les lycanthropes (perçu depuis n'importe
      * où), puis diffuse les réponses, qui n'appellent pas d'autre réponse.
@@ -202,13 +194,9 @@ public class Colony {
         return transcript;
     }
 
-    // ------------------------------------------------------------------
-    // Aspect temporel
-    // ------------------------------------------------------------------
-
     /**
      * @param day jour courant (à partir de 1)
-     * @return {@code true} si c'est la saison des amours
+     * @return true si c'est la saison des amours
      */
     public static boolean isMatingSeason(int day) {
         return (day - 1) % MATING_CYCLE_DAYS < MATING_SEASON_DAYS;

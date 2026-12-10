@@ -4,7 +4,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * Algorithme de tri interchangeable (modèle de conception <em>Stratégie</em>).
+ * Algorithme de tri interchangeable (modèle de conception Stratégie).
  *
  * @author DAMEZ Jean
  * @author Wanis Said Boutabouzi

@@ -37,7 +37,7 @@ public final class RandomPicker {
      *
      * @param probability probabilité de succès entre 0 et 1
      * @param random      générateur aléatoire
-     * @return {@code true} avec la probabilité donnée
+     * @return true avec la probabilité donnée
      */
     public static boolean chance(double probability, RandomGenerator random) {
         return random.nextDouble() < probability;

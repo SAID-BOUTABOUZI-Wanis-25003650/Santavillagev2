@@ -58,10 +58,6 @@ public class Village {
         this.colony = new Colony(this::getEnclosures);
     }
 
-    // ------------------------------------------------------------------
-    // Bâtiments
-    // ------------------------------------------------------------------
-
     /**
      * Construit un bâtiment dans le village.
      *
@@ -158,10 +154,6 @@ public class Village {
     public double getUsedArea() {
         return this.buildings.stream().mapToDouble(Building::getArea).sum();
     }
-
-    // ------------------------------------------------------------------
-    // Personnages
-    // ------------------------------------------------------------------
 
     /**
      * Installe un nouveau personnage dans un bâtiment du village.
@@ -260,10 +252,6 @@ public class Village {
         return String.format("%s — superficie %.0f / %.0f m², %d bâtiment(s), %d / %d personnage(s)",
                 this.name, this.getUsedArea(), this.maxArea, this.buildings.size(), this.getResidentCount(), this.maxCapacity);
     }
-
-    // ------------------------------------------------------------------
-    // Accesseurs
-    // ------------------------------------------------------------------
 
     /**
      * @return le nom du village
