@@ -31,6 +31,6 @@ public record SubmissionHowl(Werewolf emitter, Werewolf dominator) implements Ho
 
     @Override
     public String describe() {
-        return Howl.super.describe() + " envers " + dominator.getName();
+        return Howl.super.describe() + " envers " + this.dominator.getName();
     }
 }

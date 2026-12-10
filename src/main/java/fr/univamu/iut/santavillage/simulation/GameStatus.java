@@ -9,11 +9,17 @@ package fr.univamu.iut.santavillage.simulation;
  */
 public enum GameStatus {
 
-    /** La partie est en cours. */
+    /**
+     * La partie est en cours.
+     */
     RUNNING("en cours"),
-    /** La magie de Noël est suffisante : la tournée du Père Noël est lancée. */
+    /**
+     * La magie de Noël est suffisante : la tournée du Père Noël est lancée.
+     */
     WON("victoire : la tournée du Père Noël est lancée !"),
-    /** La magie de Noël est trop faible : Noël est annulé. */
+    /**
+     * La magie de Noël est trop faible : Noël est annulé.
+     */
     LOST("défaite : la magie de Noël s'est éteinte…");
 
     private final String label;
@@ -31,6 +37,6 @@ public enum GameStatus {
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

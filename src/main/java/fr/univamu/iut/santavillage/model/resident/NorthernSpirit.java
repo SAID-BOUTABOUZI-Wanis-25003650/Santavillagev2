@@ -32,7 +32,7 @@ public final class NorthernSpirit extends Creature implements FantasticBeing {
 
     @Override
     public String behaveFantastically() throws ActionNotAllowedException {
-        performOwnActivity(Activity.BEING_FANTASTIC, FANTASTIC_MAGIC_GAIN);
-        return getName() + " illumine le ciel d'une aurore boréale.";
+        this.performOwnActivity(Activity.BEING_FANTASTIC, FANTASTIC_MAGIC_GAIN);
+        return this.getName() + " illumine le ciel d'une aurore boréale.";
     }
 }

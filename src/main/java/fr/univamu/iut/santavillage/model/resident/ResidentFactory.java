@@ -61,8 +61,8 @@ public final class ResidentFactory {
      * @return le personnage créé
      */
     public Resident createRandom(ResidentType type) {
-        Sex sex = random.nextBoolean() ? Sex.MALE : Sex.FEMALE;
-        return createRandom(type, sex);
+        Sex sex = this.random.nextBoolean() ? Sex.MALE : Sex.FEMALE;
+        return this.createRandom(type, sex);
     }
 
     /**
@@ -74,17 +74,17 @@ public final class ResidentFactory {
      */
     public Resident createRandom(ResidentType type, Sex sex) {
         List<String> names = sex == Sex.MALE ? MALE_NAMES : FEMALE_NAMES;
-        String name = names.get(random.nextInt(names.size()));
+        String name = names.get(this.random.nextInt(names.size()));
         int age = switch (type) {
-            case VISITING_CHILD -> 4 + random.nextInt(8);
-            case WEREWOLF -> 2 + random.nextInt(6);
-            case REINDEER -> 1 + random.nextInt(15);
-            case LIVING_SNOWMAN -> random.nextInt(3);
-            default -> 20 + random.nextInt(300);
+            case VISITING_CHILD -> 4 + this.random.nextInt(8);
+            case WEREWOLF -> 2 + this.random.nextInt(6);
+            case REINDEER -> 1 + this.random.nextInt(15);
+            case LIVING_SNOWMAN -> this.random.nextInt(3);
+            default -> 20 + this.random.nextInt(300);
         };
         if (type == ResidentType.WEREWOLF) {
-            int strength = 20 + random.nextInt(Werewolf.MAX_STRENGTH - 19);
-            int impetuosity = random.nextInt(Werewolf.MAX_IMPETUOSITY + 1);
+            int strength = 20 + this.random.nextInt(Werewolf.MAX_STRENGTH - 19);
+            int impetuosity = this.random.nextInt(Werewolf.MAX_IMPETUOSITY + 1);
             return new Werewolf(name, sex, age, strength, impetuosity);
         }
         return create(type, name, sex, age);

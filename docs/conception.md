@@ -46,13 +46,14 @@ fées), se divertir (lutins, enfants), se comporter en être fantastique (lutins
 bonshommes de neige, esprits du Nord) ; chacune fait gagner de la magie (et coûte de la faim et de la
 fatigue). La magie des enfants compte double. Un bonhomme de neige fond après plus de 3 unités de temps
 consécutives en intérieur. Les lutins deviennent temporairement farceurs ; une farce fait gagner un peu
-de magie aux humanoïdes qui ne travaillent pas et en fait perdre aux créatures. Un personnage affamé ou
+de magie aux humanoïdes qui ne travaillent pas et en fait perdre aux créatures ; ceux qui dorment ne la
+voient pas. Un personnage affamé ou
 épuisé (≥ 80) perd de la magie à chaque unité de temps.
 
 **Rencontres funèbres.** Dans un bâtiment où se côtoient humanoïdes et créatures éveillées, un humanoïde
 peut être dévoré ; la probabilité est triplée s'il se repose, augmentée s'il est bruyant, et dépend de
 l'espèce du prédateur (les lycanthropes sont de loin les plus dangereux). Les humanoïdes témoins
-perdent 20 points de magie.
+éveillés perdent 20 points de magie (ceux qui dorment n'assistent pas à la scène).
 
 **Bâtiments.** Superficie, capacité, propreté (mauvais / correct / bon), personnages présents. Règles
 d'admission : dortoirs non mixtes pour humanoïdes ; enclos d'un seul type de créature (ouverts ou non) ;

@@ -42,7 +42,7 @@ class BuildingKindsTest {
         dormitory.welcome(elf);
         assertFalse(dormitory.admits(new Elf("Ivy", Sex.FEMALE, 10)));
         assertFalse(dormitory.admits(new Reindeer("Comète", Sex.MALE, 2)));
-        dormitory.runActivities(random);
+        dormitory.runActivities(this.random);
         assertTrue(elf.isResting());
         assertTrue(dormitory.getKindName().contains("masculin"));
     }
@@ -58,7 +58,7 @@ class BuildingKindsTest {
         assertFalse(enclosure.admits(new Werewolf("Fripon", Sex.MALE, 3)));
         assertFalse(enclosure.admits(new Elf("Bushy", Sex.MALE, 3)));
         reindeer.tire(Enclosure.REST_THRESHOLD);
-        enclosure.runActivities(random);
+        enclosure.runActivities(this.random);
         assertTrue(reindeer.isResting());
     }
 
@@ -69,12 +69,12 @@ class BuildingKindsTest {
         Reindeer reindeer = new Reindeer("Comète", Sex.MALE, 3);
         reindeer.starve(50);
         confectionery.welcome(reindeer);
-        List<String> log = confectionery.runActivities(random);
+        List<String> log = confectionery.runActivities(this.random);
         assertEquals(1, log.size());
         assertEquals(50, reindeer.getHunger());
 
         storehouse.store(Food.OATMEAL, 1);
-        confectionery.runActivities(random);
+        confectionery.runActivities(this.random);
         assertEquals(50 - Food.OATMEAL.getNutritionalValue(), reindeer.getHunger());
         assertEquals(0, storehouse.getQuantity(Food.OATMEAL));
         assertEquals(storehouse, confectionery.getSupplier());
@@ -86,7 +86,7 @@ class BuildingKindsTest {
         PostalElf postman = new PostalElf("Pepper", Sex.MALE, 50);
         postOffice.welcome(postman);
         assertFalse(postOffice.admits(new Elf("Bushy", Sex.MALE, 3)));
-        postOffice.runActivities(random);
+        postOffice.runActivities(this.random);
         assertEquals(1, postman.getSortedLetters());
     }
 
@@ -98,7 +98,7 @@ class BuildingKindsTest {
         assertTrue(school.admits(new ChristmasFairy("Clochette", Sex.FEMALE, 10)));
         assertFalse(school.admits(new Reindeer("Comète", Sex.MALE, 3)));
         assertFalse(school.admits(new PostalElf("Pepper", Sex.MALE, 3)));
-        school.runActivities(random);
+        school.runActivities(this.random);
         assertEquals(Activity.BEING_FANTASTIC, spirit.getActivity());
     }
 
@@ -109,7 +109,7 @@ class BuildingKindsTest {
         shop.welcome(child);
         assertThrows(EntryRefusedException.class, () -> shop.welcome(new Reindeer("Comète", Sex.MALE, 3)));
         int before = child.getChristmasMagic();
-        shop.runActivities(random);
+        shop.runActivities(this.random);
         assertEquals(before + 3, child.getChristmasMagic());
     }
 
@@ -118,7 +118,7 @@ class BuildingKindsTest {
         Dormitory dormitory = new Dormitory("Chalet", 80, 4, Sex.FEMALE);
         VisitingChild child = new VisitingChild("Luna", Sex.FEMALE, 7);
         dormitory.welcome(child);
-        dormitory.runActivities(random);
+        dormitory.runActivities(this.random);
         assertEquals(Activity.HAVING_FUN, child.getActivity());
     }
 
@@ -134,7 +134,7 @@ class BuildingKindsTest {
         playground.welcome(snowman);
         assertFalse(playground.admits(new Reindeer("Comète", Sex.MALE, 3)));
         for (int turn = 0; turn < 10; turn++) {
-            playground.runActivities(random);
+            playground.runActivities(this.random);
             elf.passTime();
             snowman.passTime();
         }
@@ -148,7 +148,7 @@ class BuildingKindsTest {
         school.welcome(snowman);
         List<String> log = List.of();
         for (int turn = 0; turn <= LivingSnowman.MAX_INDOOR_TURNS; turn++) {
-            log = school.runActivities(random);
+            log = school.runActivities(this.random);
         }
         assertFalse(snowman.isAlive());
         assertEquals(0, school.getResidentCount());
@@ -181,7 +181,7 @@ class BuildingKindsTest {
         assertFalse(storehouse.canHostResidents());
         assertThrows(EntryRefusedException.class, () -> storehouse.welcome(new Elf("Bushy", Sex.MALE, 3)));
         assertFalse(storehouse.remove(new Elf("Bushy", Sex.MALE, 3)));
-        assertTrue(storehouse.runActivities(random).isEmpty());
+        assertTrue(storehouse.runActivities(this.random).isEmpty());
     }
 
     @Test

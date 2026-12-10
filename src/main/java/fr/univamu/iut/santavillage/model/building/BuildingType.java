@@ -12,27 +12,49 @@ import fr.univamu.iut.santavillage.model.resident.Sex;
  */
 public enum BuildingType {
 
-    /** Chalet dortoir masculin. */
+    /**
+     * Chalet dortoir masculin.
+     */
     MALE_DORMITORY("chalet dortoir masculin", 160, 10),
-    /** Chalet dortoir féminin. */
+    /**
+     * Chalet dortoir féminin.
+     */
     FEMALE_DORMITORY("chalet dortoir féminin", 160, 10),
-    /** Enclos fermé. */
+    /**
+     * Enclos fermé.
+     */
     ENCLOSURE("enclos", 500, 10),
-    /** Enclos ouvert. */
+    /**
+     * Enclos ouvert.
+     */
     OPEN_ENCLOSURE("enclos ouvert", 500, 10),
-    /** Confiserie. */
+    /**
+     * Confiserie.
+     */
     CONFECTIONERY("confiserie", 120, 8),
-    /** Atelier de fabrication. */
+    /**
+     * Atelier de fabrication.
+     */
     WORKSHOP("atelier de fabrication", 250, 8),
-    /** Bureau de poste. */
+    /**
+     * Bureau de poste.
+     */
     POST_OFFICE("bureau de poste", 100, 4),
-    /** École de magie. */
+    /**
+     * École de magie.
+     */
     MAGIC_SCHOOL("école de magie", 200, 6),
-    /** Boutique de jouets. */
+    /**
+     * Boutique de jouets.
+     */
     TOY_SHOP("boutique de jouets", 120, 6),
-    /** Aire de jeux. */
+    /**
+     * Aire de jeux.
+     */
     PLAYGROUND("aire de jeux", 400, 10),
-    /** Réserve. */
+    /**
+     * Réserve.
+     */
     STOREHOUSE("réserve", 100, 20);
 
     private final String label;
@@ -73,11 +95,11 @@ public enum BuildingType {
      * @return la superficie standard en m²
      */
     public double getArea() {
-        return area;
+        return this.area;
     }
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

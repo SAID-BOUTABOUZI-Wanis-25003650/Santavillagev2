@@ -8,9 +8,13 @@ package fr.univamu.iut.santavillage.model.resident;
 public abstract sealed class Humanoid extends Resident
         permits Elf, PostalElf, ChristmasFairy, VisitingChild {
 
-    /** Magie de Noël gagnée en travaillant. */
+    /**
+     * Magie de Noël gagnée en travaillant.
+     */
     protected static final int WORK_MAGIC_GAIN = 4;
-    /** Magie de Noël gagnée en se divertissant. */
+    /**
+     * Magie de Noël gagnée en se divertissant.
+     */
     protected static final int FUN_MAGIC_GAIN = 3;
 
     /**

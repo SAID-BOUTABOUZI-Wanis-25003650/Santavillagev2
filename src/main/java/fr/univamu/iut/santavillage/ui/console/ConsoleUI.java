@@ -29,7 +29,9 @@ import fr.univamu.iut.santavillage.util.sort.MergeSort;
  */
 public class ConsoleUI implements SimulationListener {
 
-    /** Nombre maximal de personnages affichés dans le classement. */
+    /**
+     * Nombre maximal de personnages affichés dans le classement.
+     */
     public static final int RANKING_SIZE = 10;
 
     private final SantaVillageGame game;
@@ -73,16 +75,16 @@ public class ConsoleUI implements SimulationListener {
         this.village = game.getVillage();
         this.io = Objects.requireNonNull(io);
         this.commands = new LinkedHashMap<>();
-        commands.put(1, new MenuCommand("Afficher le village et ses bâtiments", 0, this::showVillage));
-        commands.put(2, new MenuCommand("Afficher tous les personnages", 0, this::showResidents));
-        commands.put(3, new MenuCommand("Afficher la colonie de lycanthropes", 0, this::showColony));
-        commands.put(4, new MenuCommand("Classement des personnages par magie de Noël", 0, this::showRanking));
-        commands.put(5, new MenuCommand("Examiner un bâtiment", 1, this::examine));
-        commands.put(6, new MenuCommand("Demander l'entretien d'un bâtiment", 1, this::maintain));
-        commands.put(7, new MenuCommand("Transférer un personnage", 1, this::transfer));
-        commands.put(8, new MenuCommand("Construire un bâtiment", 1, this::build));
-        commands.put(9, new MenuCommand("Passer à l'unité de temps suivante", 0, this::endTurn));
-        commands.put(0, new MenuCommand("Quitter", 0, this::quit));
+        this.commands.put(1, new MenuCommand("Afficher le village et ses bâtiments", 0, this::showVillage));
+        this.commands.put(2, new MenuCommand("Afficher tous les personnages", 0, this::showResidents));
+        this.commands.put(3, new MenuCommand("Afficher la colonie de lycanthropes", 0, this::showColony));
+        this.commands.put(4, new MenuCommand("Classement des personnages par magie de Noël", 0, this::showRanking));
+        this.commands.put(5, new MenuCommand("Examiner un bâtiment", 1, this::examine));
+        this.commands.put(6, new MenuCommand("Demander l'entretien d'un bâtiment", 1, this::maintain));
+        this.commands.put(7, new MenuCommand("Transférer un personnage", 1, this::transfer));
+        this.commands.put(8, new MenuCommand("Construire un bâtiment", 1, this::build));
+        this.commands.put(9, new MenuCommand("Passer à l'unité de temps suivante", 0, this::endTurn));
+        this.commands.put(0, new MenuCommand("Quitter", 0, this::quit));
         game.addListener(this);
     }
 
@@ -91,30 +93,30 @@ public class ConsoleUI implements SimulationListener {
      * jusqu'à ce que l'utilisateur quitte.
      */
     public void run() {
-        running = true;
-        io.println("=== Bienvenue au " + village.getName() + " (difficulté " + game.getDifficulty() + ") ===");
-        io.println("Objectif : faire monter la magie de Noël pour lancer la tournée du Père Noël.");
-        io.println(village.describe());
-        while (running && !game.getStatus().isOver()) {
-            showMenu();
-            Optional<Integer> choice = io.readInt("Votre choix : ", 0, commands.size() - 1);
+        this.running = true;
+        this.io.println("=== Bienvenue au " + this.village.getName() + " (difficulté " + this.game.getDifficulty() + ") ===");
+        this.io.println("Objectif : faire monter la magie de Noël pour lancer la tournée du Père Noël.");
+        this.io.println(this.village.describe());
+        while (this.running && !this.game.getStatus().isOver()) {
+            this.showMenu();
+            Optional<Integer> choice = this.io.readInt("Votre choix : ", 0, this.commands.size() - 1);
             if (choice.isEmpty()) {
                 break;
             }
-            execute(commands.get(choice.get()));
+            this.execute(this.commands.get(choice.get()));
         }
-        if (game.getStatus().isOver()) {
-            io.println(game.getStatus() == GameStatus.WON
+        if (this.game.getStatus().isOver()) {
+            this.io.println(this.game.getStatus() == GameStatus.WON
                     ? "*** Bravo ! La magie de Noël est au plus haut : la tournée du Père Noël est lancée ! ***"
                     : "*** Hélas… la magie de Noël s'est éteinte, Noël est annulé. ***");
         }
-        io.println("Au revoir !");
+        this.io.println("Au revoir !");
     }
 
     private void showMenu() {
-        io.println("");
-        io.println("--- " + game.summary() + " ---");
-        commands.forEach((number, command) -> io.println(String.format(" %d. %s%s", number, command.label(),
+        this.io.println("");
+        this.io.println("--- " + this.game.summary() + " ---");
+        this.commands.forEach((number, command) -> this.io.println(String.format(" %d. %s%s", number, command.label(),
                 command.cost() > 0 ? " [" + command.cost() + " action]" : "")));
     }
 
@@ -122,7 +124,7 @@ public class ConsoleUI implements SimulationListener {
         try {
             command.action().run();
         } catch (VillageException e) {
-            io.println("  Impossible : " + e.getMessage());
+            this.io.println("  Impossible : " + e.getMessage());
         }
     }
 
@@ -131,88 +133,88 @@ public class ConsoleUI implements SimulationListener {
     // ------------------------------------------------------------------
 
     private void showVillage() {
-        io.println(village.describe());
-        List<Building> buildings = village.getBuildings();
+        this.io.println(this.village.describe());
+        List<Building> buildings = this.village.getBuildings();
         for (int index = 0; index < buildings.size(); index++) {
-            io.println(String.format("  %2d. %s", index + 1, shortDescription(buildings.get(index))));
+            this.io.println(String.format("  %2d. %s", index + 1, this.shortDescription(buildings.get(index))));
         }
     }
 
     private void showResidents() {
-        io.println(village.describeAllResidents());
+        this.io.println(this.village.describeAllResidents());
     }
 
     private void showColony() {
-        io.println(village.getColony().describeAllWerewolves());
+        this.io.println(this.village.getColony().describeAllWerewolves());
     }
 
     private void showRanking() {
-        List<Resident> ranking = village.getRanking(new MergeSort());
-        io.println("Classement par magie de Noël (tri fusion) :");
+        List<Resident> ranking = this.village.getRanking(new MergeSort());
+        this.io.println("Classement par magie de Noël (tri fusion) :");
         for (int index = 0; index < Math.min(RANKING_SIZE, ranking.size()); index++) {
             Resident resident = ranking.get(index);
-            io.println(String.format("  %2d. %-30s magie %3d", index + 1, resident, resident.getChristmasMagic()));
+            this.io.println(String.format("  %2d. %-30s magie %3d", index + 1, resident, resident.getChristmasMagic()));
         }
     }
 
     private void examine() throws VillageException {
-        Optional<Building> building = chooseBuilding("Quel bâtiment examiner ?", village.getBuildings());
+        Optional<Building> building = this.chooseBuilding("Quel bâtiment examiner ?", this.village.getBuildings());
         if (building.isPresent()) {
-            io.println(game.examine(building.get()));
+            this.io.println(this.game.examine(building.get()));
         }
     }
 
     private void maintain() throws VillageException {
-        List<Building> candidates = village.getBuildings().stream().filter(Building::requiresMaintenance).toList();
-        Optional<Building> building = chooseBuilding("Quel bâtiment faire entretenir ? (il doit être sale et vide)",
+        List<Building> candidates = this.village.getBuildings().stream().filter(Building::requiresMaintenance).toList();
+        Optional<Building> building = this.chooseBuilding("Quel bâtiment faire entretenir ? (il doit être sale et vide)",
                 candidates);
         if (building.isPresent()) {
-            game.requestMaintenance(building.get());
-            io.println("  " + building.get().getName() + " est maintenant propre.");
+            this.game.requestMaintenance(building.get());
+            this.io.println("  " + building.get().getName() + " est maintenant propre.");
         }
     }
 
     private void transfer() throws VillageException {
-        Optional<Building> source = chooseBuilding("Depuis quel bâtiment ?", village.getHostingBuildings().stream()
+        Optional<Building> source = this.chooseBuilding("Depuis quel bâtiment ?", this.village.getHostingBuildings().stream()
                 .filter(building -> building.getResidentCount() > 0).toList());
         if (source.isEmpty()) {
             return;
         }
         List<Resident> residents = List.copyOf(source.get().getResidents());
-        Optional<Resident> resident = io.choose("Quel personnage ?", residents, Resident::describe);
+        Optional<Resident> resident = this.io.choose("Quel personnage ?", residents, Resident::describe);
         if (resident.isEmpty()) {
             return;
         }
-        List<Building> destinations = village.getHostingBuildings().stream()
+        List<Building> destinations = this.village.getHostingBuildings().stream()
                 .filter(building -> building != source.get() && building.admits(resident.get())).toList();
-        Optional<Building> destination = chooseBuilding("Vers quel bâtiment ? (seuls ceux qui l'admettent sont proposés)",
+        Optional<Building> destination = this.chooseBuilding("Vers quel bâtiment ? (seuls ceux qui l'admettent sont proposés)",
                 destinations);
         if (destination.isPresent()) {
-            game.transfer(resident.get(), destination.get());
-            io.println("  " + resident.get() + " a été transféré vers " + destination.get().getName() + ".");
+            this.game.transfer(resident.get(), destination.get());
+            this.io.println("  " + resident.get() + " a été transféré vers " + destination.get().getName() + ".");
         }
     }
 
     private void build() throws VillageException {
-        Optional<BuildingType> type = io.choose(String.format("Quel bâtiment construire ? (%.0f m² libres)",
-                village.getMaxArea() - village.getUsedArea()), Arrays.asList(BuildingType.values()),
+        Optional<BuildingType> type = this.io.choose(String.format("Quel bâtiment construire ? (%.0f m² libres)",
+                this.village.getMaxArea() - this.village.getUsedArea()), Arrays.asList(BuildingType.values()),
                 buildingType -> String.format("%s (%.0f m²)", buildingType, buildingType.getArea()));
         if (type.isEmpty()) {
             return;
         }
-        Optional<String> name = io.readLine("Nom du nouveau bâtiment : ").filter(text -> !text.isBlank());
+        Optional<String> name = this.io.readLine("Nom du nouveau bâtiment : ").filter(text -> !text.isBlank());
         if (name.isPresent()) {
-            Building building = game.build(type.get(), name.get());
-            io.println("  " + building.getName() + " a été construit.");
+            Building building = this.game.build(type.get(), name.get());
+            this.io.println("  " + building.getName() + " a été construit.");
         }
     }
 
     private void endTurn() {
-        game.endTurn();
+        this.game.endTurn();
     }
 
     private void quit() {
-        running = false;
+        this.running = false;
     }
 
     // ------------------------------------------------------------------
@@ -221,14 +223,14 @@ public class ConsoleUI implements SimulationListener {
 
     @Override
     public void onTurnCompleted(TurnReport report) {
-        io.println("");
-        io.println("=== Unité de temps n°" + report.turn() + " terminée (" + report.time() + ") — magie de Noël "
+        this.io.println("");
+        this.io.println("=== Unité de temps n°" + report.turn() + " terminée (" + report.time() + ") — magie de Noël "
                 + report.totalMagic() + " ===");
         if (report.events().isEmpty()) {
-            io.println("  Rien de notable.");
+            this.io.println("  Rien de notable.");
         }
         for (String event : report.events()) {
-            io.println("  • " + event);
+            this.io.println("  • " + event);
         }
     }
 
@@ -237,7 +239,7 @@ public class ConsoleUI implements SimulationListener {
     // ------------------------------------------------------------------
 
     private Optional<Building> chooseBuilding(String title, List<Building> buildings) {
-        return io.choose(title, buildings, this::shortDescription);
+        return this.io.choose(title, buildings, this::shortDescription);
     }
 
     private String shortDescription(Building building) {

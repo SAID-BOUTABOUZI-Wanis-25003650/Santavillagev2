@@ -40,7 +40,7 @@ public class ConsoleIO {
      * @param text texte à afficher
      */
     public void println(String text) {
-        out.println(text);
+        this.out.println(text);
     }
 
     /**
@@ -49,8 +49,8 @@ public class ConsoleIO {
      * @param text texte à afficher
      */
     public void print(String text) {
-        out.print(text);
-        out.flush();
+        this.out.print(text);
+        this.out.flush();
     }
 
     /**
@@ -60,9 +60,9 @@ public class ConsoleIO {
      * @return la ligne saisie (sans espaces superflus), ou rien en fin d'entrée
      */
     public Optional<String> readLine(String prompt) {
-        print(prompt);
+        this.print(prompt);
         try {
-            String line = in.readLine();
+            String line = this.in.readLine();
             return line == null ? Optional.empty() : Optional.of(line.strip());
         } catch (IOException e) {
             throw new UncheckedIOException(e);
@@ -80,7 +80,7 @@ public class ConsoleIO {
      */
     public Optional<Integer> readInt(String prompt, int min, int max) {
         while (true) {
-            Optional<String> line = readLine(prompt);
+            Optional<String> line = this.readLine(prompt);
             if (line.isEmpty()) {
                 return Optional.empty();
             }
@@ -92,7 +92,7 @@ public class ConsoleIO {
             } catch (NumberFormatException e) {
                 // Saisie non numérique : on redemande.
             }
-            println("  Saisie invalide : entrez un nombre entre " + min + " et " + max + ".");
+            this.println("  Saisie invalide : entrez un nombre entre " + min + " et " + max + ".");
         }
     }
 
@@ -107,15 +107,15 @@ public class ConsoleIO {
      */
     public <T> Optional<T> choose(String title, List<T> items, Function<? super T, String> display) {
         if (items.isEmpty()) {
-            println("  (aucun choix possible)");
+            this.println("  (aucun choix possible)");
             return Optional.empty();
         }
-        println(title);
+        this.println(title);
         for (int index = 0; index < items.size(); index++) {
-            println(String.format("  %2d. %s", index + 1, display.apply(items.get(index))));
+            this.println(String.format("  %2d. %s", index + 1, display.apply(items.get(index))));
         }
-        println("   0. Annuler");
-        return readInt("Votre choix : ", 0, items.size())
+        this.println("   0. Annuler");
+        return this.readInt("Votre choix : ", 0, items.size())
                 .filter(choice -> choice > 0)
                 .map(choice -> items.get(choice - 1));
     }

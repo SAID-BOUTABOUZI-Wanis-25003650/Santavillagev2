@@ -31,9 +31,9 @@ public class ResidentTableModel extends AbstractTableModel {
      * @param newResidents personnages à afficher
      */
     public void setResidents(List<? extends Resident> newResidents) {
-        residents.clear();
-        residents.addAll(newResidents);
-        fireTableDataChanged();
+        this.residents.clear();
+        this.residents.addAll(newResidents);
+        this.fireTableDataChanged();
     }
 
     /**
@@ -41,12 +41,12 @@ public class ResidentTableModel extends AbstractTableModel {
      * @return le personnage affiché sur cette ligne
      */
     public Resident getResidentAt(int row) {
-        return residents.get(row);
+        return this.residents.get(row);
     }
 
     @Override
     public int getRowCount() {
-        return residents.size();
+        return this.residents.size();
     }
 
     @Override
@@ -69,7 +69,7 @@ public class ResidentTableModel extends AbstractTableModel {
 
     @Override
     public Object getValueAt(int row, int column) {
-        Resident resident = residents.get(row);
+        Resident resident = this.residents.get(row);
         return switch (column) {
             case 0 -> resident.getId();
             case 1 -> resident.getName();

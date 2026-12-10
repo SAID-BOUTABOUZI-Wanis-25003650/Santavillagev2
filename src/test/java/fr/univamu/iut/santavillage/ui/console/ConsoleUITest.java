@@ -20,7 +20,9 @@ import fr.univamu.iut.santavillage.simulation.SantaVillageGame;
 
 class ConsoleUITest {
 
-    /** Exécute l'interface avec une saisie scriptée et renvoie la sortie. */
+    /**
+     * Exécute l'interface avec une saisie scriptée et renvoie la sortie.
+     */
     private static String run(SantaVillageGame game, String input) {
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
         PrintStream out = new PrintStream(buffer, true, StandardCharsets.UTF_8);

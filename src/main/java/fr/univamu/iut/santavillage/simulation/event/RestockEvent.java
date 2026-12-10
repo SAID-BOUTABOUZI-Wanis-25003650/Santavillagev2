@@ -18,9 +18,13 @@ import fr.univamu.iut.santavillage.util.RandomPicker;
  */
 public class RestockEvent implements SimulationEvent {
 
-    /** Probabilité qu'une réserve soit réapprovisionnée. */
+    /**
+     * Probabilité qu'une réserve soit réapprovisionnée.
+     */
     public static final double PROBABILITY = 0.8;
-    /** Quantité maximale livrée par sorte de nourriture. */
+    /**
+     * Quantité maximale livrée par sorte de nourriture.
+     */
     public static final int MAX_DELIVERY = 8;
 
     @Override

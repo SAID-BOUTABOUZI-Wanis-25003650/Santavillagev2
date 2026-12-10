@@ -8,17 +8,29 @@ package fr.univamu.iut.santavillage.model.food;
  */
 public enum Food {
 
-    /** Biscuit. */
+    /**
+     * Biscuit.
+     */
     BISCUIT("biscuit", 15, false),
-    /** Chocolat chaud. */
+    /**
+     * Chocolat chaud.
+     */
     HOT_CHOCOLATE("chocolat chaud", 20, false),
-    /** Guimauve. */
+    /**
+     * Guimauve.
+     */
     MARSHMALLOW("guimauve", 10, false),
-    /** Gruau d'avoine. */
+    /**
+     * Gruau d'avoine.
+     */
     OATMEAL("gruau d'avoine", 30, false),
-    /** Sucre d'orge (friandise). */
+    /**
+     * Sucre d'orge (friandise).
+     */
     CANDY_CANE("sucre d'orge", 8, true),
-    /** Bonbon (friandise). */
+    /**
+     * Bonbon (friandise).
+     */
     CANDY("bonbon", 5, true);
 
     private final String label;
@@ -35,25 +47,25 @@ public enum Food {
      * @return le nom français de la nourriture
      */
     public String getLabel() {
-        return label;
+        return this.label;
     }
 
     /**
      * @return la valeur nutritive (points de faim retirés)
      */
     public int getNutritionalValue() {
-        return nutritionalValue;
+        return this.nutritionalValue;
     }
 
     /**
      * @return {@code true} si la nourriture est une friandise
      */
     public boolean isTreat() {
-        return treat;
+        return this.treat;
     }
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

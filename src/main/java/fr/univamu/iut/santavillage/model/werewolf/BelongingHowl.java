@@ -33,6 +33,6 @@ public record BelongingHowl(Werewolf emitter, Pack pack, boolean reply) implemen
 
     @Override
     public String describe() {
-        return Howl.super.describe() + " (" + pack.getName() + (reply ? ", en réponse" : "") + ")";
+        return Howl.super.describe() + " (" + this.pack.getName() + (this.reply ? ", en réponse" : "") + ")";
     }
 }

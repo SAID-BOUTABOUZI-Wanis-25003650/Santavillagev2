@@ -41,14 +41,14 @@ class VillageTest {
 
     @BeforeEach
     void setUp() throws VillageException {
-        workshop = new Workshop("Atelier", 200, 5);
-        toyShop = new ToyShop("Boutique", 100, 5);
-        elf = new Elf("Bushy", Sex.MALE, 200);
-        child = new VisitingChild("Léo", Sex.MALE, 7);
-        village = new VillageBuilder().named("Test").withMaxArea(1000).withMaxCapacity(3)
+        this.workshop = new Workshop("Atelier", 200, 5);
+        this.toyShop = new ToyShop("Boutique", 100, 5);
+        this.elf = new Elf("Bushy", Sex.MALE, 200);
+        this.child = new VisitingChild("Léo", Sex.MALE, 7);
+        this.village = new VillageBuilder().named("Test").withMaxArea(1000).withMaxCapacity(3)
                 .withBuilding(new SantaHouse(100)).withBuilding(new ClockTower(20))
-                .withBuilding(workshop).withBuilding(toyShop)
-                .withResident(elf, workshop).withResident(child, toyShop)
+                .withBuilding(this.workshop).withBuilding(this.toyShop)
+                .withResident(this.elf, this.workshop).withResident(this.child, this.toyShop)
                 .build();
     }
 
@@ -61,65 +61,65 @@ class VillageTest {
 
     @Test
     void countsAndDescribesResidents() {
-        assertEquals(2, village.getResidentCount());
-        assertEquals(List.of(elf, child), village.getAllResidents());
-        String description = village.describeAllResidents();
+        assertEquals(2, this.village.getResidentCount());
+        assertEquals(List.of(this.elf, this.child), this.village.getAllResidents());
+        String description = this.village.describeAllResidents();
         assertTrue(description.contains("Bushy") && description.contains("Léo"));
-        assertTrue(village.describe().contains("Test"));
-        assertSame(Santa.INSTANCE, village.getSanta());
-        assertEquals(1000, village.getMaxArea());
-        assertEquals(3, village.getMaxCapacity());
-        assertEquals("Test", village.getName());
+        assertTrue(this.village.describe().contains("Test"));
+        assertSame(Santa.INSTANCE, this.village.getSanta());
+        assertEquals(1000, this.village.getMaxArea());
+        assertEquals(3, this.village.getMaxCapacity());
+        assertEquals("Test", this.village.getName());
     }
 
     @Test
     void totalMagicCountsChildrenTwice() {
-        assertEquals(Resident.INITIAL_MAGIC * 3, village.getTotalMagic());
+        assertEquals(Resident.INITIAL_MAGIC * 3, this.village.getTotalMagic());
     }
 
     @Test
     void areaAndUniquenessAreEnforced() {
-        assertThrows(VillageException.class, () -> village.addBuilding(new Workshop("Géant", 900, 5)));
-        assertThrows(VillageException.class, () -> village.addBuilding(new ClockTower(10)));
-        assertThrows(VillageException.class, () -> village.addBuilding(new SantaHouse(10)));
-        assertThrows(VillageException.class, () -> village.addBuilding(new Workshop("atelier", 10, 5)));
-        assertEquals(420, village.getUsedArea());
+        assertThrows(VillageException.class, () -> this.village.addBuilding(new Workshop("Géant", 900, 5)));
+        assertThrows(VillageException.class, () -> this.village.addBuilding(new ClockTower(10)));
+        assertThrows(VillageException.class, () -> this.village.addBuilding(new SantaHouse(10)));
+        assertThrows(VillageException.class, () -> this.village.addBuilding(new Workshop("atelier", 10, 5)));
+        assertEquals(420, this.village.getUsedArea());
     }
 
     @Test
     void capacityIsEnforced() throws VillageException {
-        village.addResident(new Elf("Holly", Sex.FEMALE, 100), workshop);
-        assertThrows(VillageException.class, () -> village.addResident(new Elf("Ivy", Sex.FEMALE, 10), workshop));
+        this.village.addResident(new Elf("Holly", Sex.FEMALE, 100), this.workshop);
+        assertThrows(VillageException.class, () -> this.village.addResident(new Elf("Ivy", Sex.FEMALE, 10), this.workshop));
         assertThrows(VillageException.class,
-                () -> village.addResident(new Elf("Ivy", Sex.FEMALE, 10), new Workshop("Ailleurs", 10, 2)));
+                () -> this.village.addResident(new Elf("Ivy", Sex.FEMALE, 10), new Workshop("Ailleurs", 10, 2)));
     }
 
     @Test
     void findsBuildingsAndResidents() throws VillageException {
-        assertSame(workshop, village.findBuilding("ATELIER").orElseThrow());
-        assertTrue(village.findBuilding("inconnu").isEmpty());
-        assertSame(workshop, village.findBuildingOf(elf).orElseThrow());
-        assertSame(elf, village.findResident(elf.getId()));
-        assertThrows(ResidentNotFoundException.class, () -> village.findResident(-1));
-        assertTrue(village.getClockTower().isPresent());
-        assertTrue(village.getSantaHouse().isPresent());
-        assertEquals(List.of(workshop, toyShop), village.getHostingBuildings());
-        assertTrue(village.getStorehouses().isEmpty());
-        assertTrue(village.getEnclosures().isEmpty());
-        assertEquals(1, village.getBuildingsOfType(ToyShop.class).size());
+        assertSame(this.workshop, this.village.findBuilding("ATELIER").orElseThrow());
+        assertTrue(this.village.findBuilding("inconnu").isEmpty());
+        assertSame(this.workshop, this.village.findBuildingOf(this.elf).orElseThrow());
+        assertSame(this.elf, this.village.findResident(this.elf.getId()));
+        assertThrows(ResidentNotFoundException.class, () -> this.village.findResident(-1));
+        assertTrue(this.village.getClockTower().isPresent());
+        assertTrue(this.village.getSantaHouse().isPresent());
+        assertEquals(List.of(this.workshop, this.toyShop), this.village.getHostingBuildings());
+        assertTrue(this.village.getStorehouses().isEmpty());
+        assertTrue(this.village.getEnclosures().isEmpty());
+        assertEquals(1, this.village.getBuildingsOfType(ToyShop.class).size());
     }
 
     @Test
     void rankingIsSortedByMagic() {
-        elf.increaseMagic(30);
-        assertEquals(List.of(elf, child), village.getRanking(new MergeSort()));
+        this.elf.increaseMagic(30);
+        assertEquals(List.of(this.elf, this.child), this.village.getRanking(new MergeSort()));
     }
 
     @Test
     void santaExaminesAndMaintains() throws VillageException {
-        Santa santa = village.getSanta();
-        assertTrue(santa.examine(workshop).contains("Bushy"));
-        assertThrows(MaintenanceNotPossibleException.class, () -> santa.requestMaintenance(workshop));
+        Santa santa = this.village.getSanta();
+        assertTrue(santa.examine(this.workshop).contains("Bushy"));
+        assertThrows(MaintenanceNotPossibleException.class, () -> santa.requestMaintenance(this.workshop));
         Building empty = new Storehouse("Réserve", 10, 5);
         assertThrows(MaintenanceNotPossibleException.class, () -> santa.requestMaintenance(empty));
         assertEquals("Père Noël", santa.toString());
@@ -127,20 +127,20 @@ class VillageTest {
 
     @Test
     void santaTransfersResidents() throws VillageException {
-        Santa santa = village.getSanta();
-        santa.transfer(elf, workshop, toyShop);
-        assertTrue(toyShop.getResidents().contains(elf));
-        assertFalse(workshop.getResidents().contains(elf));
-        assertThrows(ResidentNotFoundException.class, () -> santa.transfer(elf, workshop, toyShop));
-        assertThrows(EntryRefusedException.class, () -> santa.transfer(elf, toyShop, toyShop));
+        Santa santa = this.village.getSanta();
+        santa.transfer(this.elf, this.workshop, this.toyShop);
+        assertTrue(this.toyShop.getResidents().contains(this.elf));
+        assertFalse(this.workshop.getResidents().contains(this.elf));
+        assertThrows(ResidentNotFoundException.class, () -> santa.transfer(this.elf, this.workshop, this.toyShop));
+        assertThrows(EntryRefusedException.class, () -> santa.transfer(this.elf, this.toyShop, this.toyShop));
     }
 
     @Test
     void refusedTransferKeepsResidentInPlace() throws VillageException {
         Dormitory femaleDorm = new Dormitory("Chalet", 50, 2, Sex.FEMALE);
-        village.addBuilding(femaleDorm);
-        assertThrows(EntryRefusedException.class, () -> village.getSanta().transfer(elf, workshop, femaleDorm));
-        assertTrue(workshop.getResidents().contains(elf));
+        this.village.addBuilding(femaleDorm);
+        assertThrows(EntryRefusedException.class, () -> this.village.getSanta().transfer(this.elf, this.workshop, femaleDorm));
+        assertTrue(this.workshop.getResidents().contains(this.elf));
     }
 
     @Test

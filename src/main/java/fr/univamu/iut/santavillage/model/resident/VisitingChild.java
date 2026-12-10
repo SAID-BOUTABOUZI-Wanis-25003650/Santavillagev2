@@ -10,7 +10,9 @@ import fr.univamu.iut.santavillage.exception.ActionNotAllowedException;
  */
 public final class VisitingChild extends Humanoid implements Entertainable {
 
-    /** Coefficient appliqué à la magie de Noël d'un enfant dans le total du village. */
+    /**
+     * Coefficient appliqué à la magie de Noël d'un enfant dans le total du village.
+     */
     public static final int MAGIC_MULTIPLIER = 2;
 
     /**
@@ -36,7 +38,7 @@ public final class VisitingChild extends Humanoid implements Entertainable {
 
     @Override
     public void haveFun() throws ActionNotAllowedException {
-        performOwnActivity(Activity.HAVING_FUN, FUN_MAGIC_GAIN);
+        this.performOwnActivity(Activity.HAVING_FUN, FUN_MAGIC_GAIN);
     }
 
     @Override

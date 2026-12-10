@@ -24,6 +24,6 @@ public sealed interface Howl permits BelongingHowl, DominationHowl, SubmissionHo
      * @return les caractéristiques du hurlement
      */
     default String describe() {
-        return "Hurlement de " + kind() + " émis par " + emitter().getName();
+        return "Hurlement de " + this.kind() + " émis par " + this.emitter().getName();
     }
 }

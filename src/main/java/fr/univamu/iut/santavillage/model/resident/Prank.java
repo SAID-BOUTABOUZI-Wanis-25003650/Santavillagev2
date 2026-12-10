@@ -8,15 +8,25 @@ package fr.univamu.iut.santavillage.model.resident;
  */
 public enum Prank {
 
-    /** Lait magique coloré. */
+    /**
+     * Lait magique coloré.
+     */
     MAGIC_MILK("lait magique"),
-    /** Soupe servie dans une chaussette. */
+    /**
+     * Soupe servie dans une chaussette.
+     */
     STOCKING_SOUP("soupe au bas"),
-    /** Papier toilette déroulé partout. */
+    /**
+     * Papier toilette déroulé partout.
+     */
     ROLLED_TOILET_PAPER("papier toilette roulé"),
-    /** Yeux remuants collés partout. */
+    /**
+     * Yeux remuants collés partout.
+     */
     GOOGLY_EYES("yeux remuants"),
-    /** Tyrolienne improvisée. */
+    /**
+     * Tyrolienne improvisée.
+     */
     ZIP_LINE("tyrolienne");
 
     private final String label;
@@ -27,6 +37,6 @@ public enum Prank {
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

@@ -9,7 +9,9 @@ package fr.univamu.iut.santavillage.model.resident;
 public abstract sealed class Creature extends Resident
         permits Reindeer, Werewolf, LivingSnowman, NorthernSpirit {
 
-    /** Magie de Noël gagnée en se comportant en être fantastique. */
+    /**
+     * Magie de Noël gagnée en se comportant en être fantastique.
+     */
     protected static final int FANTASTIC_MAGIC_GAIN = 3;
 
     /**

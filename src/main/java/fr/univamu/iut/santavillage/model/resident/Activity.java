@@ -7,17 +7,29 @@ package fr.univamu.iut.santavillage.model.resident;
  */
 public enum Activity {
 
-    /** Ne fait rien de particulier. */
+    /**
+     * Ne fait rien de particulier.
+     */
     IDLE("inactif"),
-    /** Se repose. */
+    /**
+     * Se repose.
+     */
     RESTING("se repose"),
-    /** Se restaure. */
+    /**
+     * Se restaure.
+     */
     EATING("se restaure"),
-    /** Travaille. */
+    /**
+     * Travaille.
+     */
     WORKING("travaille"),
-    /** Se divertit. */
+    /**
+     * Se divertit.
+     */
     HAVING_FUN("se divertit"),
-    /** Se comporte en être fantastique. */
+    /**
+     * Se comporte en être fantastique.
+     */
     BEING_FANTASTIC("se comporte en être fantastique");
 
     private final String label;
@@ -28,6 +40,6 @@ public enum Activity {
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

@@ -23,17 +23,29 @@ import fr.univamu.iut.santavillage.model.werewolf.Rank;
  */
 public final class Werewolf extends Creature implements FantasticBeing, HowlListener {
 
-    /** Force par défaut. */
+    /**
+     * Force par défaut.
+     */
     public static final int DEFAULT_STRENGTH = 50;
-    /** Impétuosité par défaut. */
+    /**
+     * Impétuosité par défaut.
+     */
     public static final int DEFAULT_IMPETUOSITY = 30;
-    /** Force maximale. */
+    /**
+     * Force maximale.
+     */
     public static final int MAX_STRENGTH = 100;
-    /** Impétuosité maximale. */
+    /**
+     * Impétuosité maximale.
+     */
     public static final int MAX_IMPETUOSITY = 100;
-    /** Nombre d'unités de temps passées sous forme humaine. */
+    /**
+     * Nombre d'unités de temps passées sous forme humaine.
+     */
     public static final int HUMAN_FORM_DURATION = 2;
-    /** Impétuosité à partir de laquelle un lycanthrope répond aux hurlements des autres meutes. */
+    /**
+     * Impétuosité à partir de laquelle un lycanthrope répond aux hurlements des autres meutes.
+     */
     public static final int RIVAL_REPLY_IMPETUOSITY = 50;
 
     private final int strength;
@@ -77,18 +89,18 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
 
     @Override
     public String getSpeciesName() {
-        return isInHumanForm() ? "lycanthrope (forme humaine)" : "lycanthrope";
+        return this.isInHumanForm() ? "lycanthrope (forme humaine)" : "lycanthrope";
     }
 
     @Override
     protected String sound() {
-        return isInHumanForm() ? "Grrr… (voix étrangement rauque)" : "Aouuuuh !";
+        return this.isInHumanForm() ? "Grrr… (voix étrangement rauque)" : "Aouuuuh !";
     }
 
     @Override
     public String behaveFantastically() throws ActionNotAllowedException {
-        performOwnActivity(Activity.BEING_FANTASTIC, FANTASTIC_MAGIC_GAIN);
-        return getName() + " hurle à la lune.";
+        this.performOwnActivity(Activity.BEING_FANTASTIC, FANTASTIC_MAGIC_GAIN);
+        return this.getName() + " hurle à la lune.";
     }
 
     // ------------------------------------------------------------------
@@ -99,14 +111,14 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return la catégorie d'âge, déduite de l'âge
      */
     public AgeCategory getAgeCategory() {
-        return AgeCategory.fromAge(getAge());
+        return AgeCategory.fromAge(this.getAge());
     }
 
     /**
      * @return {@code true} si le lycanthrope est adulte
      */
     public boolean isAdult() {
-        return getAgeCategory() == AgeCategory.ADULT;
+        return this.getAgeCategory() == AgeCategory.ADULT;
     }
 
     /**
@@ -116,8 +128,8 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return le niveau
      */
     public int getLevel() {
-        int rankBonus = rank == null ? 0 : (Rank.OMEGA.ordinal() - rank.ordinal()) * 2;
-        return strength + 2 * dominationFactor + rankBonus + getAgeCategory().getLevelBonus();
+        int rankBonus = this.rank == null ? 0 : (Rank.OMEGA.ordinal() - this.rank.ordinal()) * 2;
+        return this.strength + 2 * this.dominationFactor + rankBonus + this.getAgeCategory().getLevelBonus();
     }
 
     /**
@@ -129,8 +141,8 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return {@code true} s'il pense pouvoir le dominer
      */
     public boolean considersWeakerOrEqual(Werewolf other) {
-        double perceivedStrength = other.strength * (1.0 - impetuosity / (2.0 * MAX_IMPETUOSITY));
-        return perceivedStrength <= strength;
+        double perceivedStrength = other.strength * (1.0 - this.impetuosity / (2.0 * MAX_IMPETUOSITY));
+        return perceivedStrength <= this.strength;
     }
 
     /**
@@ -139,10 +151,10 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return le hurlement, ou rien si le lycanthrope est solitaire ou ne peut pas hurler
      */
     public Optional<Howl> howlBelonging() {
-        if (pack == null || !canHowl()) {
+        if (this.pack == null || !this.canHowl()) {
             return Optional.empty();
         }
-        makeSound();
+        this.makeSound();
         return Optional.of(new BelongingHowl(this, pack, false));
     }
 
@@ -157,14 +169,14 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      */
     @Override
     public Optional<Howl> hear(Howl howl) {
-        if (!canHowl() || howl.emitter() == this || pack == null) {
+        if (!this.canHowl() || howl.emitter() == this || this.pack == null) {
             return Optional.empty();
         }
         return switch (howl) {
             case BelongingHowl belonging when belonging.reply() -> Optional.empty();
-            case BelongingHowl belonging when belonging.pack() == pack ->
+            case BelongingHowl belonging when belonging.pack() == this.pack ->
                 Optional.of(new BelongingHowl(this, pack, true));
-            case BelongingHowl belonging when impetuosity >= RIVAL_REPLY_IMPETUOSITY ->
+            case BelongingHowl belonging when this.impetuosity >= RIVAL_REPLY_IMPETUOSITY ->
                 Optional.of(new BelongingHowl(this, pack, true));
             case BelongingHowl belonging -> Optional.empty();
             // Les hurlements de domination, de soumission et d'agressivité sont
@@ -177,7 +189,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return {@code true} si le lycanthrope est en capacité d'entendre et de hurler
      */
     public boolean canHowl() {
-        return isAlive() && !isInHumanForm();
+        return this.isAlive() && !this.isInHumanForm();
     }
 
     /**
@@ -186,10 +198,10 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return {@code true} si le lycanthrope appartenait à une meute
      */
     public boolean leavePack() {
-        if (pack == null) {
+        if (this.pack == null) {
             return false;
         }
-        pack.remove(this);
+        this.pack.remove(this);
         return true;
     }
 
@@ -204,11 +216,11 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @throws ActionNotAllowedException si le lycanthrope n'est plus actif
      */
     public boolean transformIntoHuman(RandomGenerator random) throws ActionNotAllowedException {
-        ensureAlive();
-        humanFormTurnsLeft = HUMAN_FORM_DURATION;
-        if (random.nextDouble() < getEscapeProbability()) {
-            leavePack();
-            die();
+        this.ensureAlive();
+        this.humanFormTurnsLeft = HUMAN_FORM_DURATION;
+        if (random.nextDouble() < this.getEscapeProbability()) {
+            this.leavePack();
+            this.die();
             return true;
         }
         return false;
@@ -221,14 +233,14 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return la probabilité
      */
     public double getEscapeProbability() {
-        return Math.max(0.05, Math.min(0.4, 0.4 - getLevel() / 400.0));
+        return Math.max(0.05, Math.min(0.4, 0.4 - this.getLevel() / 400.0));
     }
 
     /**
      * @return {@code true} si le lycanthrope est actuellement sous forme humaine
      */
     public boolean isInHumanForm() {
-        return humanFormTurnsLeft > 0;
+        return this.humanFormTurnsLeft > 0;
     }
 
     /**
@@ -239,14 +251,14 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      */
     @Override
     public boolean canPassAsHumanoid() {
-        return isInHumanForm() && isSolitary();
+        return this.isInHumanForm() && this.isSolitary();
     }
 
     @Override
     public void passTime() {
         super.passTime();
-        if (humanFormTurnsLeft > 0) {
-            humanFormTurnsLeft--;
+        if (this.humanFormTurnsLeft > 0) {
+            this.humanFormTurnsLeft--;
         }
     }
 
@@ -258,49 +270,49 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return la force
      */
     public int getStrength() {
-        return strength;
+        return this.strength;
     }
 
     /**
      * @return le facteur d'impétuosité
      */
     public int getImpetuosity() {
-        return impetuosity;
+        return this.impetuosity;
     }
 
     /**
      * @return le facteur de domination (dominations exercées moins dominations subies)
      */
     public int getDominationFactor() {
-        return dominationFactor;
+        return this.dominationFactor;
     }
 
     /**
      * Augmente le facteur de domination (domination exercée).
      */
     public void increaseDomination() {
-        dominationFactor++;
+        this.dominationFactor++;
     }
 
     /**
      * Diminue le facteur de domination (soumission ou agression subie).
      */
     public void decreaseDomination() {
-        dominationFactor--;
+        this.dominationFactor--;
     }
 
     /**
      * Remet le facteur de domination à zéro (après une perte de rang naturelle).
      */
     public void resetDomination() {
-        dominationFactor = 0;
+        this.dominationFactor = 0;
     }
 
     /**
      * @return le rang de domination, ou {@code null} si le lycanthrope est solitaire
      */
     public Rank getRank() {
-        return rank;
+        return this.rank;
     }
 
     /**
@@ -316,7 +328,7 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return la meute, ou {@code null} si le lycanthrope est solitaire
      */
     public Pack getPack() {
-        return pack;
+        return this.pack;
     }
 
     /**
@@ -332,13 +344,13 @@ public final class Werewolf extends Creature implements FantasticBeing, HowlList
      * @return {@code true} si le lycanthrope n'appartient à aucune meute
      */
     public boolean isSolitary() {
-        return pack == null;
+        return this.pack == null;
     }
 
     @Override
     public String describe() {
         return super.describe() + String.format(" | %s, force %d, domination %+d, rang %s, niveau %d, impétuosité %d, %s",
-                getAgeCategory(), strength, dominationFactor, rank == null ? "-" : rank, getLevel(), impetuosity,
-                pack == null ? "solitaire" : "meute " + pack.getName());
+                this.getAgeCategory(), this.strength, this.dominationFactor, this.rank == null ? "-" : this.rank, this.getLevel(), this.impetuosity,
+                this.pack == null ? "solitaire" : "meute " + this.pack.getName());
     }
 }

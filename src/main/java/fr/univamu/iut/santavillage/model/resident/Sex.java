@@ -7,9 +7,13 @@ package fr.univamu.iut.santavillage.model.resident;
  */
 public enum Sex {
 
-    /** Masculin. */
+    /**
+     * Masculin.
+     */
     MALE("masculin"),
-    /** Féminin. */
+    /**
+     * Féminin.
+     */
     FEMALE("féminin");
 
     private final String label;
@@ -27,6 +31,6 @@ public enum Sex {
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

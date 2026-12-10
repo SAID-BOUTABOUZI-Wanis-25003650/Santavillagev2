@@ -27,8 +27,8 @@ class BuildingTest {
 
     @BeforeEach
     void setUp() {
-        workshop = new Workshop("Atelier", 100, 2);
-        elf = new Elf("Bushy", Sex.MALE, 100);
+        this.workshop = new Workshop("Atelier", 100, 2);
+        this.elf = new Elf("Bushy", Sex.MALE, 100);
     }
 
     @Test
@@ -41,85 +41,85 @@ class BuildingTest {
 
     @Test
     void welcomeAndRemove() throws VillageException {
-        workshop.welcome(elf);
-        assertEquals(1, workshop.getResidentCount());
-        assertTrue(workshop.getResidents().contains(elf));
-        assertThrows(EntryRefusedException.class, () -> workshop.welcome(elf));
-        assertTrue(workshop.remove(elf));
-        assertFalse(workshop.remove(elf));
+        this.workshop.welcome(this.elf);
+        assertEquals(1, this.workshop.getResidentCount());
+        assertTrue(this.workshop.getResidents().contains(this.elf));
+        assertThrows(EntryRefusedException.class, () -> this.workshop.welcome(this.elf));
+        assertTrue(this.workshop.remove(this.elf));
+        assertFalse(this.workshop.remove(this.elf));
     }
 
     @Test
     void residentsViewIsReadOnly() throws VillageException {
-        workshop.welcome(elf);
-        List<? extends Resident> residents = workshop.getResidents();
+        this.workshop.welcome(this.elf);
+        List<? extends Resident> residents = this.workshop.getResidents();
         assertThrows(UnsupportedOperationException.class, residents::clear);
     }
 
     @Test
     void capacityIsEnforced() throws VillageException {
-        workshop.welcome(elf);
-        workshop.welcome(new Elf("Pepper", Sex.MALE, 10));
-        assertTrue(workshop.isFull());
-        assertThrows(BuildingFullException.class, () -> workshop.welcome(new Elf("Ivy", Sex.FEMALE, 10)));
+        this.workshop.welcome(this.elf);
+        this.workshop.welcome(new Elf("Pepper", Sex.MALE, 10));
+        assertTrue(this.workshop.isFull());
+        assertThrows(BuildingFullException.class, () -> this.workshop.welcome(new Elf("Ivy", Sex.FEMALE, 10)));
     }
 
     @Test
     void creaturesAreRefused() {
-        assertFalse(workshop.admits(new Reindeer("Comète", Sex.MALE, 3)));
-        assertThrows(EntryRefusedException.class, () -> workshop.welcome(new Reindeer("Comète", Sex.MALE, 3)));
+        assertFalse(this.workshop.admits(new Reindeer("Comète", Sex.MALE, 3)));
+        assertThrows(EntryRefusedException.class, () -> this.workshop.welcome(new Reindeer("Comète", Sex.MALE, 3)));
     }
 
     @Test
     void deadResidentIsRefusedAndRemovedDuringActivities() throws VillageException {
         Elf ghost = new Elf("Fantôme", Sex.MALE, 10);
         ghost.die();
-        assertThrows(EntryRefusedException.class, () -> workshop.welcome(ghost));
-        workshop.welcome(elf);
-        elf.die();
-        workshop.runActivities(new Random(1));
-        assertEquals(0, workshop.getResidentCount());
+        assertThrows(EntryRefusedException.class, () -> this.workshop.welcome(ghost));
+        this.workshop.welcome(this.elf);
+        this.elf.die();
+        this.workshop.runActivities(new Random(1));
+        assertEquals(0, this.workshop.getResidentCount());
     }
 
     @Test
     void maintenanceRequiresDirtyAndEmptyBuilding() throws VillageException {
-        assertThrows(MaintenanceNotPossibleException.class, workshop::maintain);
-        workshop.getDirty();
-        workshop.getDirty();
-        assertEquals(Cleanliness.BAD, workshop.getCleanliness());
-        workshop.welcome(elf);
-        assertFalse(workshop.canBeMaintained());
-        assertThrows(MaintenanceNotPossibleException.class, workshop::maintain);
-        workshop.remove(elf);
-        assertTrue(workshop.canBeMaintained());
-        workshop.maintain();
-        assertEquals(Cleanliness.GOOD, workshop.getCleanliness());
+        assertThrows(MaintenanceNotPossibleException.class, this.workshop::maintain);
+        this.workshop.getDirty();
+        this.workshop.getDirty();
+        assertEquals(Cleanliness.BAD, this.workshop.getCleanliness());
+        this.workshop.welcome(this.elf);
+        assertFalse(this.workshop.canBeMaintained());
+        assertThrows(MaintenanceNotPossibleException.class, this.workshop::maintain);
+        this.workshop.remove(this.elf);
+        assertTrue(this.workshop.canBeMaintained());
+        this.workshop.maintain();
+        assertEquals(Cleanliness.GOOD, this.workshop.getCleanliness());
     }
 
     @Test
     void dirtyBuildingDrainsMagic() throws VillageException {
-        workshop.getDirty();
-        workshop.getDirty();
-        workshop.welcome(elf);
-        int before = elf.getChristmasMagic();
-        workshop.runActivities(new Random(1));
+        this.workshop.getDirty();
+        this.workshop.getDirty();
+        this.workshop.welcome(this.elf);
+        int before = this.elf.getChristmasMagic();
+        this.workshop.runActivities(new Random(1));
         // -1 (saleté) +4 (travail)
-        assertEquals(before - ResidentBuilding.DIRTY_MAGIC_LOSS + 4, elf.getChristmasMagic());
+        assertEquals(before - ResidentBuilding.DIRTY_MAGIC_LOSS + 4, this.elf.getChristmasMagic());
     }
 
     @Test
     void workshopMakesToys() throws VillageException {
-        workshop.welcome(elf);
-        workshop.runActivities(new Random(1));
-        assertEquals(1, workshop.getToysMade());
-        assertTrue(elf.isWorking());
-        assertTrue(workshop.describe().contains("Bushy"));
+        this.workshop.welcome(this.elf);
+        this.workshop.runActivities(new Random(1));
+        assertEquals(1, this.workshop.getToysMade());
+        assertTrue(this.elf.isWorking());
+        assertTrue(this.workshop.describe().contains("Bushy"));
     }
 
     @Test
     void totalMagicSumsContributions() throws VillageException {
-        workshop.welcome(elf);
-        assertEquals(elf.getMagicContribution(), workshop.getTotalMagic());
+        this.workshop.welcome(this.elf);
+        assertEquals(this.elf.getMagicContribution(), this.workshop.getTotalMagic());
     }
 
     @Test

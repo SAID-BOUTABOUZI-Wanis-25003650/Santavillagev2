@@ -17,9 +17,13 @@ import fr.univamu.iut.santavillage.util.RandomPicker;
  */
 public class SoundEvent implements SimulationEvent {
 
-    /** Probabilité qu'un personnage émette un son. */
+    /**
+     * Probabilité qu'un personnage émette un son.
+     */
     public static final double PROBABILITY = 0.1;
-    /** Nombre maximal de sons consignés dans le journal. */
+    /**
+     * Nombre maximal de sons consignés dans le journal.
+     */
     public static final int MAX_LOGGED = 3;
 
     @Override

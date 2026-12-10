@@ -7,21 +7,37 @@ package fr.univamu.iut.santavillage.model.resident;
  */
 public enum ResidentType {
 
-    /** Lutin. */
+    /**
+     * Lutin.
+     */
     ELF("lutin", true),
-    /** Elfe postier. */
+    /**
+     * Elfe postier.
+     */
     POSTAL_ELF("elfe postier", true),
-    /** Fée de Noël. */
+    /**
+     * Fée de Noël.
+     */
     CHRISTMAS_FAIRY("fée de Noël", true),
-    /** Enfant visiteur. */
+    /**
+     * Enfant visiteur.
+     */
     VISITING_CHILD("enfant visiteur", true),
-    /** Renne. */
+    /**
+     * Renne.
+     */
     REINDEER("renne", false),
-    /** Lycanthrope. */
+    /**
+     * Lycanthrope.
+     */
     WEREWOLF("lycanthrope", false),
-    /** Bonhomme de neige vivant. */
+    /**
+     * Bonhomme de neige vivant.
+     */
     LIVING_SNOWMAN("bonhomme de neige vivant", false),
-    /** Esprit du Nord. */
+    /**
+     * Esprit du Nord.
+     */
     NORTHERN_SPIRIT("esprit du Nord", false);
 
     private final String label;
@@ -36,7 +52,7 @@ public enum ResidentType {
      * @return {@code true} si ce type est un humanoïde
      */
     public boolean isHumanoid() {
-        return humanoid;
+        return this.humanoid;
     }
 
     /**
@@ -61,6 +77,6 @@ public enum ResidentType {
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

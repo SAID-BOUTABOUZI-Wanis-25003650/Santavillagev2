@@ -13,7 +13,9 @@ import fr.univamu.iut.santavillage.model.resident.ResidentType;
  */
 public class Enclosure extends ResidentBuilding<Creature> {
 
-    /** Seuil de fatigue à partir duquel une créature se repose dans l'enclos. */
+    /**
+     * Seuil de fatigue à partir duquel une créature se repose dans l'enclos.
+     */
     public static final int REST_THRESHOLD = 30;
 
     /**
@@ -30,12 +32,12 @@ public class Enclosure extends ResidentBuilding<Creature> {
 
     @Override
     public String getKindName() {
-        return "enclos" + (isOpen() ? " ouvert" : "");
+        return "enclos" + (this.isOpen() ? " ouvert" : "");
     }
 
     @Override
     protected boolean isAllowed(Creature creature) {
-        List<Creature> residents = getResidents();
+        List<Creature> residents = this.getResidents();
         return residents.isEmpty() || ResidentType.of(residents.get(0)) == ResidentType.of(creature);
     }
 
@@ -50,7 +52,7 @@ public class Enclosure extends ResidentBuilding<Creature> {
      * @return le type de créature actuellement accueilli, ou {@code null} si l'enclos est vide
      */
     public ResidentType getHostedType() {
-        List<Creature> residents = getResidents();
+        List<Creature> residents = this.getResidents();
         return residents.isEmpty() ? null : ResidentType.of(residents.get(0));
     }
 }

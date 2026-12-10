@@ -16,7 +16,9 @@ import fr.univamu.iut.santavillage.model.resident.Resident;
  */
 public class Confectionery extends ResidentBuilding<Resident> {
 
-    /** Faim à partir de laquelle un personnage se restaure. */
+    /**
+     * Faim à partir de laquelle un personnage se restaure.
+     */
     public static final int EATING_THRESHOLD = 20;
 
     private final Storehouse supplier;
@@ -50,10 +52,10 @@ public class Confectionery extends ResidentBuilding<Resident> {
             return;
         }
         try {
-            Food food = supplier.takeMostNourishing();
+            Food food = this.supplier.takeMostNourishing();
             resident.eat(food);
         } catch (OutOfStockException e) {
-            log.add(getName() + " : " + resident.getName() + " n'a rien à manger (" + e.getMessage() + ")");
+            log.add(this.getName() + " : " + resident.getName() + " n'a rien à manger (" + e.getMessage() + ")");
         }
     }
 
@@ -61,6 +63,6 @@ public class Confectionery extends ResidentBuilding<Resident> {
      * @return la réserve qui approvisionne la confiserie
      */
     public Storehouse getSupplier() {
-        return supplier;
+        return this.supplier;
     }
 }

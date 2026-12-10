@@ -31,12 +31,12 @@ public class Dormitory extends ResidentBuilding<Resident> {
 
     @Override
     public String getKindName() {
-        return "chalet dortoir " + (sex == Sex.MALE ? "masculin" : "féminin");
+        return "chalet dortoir " + (this.sex == Sex.MALE ? "masculin" : "féminin");
     }
 
     @Override
     protected boolean isAllowed(Resident resident) {
-        return resident.canPassAsHumanoid() && resident.getSex() == sex;
+        return resident.canPassAsHumanoid() && resident.getSex() == this.sex;
     }
 
     @Override
@@ -50,6 +50,6 @@ public class Dormitory extends ResidentBuilding<Resident> {
      * @return le sexe des personnages accueillis
      */
     public Sex getSex() {
-        return sex;
+        return this.sex;
     }
 }

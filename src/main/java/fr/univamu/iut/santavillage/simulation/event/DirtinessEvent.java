@@ -17,9 +17,13 @@ import fr.univamu.iut.santavillage.util.RandomPicker;
  */
 public class DirtinessEvent implements SimulationEvent {
 
-    /** Probabilité de base qu'un bâtiment se salisse. */
+    /**
+     * Probabilité de base qu'un bâtiment se salisse.
+     */
     public static final double BASE_PROBABILITY = 0.08;
-    /** Probabilité supplémentaire par personnage présent. */
+    /**
+     * Probabilité supplémentaire par personnage présent.
+     */
     public static final double PER_RESIDENT_PROBABILITY = 0.03;
 
     @Override

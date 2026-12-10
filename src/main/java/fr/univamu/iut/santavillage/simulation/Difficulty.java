@@ -11,11 +11,17 @@ package fr.univamu.iut.santavillage.simulation;
  */
 public enum Difficulty {
 
-    /** Facile. */
+    /**
+     * Facile.
+     */
     EASY("facile", 1.12, 0.5, 6),
-    /** Normal. */
+    /**
+     * Normal.
+     */
     NORMAL("normal", 1.2, 0.6, 4),
-    /** Difficile. */
+    /**
+     * Difficile.
+     */
     HARD("difficile", 1.27, 0.7, 3);
 
     private final String label;
@@ -35,7 +41,7 @@ public enum Difficulty {
      * @return le seuil de magie totale à dépasser pour lancer la tournée du Père Noël
      */
     public int winThreshold(int initialMagic) {
-        return (int) Math.ceil(initialMagic * winRatio);
+        return (int) Math.ceil(initialMagic * this.winRatio);
     }
 
     /**
@@ -43,18 +49,18 @@ public enum Difficulty {
      * @return le seuil de magie totale en dessous duquel la partie est perdue
      */
     public int loseThreshold(int initialMagic) {
-        return (int) Math.floor(initialMagic * loseRatio);
+        return (int) Math.floor(initialMagic * this.loseRatio);
     }
 
     /**
      * @return le nombre d'actions du Père Noël par unité de temps
      */
     public int getActionsPerTurn() {
-        return actionsPerTurn;
+        return this.actionsPerTurn;
     }
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

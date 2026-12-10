@@ -23,11 +23,17 @@ import fr.univamu.iut.santavillage.util.RandomPicker;
  */
 public class PrankEvent implements SimulationEvent {
 
-    /** Probabilité qu'un lutin devienne farceur. */
+    /**
+     * Probabilité qu'un lutin devienne farceur.
+     */
     public static final double PRANKSTER_PROBABILITY = 0.06;
-    /** Durée de l'humeur farceuse. */
+    /**
+     * Durée de l'humeur farceuse.
+     */
     public static final int PRANKSTER_DURATION = 3;
-    /** Effet d'une farce sur la magie de Noël. */
+    /**
+     * Effet d'une farce sur la magie de Noël.
+     */
     public static final int PRANK_EFFECT = 2;
 
     @Override
@@ -58,7 +64,8 @@ public class PrankEvent implements SimulationEvent {
 
     private static void applyPrank(Building building, Elf prankster) {
         for (Resident witness : building.getResidents()) {
-            if (witness == prankster) {
+            // Un personnage qui dort ne voit pas la farce.
+            if (witness == prankster || witness.isResting()) {
                 continue;
             }
             if (witness.isHumanoid()) {

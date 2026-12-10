@@ -72,10 +72,10 @@ public class SantaVillageGame implements AutoCloseable {
      * @throws ActionLimitReachedException si le Père Noël n'a plus d'action
      */
     public String examine(Building building) throws ActionLimitReachedException {
-        ensurePlaying();
-        budget.ensureAvailable();
-        String description = santa.examine(building);
-        budget.consume();
+        this.ensurePlaying();
+        this.budget.ensureAvailable();
+        String description = this.santa.examine(building);
+        this.budget.consume();
         return description;
     }
 
@@ -86,10 +86,10 @@ public class SantaVillageGame implements AutoCloseable {
      * @throws VillageException si l'entretien est impossible ou si le Père Noël n'a plus d'action
      */
     public void requestMaintenance(Building building) throws VillageException {
-        ensurePlaying();
-        budget.ensureAvailable();
-        santa.requestMaintenance(building);
-        budget.consume();
+        this.ensurePlaying();
+        this.budget.ensureAvailable();
+        this.santa.requestMaintenance(building);
+        this.budget.consume();
     }
 
     /**
@@ -100,12 +100,12 @@ public class SantaVillageGame implements AutoCloseable {
      * @throws VillageException si le transfert est impossible ou si le Père Noël n'a plus d'action
      */
     public void transfer(Resident resident, Building destination) throws VillageException {
-        ensurePlaying();
-        budget.ensureAvailable();
-        Building source = village.findBuildingOf(resident)
+        this.ensurePlaying();
+        this.budget.ensureAvailable();
+        Building source = this.village.findBuildingOf(resident)
                 .orElseThrow(() -> new ResidentNotFoundException(resident + " n'est dans aucun bâtiment."));
-        santa.transfer(resident, source, destination);
-        budget.consume();
+        this.santa.transfer(resident, source, destination);
+        this.budget.consume();
     }
 
     /**
@@ -117,15 +117,15 @@ public class SantaVillageGame implements AutoCloseable {
      * @throws VillageException si la construction est impossible ou si le Père Noël n'a plus d'action
      */
     public Building build(BuildingType type, String name) throws VillageException {
-        ensurePlaying();
-        budget.ensureAvailable();
-        Storehouse supplier = village.getStorehouses().stream().findFirst().orElse(null);
+        this.ensurePlaying();
+        this.budget.ensureAvailable();
+        Storehouse supplier = this.village.getStorehouses().stream().findFirst().orElse(null);
         if (type == BuildingType.CONFECTIONERY && supplier == null) {
             throw new VillageException("Construisez d'abord une réserve pour approvisionner la confiserie.");
         }
         Building building = type.create(name, supplier);
-        village.addBuilding(building);
-        budget.consume();
+        this.village.addBuilding(building);
+        this.budget.consume();
         return building;
     }
 
@@ -140,8 +140,8 @@ public class SantaVillageGame implements AutoCloseable {
      * @return le compte rendu de l'unité de temps
      */
     public TurnReport endTurn() {
-        TurnReport report = engine.step();
-        budget.reset();
+        TurnReport report = this.engine.step();
+        this.budget.reset();
         return report;
     }
 
@@ -149,7 +149,7 @@ public class SantaVillageGame implements AutoCloseable {
      * Démarre l'horloge temps réel de la tour (une minute simulée par seconde).
      */
     public void startClock() {
-        clockTicker.start(Duration.ofSeconds(1));
+        this.clockTicker.start(Duration.ofSeconds(1));
     }
 
     /**
@@ -158,7 +158,7 @@ public class SantaVillageGame implements AutoCloseable {
      * @param listener observateur
      */
     public void addListener(SimulationListener listener) {
-        engine.addListener(listener);
+        this.engine.addListener(listener);
     }
 
     // ------------------------------------------------------------------
@@ -169,35 +169,35 @@ public class SantaVillageGame implements AutoCloseable {
      * @return le village
      */
     public Village getVillage() {
-        return village;
+        return this.village;
     }
 
     /**
      * @return le moteur de simulation
      */
     public SimulationEngine getEngine() {
-        return engine;
+        return this.engine;
     }
 
     /**
      * @return l'état de la partie
      */
     public GameStatus getStatus() {
-        return engine.getStatus();
+        return this.engine.getStatus();
     }
 
     /**
      * @return le nombre d'actions restantes au Père Noël
      */
     public int getRemainingActions() {
-        return budget.getRemaining();
+        return this.budget.getRemaining();
     }
 
     /**
      * @return la difficulté de la partie
      */
     public Difficulty getDifficulty() {
-        return difficulty;
+        return this.difficulty;
     }
 
     /**
@@ -205,12 +205,12 @@ public class SantaVillageGame implements AutoCloseable {
      */
     public String summary() {
         return String.format("%s | magie de Noël %d (défaite ≤ %d, victoire ≥ %d) | actions restantes : %d/%d",
-                village.getClockTower().map(tower -> tower.tellTime()).orElse("?"), village.getTotalMagic(),
-                engine.getLoseThreshold(), engine.getWinThreshold(), budget.getRemaining(), budget.getMaxActions());
+                this.village.getClockTower().map(tower -> tower.tellTime()).orElse("?"), this.village.getTotalMagic(),
+                this.engine.getLoseThreshold(), this.engine.getWinThreshold(), this.budget.getRemaining(), this.budget.getMaxActions());
     }
 
     private void ensurePlaying() throws ActionLimitReachedException {
-        if (getStatus().isOver()) {
+        if (this.getStatus().isOver()) {
             throw new ActionLimitReachedException("La partie est terminée : " + getStatus());
         }
     }
@@ -220,7 +220,7 @@ public class SantaVillageGame implements AutoCloseable {
      */
     @Override
     public void close() {
-        clockTicker.close();
-        engine.close();
+        this.clockTicker.close();
+        this.engine.close();
     }
 }

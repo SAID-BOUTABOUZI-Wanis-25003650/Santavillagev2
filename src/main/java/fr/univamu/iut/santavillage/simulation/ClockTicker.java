@@ -18,7 +18,9 @@ import fr.univamu.iut.santavillage.model.building.ClockTower;
  */
 public final class ClockTicker implements AutoCloseable {
 
-    /** Durée simulée écoulée à chaque tic. */
+    /**
+     * Durée simulée écoulée à chaque tic.
+     */
     public static final Duration TICK = Duration.ofMinutes(1);
 
     private final ClockTower clockTower;
@@ -45,11 +47,11 @@ public final class ClockTicker implements AutoCloseable {
      * @param period période réelle entre deux tics
      */
     public synchronized void start(Duration period) {
-        if (started) {
+        if (this.started) {
             return;
         }
-        started = true;
-        scheduler.scheduleAtFixedRate(() -> clockTower.advance(TICK), period.toMillis(), period.toMillis(),
+        this.started = true;
+        this.scheduler.scheduleAtFixedRate(() -> this.clockTower.advance(TICK), period.toMillis(), period.toMillis(),
                 TimeUnit.MILLISECONDS);
     }
 
@@ -57,7 +59,7 @@ public final class ClockTicker implements AutoCloseable {
      * @return {@code true} si l'horloge a été démarrée et n'est pas arrêtée
      */
     public synchronized boolean isRunning() {
-        return started && !scheduler.isShutdown();
+        return this.started && !this.scheduler.isShutdown();
     }
 
     /**
@@ -65,6 +67,6 @@ public final class ClockTicker implements AutoCloseable {
      */
     @Override
     public synchronized void close() {
-        scheduler.shutdownNow();
+        this.scheduler.shutdownNow();
     }
 }

@@ -66,7 +66,7 @@ public final class VillageBuilder {
      * @return ce monteur
      */
     public VillageBuilder withBuilding(Building building) {
-        buildings.add(Objects.requireNonNull(building));
+        this.buildings.add(Objects.requireNonNull(building));
         return this;
     }
 
@@ -76,7 +76,7 @@ public final class VillageBuilder {
      * @return ce monteur
      */
     public VillageBuilder withResident(Resident resident, Building building) {
-        placements.add(new Placement(Objects.requireNonNull(resident), Objects.requireNonNull(building)));
+        this.placements.add(new Placement(Objects.requireNonNull(resident), Objects.requireNonNull(building)));
         return this;
     }
 
@@ -88,10 +88,10 @@ public final class VillageBuilder {
      */
     public Village build() throws VillageException {
         Village village = new Village(name, maxArea, maxCapacity);
-        for (Building building : buildings) {
+        for (Building building : this.buildings) {
             village.addBuilding(building);
         }
-        for (Placement placement : placements) {
+        for (Placement placement : this.placements) {
             village.addResident(placement.resident(), placement.building());
         }
         return village;

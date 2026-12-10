@@ -27,60 +27,60 @@ class SantaVillageGameTest {
 
     @BeforeEach
     void setUp() throws VillageException {
-        game = SantaVillageGame.newDefaultGame(Difficulty.NORMAL, 7);
-        village = game.getVillage();
+        this.game = SantaVillageGame.newDefaultGame(Difficulty.NORMAL, 7);
+        this.village = this.game.getVillage();
     }
 
     @AfterEach
     void tearDown() {
-        game.close();
+        this.game.close();
     }
 
     private Building building(String name) {
-        return village.findBuilding(name).orElseThrow();
+        return this.village.findBuilding(name).orElseThrow();
     }
 
     @Test
     void actionsAreLimitedPerTurn() throws VillageException {
-        Building workshop = building("Atelier des Jouets");
+        Building workshop = this.building("Atelier des Jouets");
         for (int i = 0; i < Difficulty.NORMAL.getActionsPerTurn(); i++) {
-            assertTrue(game.examine(workshop).contains("Atelier"));
+            assertTrue(this.game.examine(workshop).contains("Atelier"));
         }
-        assertEquals(0, game.getRemainingActions());
-        assertThrows(ActionLimitReachedException.class, () -> game.examine(workshop));
-        game.endTurn();
-        assertEquals(Difficulty.NORMAL.getActionsPerTurn(), game.getRemainingActions());
+        assertEquals(0, this.game.getRemainingActions());
+        assertThrows(ActionLimitReachedException.class, () -> this.game.examine(workshop));
+        this.game.endTurn();
+        assertEquals(Difficulty.NORMAL.getActionsPerTurn(), this.game.getRemainingActions());
     }
 
     @Test
     void failedActionDoesNotConsumeBudget() {
-        assertThrows(MaintenanceNotPossibleException.class, () -> game.requestMaintenance(building("Atelier des Jouets")));
-        assertEquals(Difficulty.NORMAL.getActionsPerTurn(), game.getRemainingActions());
+        assertThrows(MaintenanceNotPossibleException.class, () -> this.game.requestMaintenance(this.building("Atelier des Jouets")));
+        assertEquals(Difficulty.NORMAL.getActionsPerTurn(), this.game.getRemainingActions());
     }
 
     @Test
     void transferMovesResident() throws VillageException {
-        Building toyShop = building("Boutique Mille Jouets");
-        Building confectionery = building("Confiserie Sucre d'Orge");
+        Building toyShop = this.building("Boutique Mille Jouets");
+        Building confectionery = this.building("Confiserie Sucre d'Orge");
         Resident child = toyShop.getResidents().stream().filter(Resident::isHumanoid)
                 .filter(r -> r.getName().equals("Léo")).findFirst().orElseThrow();
-        game.transfer(child, confectionery);
+        this.game.transfer(child, confectionery);
         assertTrue(confectionery.getResidents().contains(child));
-        assertEquals(Difficulty.NORMAL.getActionsPerTurn() - 1, game.getRemainingActions());
+        assertEquals(Difficulty.NORMAL.getActionsPerTurn() - 1, this.game.getRemainingActions());
     }
 
     @Test
     void buildingNewBuildings() throws VillageException {
-        Building built = game.build(BuildingType.CONFECTIONERY, "Nouvelle confiserie");
+        Building built = this.game.build(BuildingType.CONFECTIONERY, "Nouvelle confiserie");
         assertTrue(built instanceof Confectionery);
-        assertTrue(village.getBuildings().contains(built));
-        assertThrows(VillageException.class, () -> game.build(BuildingType.PLAYGROUND, "Nouvelle confiserie"));
+        assertTrue(this.village.getBuildings().contains(built));
+        assertThrows(VillageException.class, () -> this.game.build(BuildingType.PLAYGROUND, "Nouvelle confiserie"));
     }
 
     @Test
     void everyBuildingTypeCanBeCreated() {
         for (BuildingType type : BuildingType.values()) {
-            Building building = type.create("B " + type, village.getStorehouses().get(0));
+            Building building = type.create("B " + type, this.village.getStorehouses().get(0));
             assertEquals(type.getArea(), building.getArea());
             assertTrue(type.toString().length() > 2);
         }
@@ -89,28 +89,28 @@ class SantaVillageGameTest {
 
     @Test
     void summaryAndStatus() {
-        assertTrue(game.summary().contains("magie de Noël"));
-        assertEquals(GameStatus.RUNNING, game.getStatus());
-        assertEquals(Difficulty.NORMAL, game.getDifficulty());
-        TurnReport report = game.endTurn();
+        assertTrue(this.game.summary().contains("magie de Noël"));
+        assertEquals(GameStatus.RUNNING, this.game.getStatus());
+        assertEquals(Difficulty.NORMAL, this.game.getDifficulty());
+        TurnReport report = this.game.endTurn();
         assertEquals(1, report.turn());
-        assertEquals(1, game.getEngine().getTurn());
+        assertEquals(1, this.game.getEngine().getTurn());
     }
 
     @Test
     void listenersAreNotified() {
         int[] calls = {0};
-        game.addListener(report -> calls[0]++);
-        game.endTurn();
+        this.game.addListener(report -> calls[0]++);
+        this.game.endTurn();
         assertEquals(1, calls[0]);
     }
 
     @Test
     void finishedGameRefusesActions() {
-        while (!game.getStatus().isOver()) {
-            game.endTurn();
+        while (!this.game.getStatus().isOver()) {
+            this.game.endTurn();
         }
-        assertThrows(ActionLimitReachedException.class, () -> game.examine(building("Atelier des Jouets")));
+        assertThrows(ActionLimitReachedException.class, () -> this.game.examine(this.building("Atelier des Jouets")));
     }
 
     @Test
@@ -123,7 +123,7 @@ class SantaVillageGameTest {
             Thread.sleep(200);
             assertTrue(tower.getTime().isAfter(ClockTower.START_TIME));
         }
-        game.startClock();
+        this.game.startClock();
     }
 
     @Test

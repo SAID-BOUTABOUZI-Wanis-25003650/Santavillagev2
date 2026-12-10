@@ -31,6 +31,6 @@ public record DominationHowl(Werewolf emitter, Werewolf target) implements Howl 
 
     @Override
     public String describe() {
-        return Howl.super.describe() + " envers " + target.getName();
+        return Howl.super.describe() + " envers " + this.target.getName();
     }
 }

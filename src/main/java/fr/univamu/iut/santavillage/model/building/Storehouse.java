@@ -36,7 +36,7 @@ public class Storehouse extends NonHostingBuilding {
         this.maxQuantityPerFood = maxQuantityPerFood;
         this.stock = new EnumMap<>(Food.class);
         for (Food food : Food.values()) {
-            stock.put(food, 0);
+            this.stock.put(food, 0);
         }
     }
 
@@ -61,9 +61,9 @@ public class Storehouse extends NonHostingBuilding {
         if (quantity < 0) {
             throw new IllegalArgumentException("La quantité doit être positive ou nulle.");
         }
-        int current = stock.get(food);
-        int stored = Math.min(quantity, maxQuantityPerFood - current);
-        stock.put(food, current + stored);
+        int current = this.stock.get(food);
+        int stored = Math.min(quantity, this.maxQuantityPerFood - current);
+        this.stock.put(food, current + stored);
         return stored;
     }
 
@@ -74,11 +74,11 @@ public class Storehouse extends NonHostingBuilding {
      * @throws OutOfStockException si la nourriture est épuisée
      */
     public synchronized void take(Food food) throws OutOfStockException {
-        int current = stock.get(food);
+        int current = this.stock.get(food);
         if (current == 0) {
             throw new OutOfStockException("Plus de " + food + " dans " + getName() + ".");
         }
-        stock.put(food, current - 1);
+        this.stock.put(food, current - 1);
     }
 
     /**
@@ -88,12 +88,12 @@ public class Storehouse extends NonHostingBuilding {
      * @throws OutOfStockException si la réserve est vide
      */
     public synchronized Food takeMostNourishing() throws OutOfStockException {
-        Optional<Food> best = stock.entrySet().stream()
+        Optional<Food> best = this.stock.entrySet().stream()
                 .filter(entry -> entry.getValue() > 0)
                 .map(Map.Entry::getKey)
                 .max(Comparator.comparingInt(Food::getNutritionalValue));
         Food food = best.orElseThrow(() -> new OutOfStockException(getName() + " est vide."));
-        take(food);
+        this.take(food);
         return food;
     }
 
@@ -102,21 +102,21 @@ public class Storehouse extends NonHostingBuilding {
      * @return la quantité disponible
      */
     public synchronized int getQuantity(Food food) {
-        return stock.get(food);
+        return this.stock.get(food);
     }
 
     /**
      * @return la quantité totale de nourriture stockée
      */
     public synchronized int getTotalQuantity() {
-        return stock.values().stream().mapToInt(Integer::intValue).sum();
+        return this.stock.values().stream().mapToInt(Integer::intValue).sum();
     }
 
     /**
      * @return la quantité maximale stockable pour chaque sorte de nourriture
      */
     public int getMaxQuantityPerFood() {
-        return maxQuantityPerFood;
+        return this.maxQuantityPerFood;
     }
 
     /**
@@ -130,7 +130,7 @@ public class Storehouse extends NonHostingBuilding {
     public synchronized String describe() {
         StringBuilder text = new StringBuilder(super.describe());
         text.append("  stock :");
-        stock.forEach((food, quantity) -> text.append(' ').append(food).append('=').append(quantity));
+        this.stock.forEach((food, quantity) -> text.append(' ').append(food).append('=').append(quantity));
         return text.append(System.lineSeparator()).toString();
     }
 }

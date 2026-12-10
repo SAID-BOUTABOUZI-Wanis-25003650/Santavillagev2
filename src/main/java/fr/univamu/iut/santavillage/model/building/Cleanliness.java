@@ -7,11 +7,17 @@ package fr.univamu.iut.santavillage.model.building;
  */
 public enum Cleanliness {
 
-    /** Sale : le bâtiment doit être entretenu. */
+    /**
+     * Sale : le bâtiment doit être entretenu.
+     */
     BAD("mauvais"),
-    /** Correct. */
+    /**
+     * Correct.
+     */
     CORRECT("correct"),
-    /** Propre. */
+    /**
+     * Propre.
+     */
     GOOD("bon");
 
     private final String label;
@@ -30,7 +36,7 @@ public enum Cleanliness {
         if (steps < 0) {
             throw new IllegalArgumentException("Le nombre de niveaux doit être positif ou nul.");
         }
-        return values()[Math.max(0, ordinal() - steps)];
+        return values()[Math.max(0, this.ordinal() - steps)];
     }
 
     /**
@@ -42,6 +48,6 @@ public enum Cleanliness {
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

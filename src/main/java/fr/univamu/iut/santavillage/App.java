@@ -31,7 +31,9 @@ import fr.univamu.iut.santavillage.ui.gui.GuiLauncher;
  */
 public final class App {
 
-    /** Nom affiché de l'application. */
+    /**
+     * Nom affiché de l'application.
+     */
     public static final String APPLICATION_NAME = "Village du Père Noël";
 
     private App() {

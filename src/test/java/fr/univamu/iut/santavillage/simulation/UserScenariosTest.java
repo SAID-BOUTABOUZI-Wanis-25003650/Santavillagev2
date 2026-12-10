@@ -28,59 +28,59 @@ class UserScenariosTest {
 
     @BeforeEach
     void setUp() throws VillageException {
-        game = SantaVillageGame.newDefaultGame(Difficulty.NORMAL, 2026);
-        village = game.getVillage();
+        this.game = SantaVillageGame.newDefaultGame(Difficulty.NORMAL, 2026);
+        this.village = this.game.getVillage();
     }
 
     @AfterEach
     void tearDown() {
-        game.close();
+        this.game.close();
     }
 
     private Building building(String name) {
-        return village.findBuilding(name).orElseThrow();
+        return this.village.findBuilding(name).orElseThrow();
     }
 
     private Resident resident(String name) {
-        return village.getAllResidents().stream().filter(r -> r.getName().equals(name)).findFirst().orElseThrow();
+        return this.village.getAllResidents().stream().filter(r -> r.getName().equals(name)).findFirst().orElseThrow();
     }
 
     @Test
     void scenarioFeedAHungryElf() throws VillageException {
-        Resident bushy = resident("Bushy");
+        Resident bushy = this.resident("Bushy");
         bushy.starve(60);
         int hunger = bushy.getHunger();
-        game.transfer(bushy, building("Confiserie Sucre d'Orge"));
-        game.endTurn();
+        this.game.transfer(bushy, this.building("Confiserie Sucre d'Orge"));
+        this.game.endTurn();
         assertTrue(bushy.getHunger() < hunger);
     }
 
     @Test
     void scenarioMaintainADirtyBuilding() throws VillageException {
-        Building tearoom = building("Salon de thé du Nord");
+        Building tearoom = this.building("Salon de thé du Nord");
         tearoom.getDirty();
         tearoom.getDirty();
         assertEquals(Cleanliness.BAD, tearoom.getCleanliness());
-        game.requestMaintenance(tearoom);
+        this.game.requestMaintenance(tearoom);
         assertEquals(Cleanliness.GOOD, tearoom.getCleanliness());
     }
 
     @Test
     void scenarioFoundASecondPack() throws VillageException {
-        Werewolf nyx = (Werewolf) resident("Nyx");
+        Werewolf nyx = (Werewolf) this.resident("Nyx");
         assertTrue(nyx.isSolitary());
-        game.transfer(nyx, building("Enclos de la forêt"));
-        game.endTurn();
-        Pack newPack = village.getColony().getPack(village.getEnclosures().get(1)).orElseThrow();
+        this.game.transfer(nyx, this.building("Enclos de la forêt"));
+        this.game.endTurn();
+        Pack newPack = this.village.getColony().getPack(this.village.getEnclosures().get(1)).orElseThrow();
         assertSame(newPack, nyx.getPack());
-        assertEquals(2, village.getColony().getPacks().size());
+        assertEquals(2, this.village.getColony().getPacks().size());
         assertFalse(newPack.getAlphaCouple().isEmpty());
     }
 
     @Test
     void scenarioBuildANewWorkshop() throws VillageException {
-        Building built = game.build(BuildingType.WORKSHOP, "Atelier des lutins");
-        game.transfer(resident("Bushy"), built);
+        Building built = this.game.build(BuildingType.WORKSHOP, "Atelier des lutins");
+        this.game.transfer(this.resident("Bushy"), built);
         assertEquals(1, built.getResidentCount());
     }
 }

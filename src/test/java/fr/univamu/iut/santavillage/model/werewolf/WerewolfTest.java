@@ -18,7 +18,9 @@ import fr.univamu.iut.santavillage.model.resident.Werewolf;
 
 class WerewolfTest {
 
-    /** Générateur dont nextDouble renvoie toujours la même valeur. */
+    /**
+     * Générateur dont nextDouble renvoie toujours la même valeur.
+     */
     private static RandomGenerator fixedDouble(double value) {
         return new RandomGenerator() {
             @Override

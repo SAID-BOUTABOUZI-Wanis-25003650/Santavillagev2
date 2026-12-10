@@ -34,14 +34,14 @@ public final class PostalElf extends Humanoid implements Worker {
 
     @Override
     public void work() throws ActionNotAllowedException {
-        performOwnActivity(Activity.WORKING, WORK_MAGIC_GAIN);
-        sortedLetters++;
+        this.performOwnActivity(Activity.WORKING, WORK_MAGIC_GAIN);
+        this.sortedLetters++;
     }
 
     /**
      * @return le nombre de lettres triées depuis le début de la simulation
      */
     public int getSortedLetters() {
-        return sortedLetters;
+        return this.sortedLetters;
     }
 }

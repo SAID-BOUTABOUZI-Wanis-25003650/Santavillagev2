@@ -25,20 +25,30 @@ import fr.univamu.iut.santavillage.util.RandomPicker;
  */
 public class FatalEncounterEvent implements SimulationEvent {
 
-    /** Probabilité de base, par humanoïde et par créature, pondérée par la dangerosité de l'espèce. */
+    /**
+     * Probabilité de base, par humanoïde et par créature, pondérée par la dangerosité de l'espèce.
+     */
     public static final double BASE_PROBABILITY = 0.02;
-    /** Multiplicateur si l'humanoïde se repose. */
+    /**
+     * Multiplicateur si l'humanoïde se repose.
+     */
     public static final double RESTING_FACTOR = 3.0;
-    /** Multiplicateur si l'humanoïde est bruyant. */
+    /**
+     * Multiplicateur si l'humanoïde est bruyant.
+     */
     public static final double NOISY_FACTOR = 1.5;
 
-    /** Dangerosité de chaque espèce de créature (les lycanthropes sont de loin les plus dangereux). */
+    /**
+     * Dangerosité de chaque espèce de créature (les lycanthropes sont de loin les plus dangereux).
+     */
     private static final Map<ResidentType, Double> DANGER = new EnumMap<>(Map.of(
             ResidentType.WEREWOLF, 1.0,
             ResidentType.NORTHERN_SPIRIT, 0.2,
             ResidentType.REINDEER, 0.05,
             ResidentType.LIVING_SNOWMAN, 0.05));
-    /** Magie de Noël perdue par chaque témoin. */
+    /**
+     * Magie de Noël perdue par chaque témoin.
+     */
     public static final int WITNESS_MAGIC_LOSS = 20;
 
     @Override
@@ -84,7 +94,8 @@ public class FatalEncounterEvent implements SimulationEvent {
         building.remove(prey);
         log.add("Rencontre funèbre dans " + building.getName() + " : " + prey + " a été dévoré par " + predator + " !");
         for (Resident witness : building.getResidents()) {
-            if (witness.isHumanoid()) {
+            // Seuls ceux qui sont réveillés assistent à la scène.
+            if (witness.isHumanoid() && !witness.isResting()) {
                 witness.decreaseMagic(WITNESS_MAGIC_LOSS);
             }
         }

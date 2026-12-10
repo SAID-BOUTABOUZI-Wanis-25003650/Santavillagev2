@@ -32,12 +32,12 @@ public final class ChristmasFairy extends Humanoid implements Worker, FantasticB
 
     @Override
     public void work() throws ActionNotAllowedException {
-        performOwnActivity(Activity.WORKING, WORK_MAGIC_GAIN);
+        this.performOwnActivity(Activity.WORKING, WORK_MAGIC_GAIN);
     }
 
     @Override
     public String behaveFantastically() throws ActionNotAllowedException {
-        performOwnActivity(Activity.BEING_FANTASTIC, Creature.FANTASTIC_MAGIC_GAIN);
-        return getName() + " saupoudre de la poussière d'étoile.";
+        this.performOwnActivity(Activity.BEING_FANTASTIC, Creature.FANTASTIC_MAGIC_GAIN);
+        return this.getName() + " saupoudre de la poussière d'étoile.";
     }
 }

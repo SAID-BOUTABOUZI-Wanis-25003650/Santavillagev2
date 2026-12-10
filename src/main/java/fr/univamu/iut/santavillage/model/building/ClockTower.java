@@ -13,7 +13,9 @@ import java.time.LocalTime;
  */
 public class ClockTower extends NonHostingBuilding {
 
-    /** Heure de début de la simulation. */
+    /**
+     * Heure de début de la simulation.
+     */
     public static final LocalTime START_TIME = LocalTime.of(8, 0);
 
     private LocalTime time = START_TIME;
@@ -43,9 +45,9 @@ public class ClockTower extends NonHostingBuilding {
         if (duration.isNegative()) {
             throw new IllegalArgumentException("Le temps ne peut pas reculer.");
         }
-        long minutesOfDay = time.toSecondOfDay() / 60L + duration.toMinutes();
-        day += (int) (minutesOfDay / (24 * 60));
-        time = LocalTime.ofSecondOfDay((minutesOfDay % (24 * 60)) * 60L);
+        long minutesOfDay = this.time.toSecondOfDay() / 60L + duration.toMinutes();
+        this.day += (int) (minutesOfDay / (24 * 60));
+        this.time = LocalTime.ofSecondOfDay((minutesOfDay % (24 * 60)) * 60L);
     }
 
     /**
@@ -61,32 +63,32 @@ public class ClockTower extends NonHostingBuilding {
      * @return le dernier niveau total de magie de Noël enregistré
      */
     public synchronized int getTotalMagic() {
-        return totalMagic;
+        return this.totalMagic;
     }
 
     /**
      * @return l'heure courante
      */
     public synchronized LocalTime getTime() {
-        return time;
+        return this.time;
     }
 
     /**
      * @return le jour courant (à partir de 1)
      */
     public synchronized int getDay() {
-        return day;
+        return this.day;
     }
 
     /**
      * @return l'heure formatée, par exemple « jour 2, 14:30 »
      */
     public synchronized String tellTime() {
-        return String.format("jour %d, %02d:%02d", day, time.getHour(), time.getMinute());
+        return String.format("jour %d, %02d:%02d", this.day, this.time.getHour(), this.time.getMinute());
     }
 
     @Override
     public String describe() {
-        return super.describe() + String.format("  heure : %s | magie de Noël totale : %d%n", tellTime(), getTotalMagic());
+        return super.describe() + String.format("  heure : %s | magie de Noël totale : %d%n", this.tellTime(), this.getTotalMagic());
     }
 }

@@ -7,16 +7,26 @@ package fr.univamu.iut.santavillage.model.werewolf;
  */
 public enum AgeCategory {
 
-    /** Jeune (moins de 2 ans). */
+    /**
+     * Jeune (moins de 2 ans).
+     */
     YOUNG("jeune", -10),
-    /** Adulte (de 2 à 7 ans). */
+    /**
+     * Adulte (de 2 à 7 ans).
+     */
     ADULT("adulte", 10),
-    /** Vieux (8 ans et plus). */
+    /**
+     * Vieux (8 ans et plus).
+     */
     OLD("vieux", -5);
 
-    /** Âge à partir duquel un lycanthrope est adulte. */
+    /**
+     * Âge à partir duquel un lycanthrope est adulte.
+     */
     public static final int ADULT_AGE = 2;
-    /** Âge à partir duquel un lycanthrope est vieux. */
+    /**
+     * Âge à partir duquel un lycanthrope est vieux.
+     */
     public static final int OLD_AGE = 8;
 
     private final String label;
@@ -44,11 +54,11 @@ public enum AgeCategory {
      * @return le bonus (ou malus) de niveau associé à cette catégorie
      */
     public int getLevelBonus() {
-        return levelBonus;
+        return this.levelBonus;
     }
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

@@ -7,11 +7,17 @@ package fr.univamu.iut.santavillage.model.werewolf;
  */
 public enum DominationOutcome {
 
-    /** La tentative n'a pas eu lieu (cible jugée trop forte, femelle α, autre meute…). */
+    /**
+     * La tentative n'a pas eu lieu (cible jugée trop forte, femelle α, autre meute…).
+     */
     NOT_ATTEMPTED("pas de tentative"),
-    /** La domination a été accomplie. */
+    /**
+     * La domination a été accomplie.
+     */
     SUCCESS("domination accomplie"),
-    /** La cible s'est montrée agressive. */
+    /**
+     * La cible s'est montrée agressive.
+     */
     FAILURE("domination repoussée");
 
     private final String label;
@@ -22,6 +28,6 @@ public enum DominationOutcome {
 
     @Override
     public String toString() {
-        return label;
+        return this.label;
     }
 }

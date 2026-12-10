@@ -27,28 +27,28 @@ public final class Elf extends Humanoid implements Worker, Entertainable, Fantas
 
     @Override
     public String getSpeciesName() {
-        return isPrankster() ? "lutin farceur" : "lutin";
+        return this.isPrankster() ? "lutin farceur" : "lutin";
     }
 
     @Override
     protected String sound() {
-        return isPrankster() ? "Hé hé hé !" : "Tralala, au travail !";
+        return this.isPrankster() ? "Hé hé hé !" : "Tralala, au travail !";
     }
 
     @Override
     public void work() throws ActionNotAllowedException {
-        performOwnActivity(Activity.WORKING, WORK_MAGIC_GAIN);
+        this.performOwnActivity(Activity.WORKING, WORK_MAGIC_GAIN);
     }
 
     @Override
     public void haveFun() throws ActionNotAllowedException {
-        performOwnActivity(Activity.HAVING_FUN, FUN_MAGIC_GAIN);
+        this.performOwnActivity(Activity.HAVING_FUN, FUN_MAGIC_GAIN);
     }
 
     @Override
     public String behaveFantastically() throws ActionNotAllowedException {
-        performOwnActivity(Activity.BEING_FANTASTIC, Creature.FANTASTIC_MAGIC_GAIN);
-        return getName() + " fait voler des flocons scintillants.";
+        this.performOwnActivity(Activity.BEING_FANTASTIC, Creature.FANTASTIC_MAGIC_GAIN);
+        return this.getName() + " fait voler des flocons scintillants.";
     }
 
     /**
@@ -60,14 +60,14 @@ public final class Elf extends Humanoid implements Worker, Entertainable, Fantas
         if (turns <= 0) {
             throw new IllegalArgumentException("La durée doit être strictement positive.");
         }
-        pranksterTurnsLeft = turns;
+        this.pranksterTurnsLeft = turns;
     }
 
     /**
      * @return {@code true} si le lutin est actuellement farceur
      */
     public boolean isPrankster() {
-        return pranksterTurnsLeft > 0;
+        return this.pranksterTurnsLeft > 0;
     }
 
     /**
@@ -78,8 +78,8 @@ public final class Elf extends Humanoid implements Worker, Entertainable, Fantas
      * @throws ActionNotAllowedException si le lutin n'est pas farceur, se repose ou n'est plus actif
      */
     public Prank playPrank(RandomGenerator random) throws ActionNotAllowedException {
-        ensureAwake();
-        if (!isPrankster()) {
+        this.ensureAwake();
+        if (!this.isPrankster()) {
             throw new ActionNotAllowedException(getName() + " n'est pas d'humeur farceuse.");
         }
         Prank[] pranks = Prank.values();
@@ -89,8 +89,8 @@ public final class Elf extends Humanoid implements Worker, Entertainable, Fantas
     @Override
     public void passTime() {
         super.passTime();
-        if (pranksterTurnsLeft > 0) {
-            pranksterTurnsLeft--;
+        if (this.pranksterTurnsLeft > 0) {
+            this.pranksterTurnsLeft--;
         }
     }
 }

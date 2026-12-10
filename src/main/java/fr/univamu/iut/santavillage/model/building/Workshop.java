@@ -43,7 +43,7 @@ public class Workshop extends ResidentBuilding<Humanoid> {
     protected void performActivity(Humanoid humanoid, List<String> log) throws ActionNotAllowedException {
         if (humanoid instanceof Worker worker) {
             worker.work();
-            toysMade++;
+            this.toysMade++;
         }
     }
 
@@ -51,11 +51,11 @@ public class Workshop extends ResidentBuilding<Humanoid> {
      * @return le nombre de jouets fabriqués dans l'atelier
      */
     public int getToysMade() {
-        return toysMade;
+        return this.toysMade;
     }
 
     @Override
     public String describe() {
-        return super.describe() + "  jouets fabriqués : " + toysMade + System.lineSeparator();
+        return super.describe() + "  jouets fabriqués : " + this.toysMade + System.lineSeparator();
     }
 }

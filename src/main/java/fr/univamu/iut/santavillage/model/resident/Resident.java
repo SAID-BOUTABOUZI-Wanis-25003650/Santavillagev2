@@ -18,26 +18,46 @@ import fr.univamu.iut.santavillage.model.food.Food;
  */
 public abstract sealed class Resident implements Comparable<Resident> permits Humanoid, Creature {
 
-    /** Valeur minimale d'une jauge. */
+    /**
+     * Valeur minimale d'une jauge.
+     */
     public static final int MIN_GAUGE = 0;
-    /** Valeur maximale d'une jauge. */
+    /**
+     * Valeur maximale d'une jauge.
+     */
     public static final int MAX_GAUGE = 100;
-    /** Magie de Noël initiale d'un personnage. */
+    /**
+     * Magie de Noël initiale d'un personnage.
+     */
     public static final int INITIAL_MAGIC = 50;
 
-    /** Fatigue gagnée à chaque activité propre. */
+    /**
+     * Fatigue gagnée à chaque activité propre.
+     */
     static final int ACTIVITY_FATIGUE = 6;
-    /** Faim gagnée à chaque activité propre. */
+    /**
+     * Faim gagnée à chaque activité propre.
+     */
     static final int ACTIVITY_HUNGER = 4;
-    /** Fatigue récupérée par unité de temps de repos. */
+    /**
+     * Fatigue récupérée par unité de temps de repos.
+     */
     static final int REST_RECOVERY = 15;
-    /** Fatigue gagnée par unité de temps hors repos. */
+    /**
+     * Fatigue gagnée par unité de temps hors repos.
+     */
     static final int TIME_FATIGUE = 2;
-    /** Faim gagnée par unité de temps. */
+    /**
+     * Faim gagnée par unité de temps.
+     */
     static final int TIME_HUNGER = 2;
-    /** Magie perdue par unité de temps lorsque le personnage est affamé ou épuisé. */
+    /**
+     * Magie perdue par unité de temps lorsque le personnage est affamé ou épuisé.
+     */
     static final int DISTRESS_MAGIC_LOSS = 4;
-    /** Seuil à partir duquel la faim ou la fatigue est considérée critique. */
+    /**
+     * Seuil à partir duquel la faim ou la fatigue est considérée critique.
+     */
     static final int DISTRESS_THRESHOLD = 80;
 
     private static final AtomicInteger NEXT_ID = new AtomicInteger(1);
@@ -102,8 +122,8 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * @return la description du son émis
      */
     public String makeSound() {
-        noisy = true;
-        return name + " (" + getSpeciesName() + ") : « " + sound() + " »";
+        this.noisy = true;
+        return this.name + " (" + this.getSpeciesName() + ") : « " + this.sound() + " »";
     }
 
     /**
@@ -114,12 +134,12 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * @throws ActionNotAllowedException si le personnage n'est plus actif
      */
     public String move(String destination) throws ActionNotAllowedException {
-        ensureAlive();
-        if (activity == Activity.RESTING) {
-            wakeUp();
+        this.ensureAlive();
+        if (this.activity == Activity.RESTING) {
+            this.wakeUp();
         }
-        activity = Activity.IDLE;
-        return name + " se déplace vers " + destination + ".";
+        this.activity = Activity.IDLE;
+        return this.name + " se déplace vers " + destination + ".";
     }
 
     /**
@@ -131,9 +151,9 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     public void eat(Food food) throws ActionNotAllowedException {
         Objects.requireNonNull(food, "La nourriture est obligatoire.");
-        ensureAwake();
-        hunger = clamp(hunger - food.getNutritionalValue());
-        activity = Activity.EATING;
+        this.ensureAwake();
+        this.hunger = clamp(this.hunger - food.getNutritionalValue());
+        this.activity = Activity.EATING;
     }
 
     /**
@@ -143,15 +163,15 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     public void feed(int amount) {
         requirePositive(amount);
-        hunger = clamp(hunger - amount);
+        this.hunger = clamp(this.hunger - amount);
     }
 
     /**
      * Met le personnage au repos.
      */
     public void rest() {
-        if (alive) {
-            activity = Activity.RESTING;
+        if (this.alive) {
+            this.activity = Activity.RESTING;
         }
     }
 
@@ -159,8 +179,8 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * Remet le personnage en activité s'il se reposait.
      */
     public void wakeUp() {
-        if (activity == Activity.RESTING) {
-            activity = Activity.IDLE;
+        if (this.activity == Activity.RESTING) {
+            this.activity = Activity.IDLE;
         }
     }
 
@@ -171,7 +191,7 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     public void increaseMagic(int amount) {
         requirePositive(amount);
-        christmasMagic = clamp(christmasMagic + amount);
+        this.christmasMagic = clamp(this.christmasMagic + amount);
     }
 
     /**
@@ -181,7 +201,7 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     public void decreaseMagic(int amount) {
         requirePositive(amount);
-        christmasMagic = clamp(christmasMagic - amount);
+        this.christmasMagic = clamp(this.christmasMagic - amount);
     }
 
     /**
@@ -191,7 +211,7 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     public void starve(int amount) {
         requirePositive(amount);
-        hunger = clamp(hunger + amount);
+        this.hunger = clamp(this.hunger + amount);
     }
 
     /**
@@ -201,14 +221,14 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     public void tire(int amount) {
         requirePositive(amount);
-        fatigue = clamp(fatigue + amount);
+        this.fatigue = clamp(this.fatigue + amount);
     }
 
     /**
      * Fait vieillir le personnage d'un an.
      */
     public void growOlder() {
-        age++;
+        this.age++;
     }
 
     /**
@@ -217,22 +237,22 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * la magie baisse si le personnage est affamé ou épuisé.
      */
     public void passTime() {
-        if (!alive) {
+        if (!this.alive) {
             return;
         }
-        noisy = false;
-        if (activity == Activity.RESTING) {
-            fatigue = clamp(fatigue - REST_RECOVERY);
-            if (fatigue == MIN_GAUGE) {
-                wakeUp();
+        this.noisy = false;
+        if (this.activity == Activity.RESTING) {
+            this.fatigue = clamp(this.fatigue - REST_RECOVERY);
+            if (this.fatigue == MIN_GAUGE) {
+                this.wakeUp();
             }
         } else {
-            fatigue = clamp(fatigue + TIME_FATIGUE);
-            activity = Activity.IDLE;
+            this.fatigue = clamp(this.fatigue + TIME_FATIGUE);
+            this.activity = Activity.IDLE;
         }
-        hunger = clamp(hunger + TIME_HUNGER);
-        if (hunger >= DISTRESS_THRESHOLD || fatigue >= DISTRESS_THRESHOLD) {
-            decreaseMagic(DISTRESS_MAGIC_LOSS);
+        this.hunger = clamp(this.hunger + TIME_HUNGER);
+        if (this.hunger >= DISTRESS_THRESHOLD || this.fatigue >= DISTRESS_THRESHOLD) {
+            this.decreaseMagic(DISTRESS_MAGIC_LOSS);
         }
     }
 
@@ -241,8 +261,8 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * parti, etc.).
      */
     public void die() {
-        alive = false;
-        activity = Activity.IDLE;
+        this.alive = false;
+        this.activity = Activity.IDLE;
     }
 
     /**
@@ -256,11 +276,11 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     protected final void performOwnActivity(Activity newActivity, int magicGain)
             throws ActionNotAllowedException {
-        ensureAwake();
-        activity = newActivity;
-        increaseMagic(magicGain);
-        fatigue = clamp(fatigue + ACTIVITY_FATIGUE);
-        hunger = clamp(hunger + ACTIVITY_HUNGER);
+        this.ensureAwake();
+        this.activity = newActivity;
+        this.increaseMagic(magicGain);
+        this.fatigue = clamp(this.fatigue + ACTIVITY_FATIGUE);
+        this.hunger = clamp(this.hunger + ACTIVITY_HUNGER);
     }
 
     // ------------------------------------------------------------------
@@ -271,49 +291,49 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * @return l'identifiant unique du personnage
      */
     public int getId() {
-        return id;
+        return this.id;
     }
 
     /**
      * @return le nom du personnage
      */
     public String getName() {
-        return name;
+        return this.name;
     }
 
     /**
      * @return le sexe du personnage
      */
     public Sex getSex() {
-        return sex;
+        return this.sex;
     }
 
     /**
      * @return l'âge du personnage
      */
     public int getAge() {
-        return age;
+        return this.age;
     }
 
     /**
      * @return l'indicateur de faim (0 = rassasié, 100 = affamé)
      */
     public int getHunger() {
-        return hunger;
+        return this.hunger;
     }
 
     /**
      * @return l'indicateur de fatigue (0 = en forme, 100 = épuisé)
      */
     public int getFatigue() {
-        return fatigue;
+        return this.fatigue;
     }
 
     /**
      * @return l'indicateur de magie de Noël
      */
     public int getChristmasMagic() {
-        return christmasMagic;
+        return this.christmasMagic;
     }
 
     /**
@@ -323,42 +343,42 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * @return la contribution à la magie totale
      */
     public int getMagicContribution() {
-        return alive ? christmasMagic : 0;
+        return this.alive ? this.christmasMagic : 0;
     }
 
     /**
      * @return l'activité courante
      */
     public Activity getActivity() {
-        return activity;
+        return this.activity;
     }
 
     /**
      * @return {@code true} si le personnage se repose
      */
     public boolean isResting() {
-        return activity == Activity.RESTING;
+        return this.activity == Activity.RESTING;
     }
 
     /**
      * @return {@code true} si le personnage est en train de travailler
      */
     public boolean isWorking() {
-        return activity == Activity.WORKING;
+        return this.activity == Activity.WORKING;
     }
 
     /**
      * @return {@code true} si le personnage a émis un son pendant l'unité de temps courante
      */
     public boolean isNoisy() {
-        return noisy;
+        return this.noisy;
     }
 
     /**
      * @return {@code true} si le personnage fait toujours partie de la simulation
      */
     public boolean isAlive() {
-        return alive;
+        return this.alive;
     }
 
     /**
@@ -380,7 +400,7 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * @return {@code true} si le personnage est admis dans les lieux interdits aux créatures
      */
     public boolean canPassAsHumanoid() {
-        return isHumanoid();
+        return this.isHumanoid();
     }
 
     /**
@@ -388,8 +408,8 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     public String describe() {
         return String.format("#%-3d %-20s %-24s %-9s %3d ans | faim %3d | fatigue %3d | magie %3d | %s",
-                id, name, getSpeciesName(), sex, age, hunger, fatigue, christmasMagic,
-                alive ? activity : "hors simulation");
+                this.id, this.name, this.getSpeciesName(), this.sex, this.age, this.hunger, this.fatigue, this.christmasMagic,
+                this.alive ? this.activity : "hors simulation");
     }
 
     /**
@@ -400,23 +420,23 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      */
     @Override
     public int compareTo(Resident other) {
-        int byMagic = Integer.compare(other.christmasMagic, christmasMagic);
-        return byMagic != 0 ? byMagic : name.compareTo(other.name);
+        int byMagic = Integer.compare(other.christmasMagic, this.christmasMagic);
+        return byMagic != 0 ? byMagic : this.name.compareTo(other.name);
     }
 
     @Override
     public boolean equals(Object obj) {
-        return this == obj || (obj instanceof Resident other && id == other.id);
+        return this == obj || (obj instanceof Resident other && this.id == other.id);
     }
 
     @Override
     public int hashCode() {
-        return Integer.hashCode(id);
+        return Integer.hashCode(this.id);
     }
 
     @Override
     public String toString() {
-        return name + " (" + getSpeciesName() + ")";
+        return this.name + " (" + this.getSpeciesName() + ")";
     }
 
     // ------------------------------------------------------------------
@@ -429,7 +449,7 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * @throws ActionNotAllowedException sinon
      */
     protected final void ensureAlive() throws ActionNotAllowedException {
-        if (!alive) {
+        if (!this.alive) {
             throw new ActionNotAllowedException(name + " ne fait plus partie du village.");
         }
     }
@@ -440,8 +460,8 @@ public abstract sealed class Resident implements Comparable<Resident> permits Hu
      * @throws ActionNotAllowedException sinon
      */
     protected final void ensureAwake() throws ActionNotAllowedException {
-        ensureAlive();
-        if (activity == Activity.RESTING) {
+        this.ensureAlive();
+        if (this.activity == Activity.RESTING) {
             throw new ActionNotAllowedException(name + " se repose et ne peut pas faire cela.");
         }
     }

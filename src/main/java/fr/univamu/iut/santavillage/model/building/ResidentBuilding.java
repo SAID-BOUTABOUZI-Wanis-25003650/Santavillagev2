@@ -29,7 +29,9 @@ import fr.univamu.iut.santavillage.model.resident.VisitingChild;
  */
 public abstract class ResidentBuilding<T extends Resident> extends Building {
 
-    /** Magie de Noël perdue par unité de temps par chaque humanoïde d'un bâtiment sale (les créatures n'en ont cure). */
+    /**
+     * Magie de Noël perdue par unité de temps par chaque humanoïde d'un bâtiment sale (les créatures n'en ont cure).
+     */
     public static final int DIRTY_MAGIC_LOSS = 1;
 
     private final Class<T> residentType;
@@ -72,60 +74,60 @@ public abstract class ResidentBuilding<T extends Resident> extends Building {
 
     @Override
     public final boolean admits(Resident resident) {
-        return resident != null && residentType.isInstance(resident) && isAllowed(residentType.cast(resident));
+        return resident != null && this.residentType.isInstance(resident) && this.isAllowed(this.residentType.cast(resident));
     }
 
     @Override
     public void welcome(Resident resident) throws EntryRefusedException, BuildingFullException {
         Objects.requireNonNull(resident, "Le personnage est obligatoire.");
-        if (residents.contains(resident)) {
+        if (this.residents.contains(resident)) {
             throw new EntryRefusedException(resident + " est déjà dans " + getName() + ".");
         }
-        if (!admits(resident)) {
+        if (!this.admits(resident)) {
             throw new EntryRefusedException(resident + " n'est pas admis dans " + getName()
                     + " (" + getKindName() + ").");
         }
-        if (isFull()) {
+        if (this.isFull()) {
             throw new BuildingFullException(getName() + " est complet (" + getCapacity() + " places).");
         }
         try {
-            resident.move(getName());
+            resident.move(this.getName());
         } catch (ActionNotAllowedException e) {
             throw new EntryRefusedException(e.getMessage());
         }
-        residents.add(residentType.cast(resident));
+        this.residents.add(this.residentType.cast(resident));
     }
 
     @Override
     public boolean remove(Resident resident) {
-        return residents.remove(resident);
+        return this.residents.remove(resident);
     }
 
     @Override
     public List<T> getResidents() {
-        return Collections.unmodifiableList(residents);
+        return Collections.unmodifiableList(this.residents);
     }
 
     @Override
     public final List<String> runActivities(RandomGenerator random) {
         List<String> log = new ArrayList<>();
-        Iterator<T> iterator = residents.iterator();
+        Iterator<T> iterator = this.residents.iterator();
         while (iterator.hasNext()) {
             T resident = iterator.next();
             if (!resident.isAlive()) {
                 iterator.remove();
                 continue;
             }
-            if (resident instanceof LivingSnowman snowman && snowman.spendTurn(!isOpen())) {
-                log.add(snowman + " a fondu en restant trop longtemps dans " + getName() + " !");
+            if (resident instanceof LivingSnowman snowman && snowman.spendTurn(!this.isOpen())) {
+                log.add(snowman + " a fondu en restant trop longtemps dans " + this.getName() + " !");
                 iterator.remove();
                 continue;
             }
-            if (getCleanliness().isDirty() && resident.isHumanoid()) {
+            if (this.getCleanliness().isDirty() && resident.isHumanoid()) {
                 resident.decreaseMagic(DIRTY_MAGIC_LOSS);
             }
             try {
-                performActivity(resident, log);
+                this.performActivity(resident, log);
                 // Les enfants visiteurs se divertissent partout où ils se rendent.
                 if (resident instanceof VisitingChild child && child.getActivity() != Activity.HAVING_FUN
                         && !child.isResting()) {
@@ -142,6 +144,6 @@ public abstract class ResidentBuilding<T extends Resident> extends Building {
      * @return la classe des personnages accueillis
      */
     public Class<T> getResidentType() {
-        return residentType;
+        return this.residentType;
     }
 }

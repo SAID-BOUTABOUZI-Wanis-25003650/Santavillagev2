@@ -32,7 +32,7 @@ public class ActionBudget {
      * @throws ActionLimitReachedException si toutes les actions ont été utilisées
      */
     public void ensureAvailable() throws ActionLimitReachedException {
-        if (getRemaining() == 0) {
+        if (this.getRemaining() == 0) {
             throw new ActionLimitReachedException("Le Père Noël a utilisé ses " + maxActions
                     + " actions : passez à l'unité de temps suivante.");
         }
@@ -44,28 +44,28 @@ public class ActionBudget {
      * @throws ActionLimitReachedException si toutes les actions ont été utilisées
      */
     public void consume() throws ActionLimitReachedException {
-        ensureAvailable();
-        usedActions++;
+        this.ensureAvailable();
+        this.usedActions++;
     }
 
     /**
      * Redonne toutes ses actions au Père Noël.
      */
     public void reset() {
-        usedActions = 0;
+        this.usedActions = 0;
     }
 
     /**
      * @return le nombre d'actions restantes
      */
     public int getRemaining() {
-        return maxActions - usedActions;
+        return this.maxActions - this.usedActions;
     }
 
     /**
      * @return le nombre d'actions par unité de temps
      */
     public int getMaxActions() {
-        return maxActions;
+        return this.maxActions;
     }
 }

@@ -20,7 +20,9 @@ import fr.univamu.iut.santavillage.model.resident.Werewolf;
  */
 public enum Santa {
 
-    /** L'unique Père Noël. */
+    /**
+     * L'unique Père Noël.
+     */
     INSTANCE;
 
     /**

@@ -42,11 +42,17 @@ import fr.univamu.iut.santavillage.simulation.event.SoundEvent;
  */
 public class SimulationEngine implements AutoCloseable {
 
-    /** Durée simulée d'une unité de temps. */
+    /**
+     * Durée simulée d'une unité de temps.
+     */
     public static final Duration TURN_DURATION = Duration.ofHours(1);
-    /** Nombre d'unités de temps de préparation avant que la tournée puisse partir. */
+    /**
+     * Nombre d'unités de temps de préparation avant que la tournée puisse partir.
+     */
     public static final int PREPARATION_TURNS = 20;
-    /** Nombre de comptes rendus conservés dans l'historique. */
+    /**
+     * Nombre de comptes rendus conservés dans l'historique.
+     */
     public static final int HISTORY_SIZE = 20;
 
     private final Village village;
@@ -98,7 +104,7 @@ public class SimulationEngine implements AutoCloseable {
         this.winThreshold = difficulty.winThreshold(initialMagic);
         this.loseThreshold = difficulty.loseThreshold(initialMagic);
         this.status = GameStatus.RUNNING;
-        clockTower.recordMagic(initialMagic);
+        this.clockTower.recordMagic(initialMagic);
     }
 
     /**
@@ -115,7 +121,7 @@ public class SimulationEngine implements AutoCloseable {
      * @param listener observateur
      */
     public void addListener(SimulationListener listener) {
-        listeners.add(Objects.requireNonNull(listener));
+        this.listeners.add(Objects.requireNonNull(listener));
     }
 
     /**
@@ -124,7 +130,7 @@ public class SimulationEngine implements AutoCloseable {
      * @param listener observateur
      */
     public void removeListener(SimulationListener listener) {
-        listeners.remove(listener);
+        this.listeners.remove(listener);
     }
 
     /**
@@ -134,29 +140,29 @@ public class SimulationEngine implements AutoCloseable {
      * @throws IllegalStateException si la partie est déjà terminée
      */
     public synchronized TurnReport step() {
-        if (status.isOver()) {
+        if (this.status.isOver()) {
             throw new IllegalStateException("La partie est terminée : " + status);
         }
-        turn++;
+        this.turn++;
         List<String> log = new ArrayList<>();
         EventContext context = new EventContext(clockTower.getDay(), random.split());
-        for (SimulationEvent event : events) {
-            log.addAll(event.apply(village, context));
+        for (SimulationEvent event : this.events) {
+            log.addAll(event.apply(this.village, context));
         }
-        log.addAll(runBuildingActivitiesInParallel());
-        for (Resident resident : village.getAllResidents()) {
+        log.addAll(this.runBuildingActivitiesInParallel());
+        for (Resident resident : this.village.getAllResidents()) {
             resident.passTime();
         }
-        clockTower.advance(TURN_DURATION);
-        int totalMagic = village.getTotalMagic();
-        clockTower.recordMagic(totalMagic);
-        status = computeStatus(totalMagic);
+        this.clockTower.advance(TURN_DURATION);
+        int totalMagic = this.village.getTotalMagic();
+        this.clockTower.recordMagic(totalMagic);
+        this.status = this.computeStatus(totalMagic);
         TurnReport report = new TurnReport(turn, clockTower.tellTime(), log, totalMagic, status);
-        if (history.size() == HISTORY_SIZE) {
-            history.removeFirst();
+        if (this.history.size() == HISTORY_SIZE) {
+            this.history.removeFirst();
         }
-        history.addLast(report);
-        for (SimulationListener listener : listeners) {
+        this.history.addLast(report);
+        for (SimulationListener listener : this.listeners) {
             listener.onTurnCompleted(report);
         }
         return report;
@@ -164,14 +170,14 @@ public class SimulationEngine implements AutoCloseable {
 
     private List<String> runBuildingActivitiesInParallel() {
         List<Callable<List<String>>> tasks = new ArrayList<>();
-        for (Building building : village.getHostingBuildings()) {
+        for (Building building : this.village.getHostingBuildings()) {
             // Chaque bâtiment reçoit son propre générateur : pas de contention entre les fils.
-            SplittableRandom buildingRandom = random.split();
+            SplittableRandom buildingRandom = this.random.split();
             tasks.add(() -> building.runActivities(buildingRandom));
         }
         List<String> log = new ArrayList<>();
         try {
-            for (Future<List<String>> future : executor.invokeAll(tasks)) {
+            for (Future<List<String>> future : this.executor.invokeAll(tasks)) {
                 log.addAll(future.get());
             }
         } catch (InterruptedException e) {
@@ -184,11 +190,11 @@ public class SimulationEngine implements AutoCloseable {
     }
 
     private GameStatus computeStatus(int totalMagic) {
-        if (totalMagic >= winThreshold && turn >= PREPARATION_TURNS) {
+        if (totalMagic >= this.winThreshold && this.turn >= PREPARATION_TURNS) {
             return GameStatus.WON;
         }
-        boolean noHumanoidLeft = village.getAllResidents().stream().noneMatch(Resident::isHumanoid);
-        if (totalMagic <= loseThreshold || noHumanoidLeft) {
+        boolean noHumanoidLeft = this.village.getAllResidents().stream().noneMatch(Resident::isHumanoid);
+        if (totalMagic <= this.loseThreshold || noHumanoidLeft) {
             return GameStatus.LOST;
         }
         return GameStatus.RUNNING;
@@ -198,42 +204,42 @@ public class SimulationEngine implements AutoCloseable {
      * @return l'état de la partie
      */
     public synchronized GameStatus getStatus() {
-        return status;
+        return this.status;
     }
 
     /**
      * @return le numéro de la dernière unité de temps simulée
      */
     public synchronized int getTurn() {
-        return turn;
+        return this.turn;
     }
 
     /**
      * @return les derniers comptes rendus, du plus ancien au plus récent
      */
     public synchronized List<TurnReport> getHistory() {
-        return List.copyOf(history);
+        return List.copyOf(this.history);
     }
 
     /**
      * @return la magie totale à atteindre pour gagner
      */
     public int getWinThreshold() {
-        return winThreshold;
+        return this.winThreshold;
     }
 
     /**
      * @return la magie totale en dessous de laquelle la partie est perdue
      */
     public int getLoseThreshold() {
-        return loseThreshold;
+        return this.loseThreshold;
     }
 
     /**
      * @return le village simulé
      */
     public Village getVillage() {
-        return village;
+        return this.village;
     }
 
     /**
@@ -241,6 +247,6 @@ public class SimulationEngine implements AutoCloseable {
      */
     @Override
     public void close() {
-        executor.shutdownNow();
+        this.executor.shutdownNow();
     }
 }

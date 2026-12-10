@@ -26,14 +26,22 @@ import fr.univamu.iut.santavillage.util.sort.SortAlgorithm;
  */
 public class Pack implements Iterable<Werewolf> {
 
-    /** Un adulte dont la force est inférieure à ce ratio de la force moyenne est déclaré ω. */
+    /**
+     * Un adulte dont la force est inférieure à ce ratio de la force moyenne est déclaré ω.
+     */
     public static final double OMEGA_STRENGTH_RATIO = 0.6;
-    /** Facteur de domination en dessous duquel un lycanthrope perd naturellement un rang. */
+    /**
+     * Facteur de domination en dessous duquel un lycanthrope perd naturellement un rang.
+     */
     public static final int DEMOTION_THRESHOLD = -2;
-    /** Nombre de lycanthropes partageant un même rang ordinaire lors de la création d'une hiérarchie. */
+    /**
+     * Nombre de lycanthropes partageant un même rang ordinaire lors de la création d'une hiérarchie.
+     */
     public static final int MEMBERS_PER_RANK = 2;
 
-    /** Ordre hiérarchique : rang croissant, puis niveau décroissant. */
+    /**
+     * Ordre hiérarchique : rang croissant, puis niveau décroissant.
+     */
     public static final Comparator<Werewolf> HIERARCHY_ORDER = Comparator
             .comparing((Werewolf werewolf) -> werewolf.getRank() == null ? Rank.OMEGA : werewolf.getRank())
             .thenComparing(Comparator.comparingInt(Werewolf::getLevel).reversed());
@@ -85,32 +93,32 @@ public class Pack implements Iterable<Werewolf> {
      */
     public void createHierarchy(Collection<Werewolf> werewolves) {
         for (Werewolf member : new ArrayList<>(members)) {
-            release(member);
+            this.release(member);
         }
-        alphaCouple = null;
+        this.alphaCouple = null;
         for (Werewolf werewolf : werewolves) {
-            enroll(werewolf);
+            this.enroll(werewolf);
         }
-        Optional<Werewolf> alphaMale = strongestAdult(Sex.MALE);
-        Optional<Werewolf> alphaFemale = strongestAdult(Sex.FEMALE);
+        Optional<Werewolf> alphaMale = this.strongestAdult(Sex.MALE);
+        Optional<Werewolf> alphaFemale = this.strongestAdult(Sex.FEMALE);
         alphaMale.ifPresent(male -> male.setRank(Rank.ALPHA));
         alphaFemale.ifPresent(female -> female.setRank(Rank.ALPHA));
         if (alphaMale.isPresent() && alphaFemale.isPresent()) {
-            alphaCouple = new AlphaCouple(alphaMale.get(), alphaFemale.get());
+            this.alphaCouple = new AlphaCouple(alphaMale.get(), alphaFemale.get());
         }
         for (Sex sex : Sex.values()) {
             List<Werewolf> others = new ArrayList<>();
-            for (Werewolf member : members) {
+            for (Werewolf member : this.members) {
                 if (member.getSex() == sex && member.getRank() != Rank.ALPHA) {
                     others.add(member);
                 }
             }
-            sorter.sort(others, Comparator.comparingInt(Werewolf::getLevel).reversed());
+            this.sorter.sort(others, Comparator.comparingInt(Werewolf::getLevel).reversed());
             for (int position = 0; position < others.size(); position++) {
                 others.get(position).setRank(Rank.ordinaryRank(position / MEMBERS_PER_RANK));
             }
         }
-        declareOmegas();
+        this.declareOmegas();
     }
 
     /**
@@ -120,21 +128,21 @@ public class Pack implements Iterable<Werewolf> {
      * @param werewolf lycanthrope à ajouter
      */
     public void add(Werewolf werewolf) {
-        if (members.contains(werewolf)) {
+        if (this.members.contains(werewolf)) {
             return;
         }
         Rank lowest = null;
-        for (Werewolf member : members) {
+        for (Werewolf member : this.members) {
             Rank rank = member.getRank();
             if (member.getSex() == werewolf.getSex() && rank != null && rank != Rank.OMEGA
                     && (lowest == null || lowest.dominates(rank))) {
                 lowest = rank;
             }
         }
-        enroll(werewolf);
+        this.enroll(werewolf);
         werewolf.setRank(lowest == null || lowest == Rank.ALPHA ? Rank.BETA : lowest);
-        if (alphaCouple == null) {
-            reorganizeAlphaCouple();
+        if (this.alphaCouple == null) {
+            this.reorganizeAlphaCouple();
         }
     }
 
@@ -146,13 +154,13 @@ public class Pack implements Iterable<Werewolf> {
      * @return {@code true} s'il faisait partie de la meute
      */
     public boolean remove(Werewolf werewolf) {
-        if (!members.contains(werewolf)) {
+        if (!this.members.contains(werewolf)) {
             return false;
         }
         boolean wasAlpha = werewolf.getRank() == Rank.ALPHA;
-        release(werewolf);
+        this.release(werewolf);
         if (wasAlpha) {
-            reorganizeAlphaCouple();
+            this.reorganizeAlphaCouple();
         }
         return true;
     }
@@ -165,22 +173,22 @@ public class Pack implements Iterable<Werewolf> {
      * @param male nouveau mâle α (membre adulte de la meute)
      */
     public void formAlphaCouple(Werewolf male) {
-        if (!members.contains(male) || male.getSex() != Sex.MALE || !male.isAdult()) {
+        if (!this.members.contains(male) || male.getSex() != Sex.MALE || !male.isAdult()) {
             throw new IllegalArgumentException(male.getName() + " ne peut pas devenir mâle α de la meute " + name + ".");
         }
         // Tout autre mâle encore α (ancien conjoint non dominé, vieux mâle α…) devient β.
-        for (Werewolf member : members) {
+        for (Werewolf member : this.members) {
             if (member != male && member.getSex() == Sex.MALE && member.getRank() == Rank.ALPHA) {
                 member.setRank(Rank.BETA);
             }
         }
         Rank formerConsortRank = Rank.BETA;
-        if (alphaCouple != null && alphaCouple.male() != male && alphaCouple.male().getRank() != null) {
-            formerConsortRank = alphaCouple.male().getRank();
+        if (this.alphaCouple != null && this.alphaCouple.male() != male && this.alphaCouple.male().getRank() != null) {
+            formerConsortRank = this.alphaCouple.male().getRank();
         }
         male.setRank(Rank.ALPHA);
-        Optional<Werewolf> female = highestLevelAdult(Sex.FEMALE);
-        for (Werewolf member : members) {
+        Optional<Werewolf> female = this.highestLevelAdult(Sex.FEMALE);
+        for (Werewolf member : this.members) {
             if (member.getSex() == Sex.FEMALE && member.getRank() == Rank.ALPHA
                     && female.map(chosen -> chosen != member).orElse(true)) {
                 // Une femelle déchue prend le même rang que son ancien conjoint.
@@ -188,7 +196,7 @@ public class Pack implements Iterable<Werewolf> {
             }
         }
         female.ifPresent(chosen -> chosen.setRank(Rank.ALPHA));
-        alphaCouple = female.map(chosen -> new AlphaCouple(male, chosen)).orElse(null);
+        this.alphaCouple = female.map(chosen -> new AlphaCouple(male, chosen)).orElse(null);
     }
 
     // ------------------------------------------------------------------
@@ -209,7 +217,7 @@ public class Pack implements Iterable<Werewolf> {
      * @return l'issue de la tentative
      */
     public DominationOutcome attemptDomination(Werewolf aggressor, Werewolf target, List<Howl> howls) {
-        if (aggressor == target || !members.contains(aggressor) || !members.contains(target)
+        if (aggressor == target || !this.members.contains(aggressor) || !this.members.contains(target)
                 || aggressor.getSex() != target.getSex() || !aggressor.canHowl() || !target.canHowl()) {
             return DominationOutcome.NOT_ATTEMPTED;
         }
@@ -229,7 +237,7 @@ public class Pack implements Iterable<Werewolf> {
                 aggressor.setRank(target.getRank());
                 target.setRank(aggressorRank);
                 if (targetIsAlphaMale) {
-                    formAlphaCouple(aggressor);
+                    this.formAlphaCouple(aggressor);
                 }
             }
             return DominationOutcome.SUCCESS;
@@ -248,13 +256,13 @@ public class Pack implements Iterable<Werewolf> {
      */
     public List<Werewolf> decreaseRanksNaturally() {
         List<Werewolf> demoted = new ArrayList<>();
-        for (Werewolf member : members) {
+        for (Werewolf member : this.members) {
             Rank rank = member.getRank();
             if (rank == null || rank == Rank.ALPHA || rank == Rank.OMEGA
                     || member.getDominationFactor() >= DEMOTION_THRESHOLD) {
                 continue;
             }
-            if (countWithRank(member.getSex(), rank) > 1 && rank.lower() != rank) {
+            if (this.countWithRank(member.getSex(), rank) > 1 && rank.lower() != rank) {
                 member.setRank(rank.lower());
                 member.resetDomination();
                 demoted.add(member);
@@ -271,11 +279,11 @@ public class Pack implements Iterable<Werewolf> {
      */
     public List<Werewolf> declareOmegas() {
         List<Werewolf> declared = new ArrayList<>();
-        if (members.isEmpty()) {
+        if (this.members.isEmpty()) {
             return declared;
         }
-        double averageStrength = members.stream().mapToInt(Werewolf::getStrength).average().orElse(0);
-        for (Werewolf member : members) {
+        double averageStrength = this.members.stream().mapToInt(Werewolf::getStrength).average().orElse(0);
+        for (Werewolf member : this.members) {
             if (member.isAdult() && member.getRank() != Rank.ALPHA && member.getRank() != Rank.OMEGA
                     && member.getStrength() < averageStrength * OMEGA_STRENGTH_RATIO) {
                 member.setRank(Rank.OMEGA);
@@ -294,16 +302,16 @@ public class Pack implements Iterable<Werewolf> {
      * @return les jeunes nés et accueillis
      */
     public List<Werewolf> reproduce(RandomGenerator random) {
-        if (alphaCouple == null || !alphaCouple.male().isAlive() || !alphaCouple.female().isAlive()) {
+        if (this.alphaCouple == null || !this.alphaCouple.male().isAlive() || !this.alphaCouple.female().isAlive()) {
             return List.of();
         }
-        boolean hasBeta = members.stream().anyMatch(member -> member.getRank() == Rank.BETA);
+        boolean hasBeta = this.members.stream().anyMatch(member -> member.getRank() == Rank.BETA);
         Rank youngRank = hasBeta ? Rank.GAMMA : Rank.BETA;
         List<Werewolf> born = new ArrayList<>();
-        for (Werewolf young : alphaCouple.reproduce(random)) {
+        for (Werewolf young : this.alphaCouple.reproduce(random)) {
             try {
-                territory.welcome(young);
-                enroll(young);
+                this.territory.welcome(young);
+                this.enroll(young);
                 young.setRank(youngRank);
                 born.add(young);
             } catch (VillageException e) {
@@ -321,7 +329,7 @@ public class Pack implements Iterable<Werewolf> {
      */
     public List<Werewolf> removeDeadMembers() {
         List<Werewolf> removed = new ArrayList<>();
-        Iterator<Werewolf> iterator = members.iterator();
+        Iterator<Werewolf> iterator = this.members.iterator();
         while (iterator.hasNext()) {
             Werewolf member = iterator.next();
             if (!member.isAlive()) {
@@ -329,7 +337,7 @@ public class Pack implements Iterable<Werewolf> {
             }
         }
         for (Werewolf dead : removed) {
-            remove(dead);
+            this.remove(dead);
         }
         return removed;
     }
@@ -343,7 +351,7 @@ public class Pack implements Iterable<Werewolf> {
      */
     public List<Werewolf> getMembersByHierarchy() {
         List<Werewolf> sorted = new ArrayList<>(members);
-        sorter.sort(sorted, HIERARCHY_ORDER);
+        this.sorter.sort(sorted, HIERARCHY_ORDER);
         return sorted;
     }
 
@@ -351,21 +359,21 @@ public class Pack implements Iterable<Werewolf> {
      * @return les membres (vue non modifiable)
      */
     public List<Werewolf> getMembers() {
-        return Collections.unmodifiableList(members);
+        return Collections.unmodifiableList(this.members);
     }
 
     /**
      * @return le nombre de membres
      */
     public int size() {
-        return members.size();
+        return this.members.size();
     }
 
     /**
      * @return {@code true} si la meute n'a plus de membre
      */
     public boolean isEmpty() {
-        return members.isEmpty();
+        return this.members.isEmpty();
     }
 
     /**
@@ -373,14 +381,14 @@ public class Pack implements Iterable<Werewolf> {
      * @return {@code true} s'il appartient à la meute
      */
     public boolean contains(Werewolf werewolf) {
-        return members.contains(werewolf);
+        return this.members.contains(werewolf);
     }
 
     /**
      * @return le couple α, s'il est constitué
      */
     public Optional<AlphaCouple> getAlphaCouple() {
-        return Optional.ofNullable(alphaCouple);
+        return Optional.ofNullable(this.alphaCouple);
     }
 
     /**
@@ -388,41 +396,41 @@ public class Pack implements Iterable<Werewolf> {
      * @return le lycanthrope α de ce sexe, s'il existe
      */
     public Optional<Werewolf> currentAlpha(Sex sex) {
-        return members.stream().filter(member -> member.getSex() == sex && member.getRank() == Rank.ALPHA).findFirst();
+        return this.members.stream().filter(member -> member.getSex() == sex && member.getRank() == Rank.ALPHA).findFirst();
     }
 
     /**
      * @return les lycanthropes ω de la meute
      */
     public List<Werewolf> getOmegas() {
-        return members.stream().filter(member -> member.getRank() == Rank.OMEGA).toList();
+        return this.members.stream().filter(member -> member.getRank() == Rank.OMEGA).toList();
     }
 
     /**
      * @return le nom de la meute
      */
     public String getName() {
-        return name;
+        return this.name;
     }
 
     /**
      * @return l'enclos de la meute
      */
     public Enclosure getTerritory() {
-        return territory;
+        return this.territory;
     }
 
     @Override
     public Iterator<Werewolf> iterator() {
-        return getMembers().iterator();
+        return this.getMembers().iterator();
     }
 
     /**
      * @return les caractéristiques de la meute
      */
     public String describe() {
-        return String.format("Meute %s (%s) : %d membre(s), %s", name, territory.getName(), members.size(),
-                alphaCouple == null ? "pas de couple α" : alphaCouple.describe());
+        return String.format("Meute %s (%s) : %d membre(s), %s", this.name, this.territory.getName(), this.members.size(),
+                this.alphaCouple == null ? "pas de couple α" : this.alphaCouple.describe());
     }
 
     /**
@@ -430,7 +438,7 @@ public class Pack implements Iterable<Werewolf> {
      */
     public String describeMembers() {
         StringBuilder text = new StringBuilder(describe()).append(System.lineSeparator());
-        for (Werewolf member : getMembersByHierarchy()) {
+        for (Werewolf member : this.getMembersByHierarchy()) {
             text.append("  ").append(member.describe()).append(System.lineSeparator());
         }
         return text.toString();
@@ -438,7 +446,7 @@ public class Pack implements Iterable<Werewolf> {
 
     @Override
     public String toString() {
-        return name;
+        return this.name;
     }
 
     // ------------------------------------------------------------------
@@ -449,41 +457,41 @@ public class Pack implements Iterable<Werewolf> {
         if (werewolf.getPack() != null && werewolf.getPack() != this) {
             werewolf.getPack().remove(werewolf);
         }
-        if (!members.contains(werewolf)) {
-            members.add(werewolf);
+        if (!this.members.contains(werewolf)) {
+            this.members.add(werewolf);
         }
         werewolf.setPack(this);
     }
 
     private void release(Werewolf werewolf) {
-        members.remove(werewolf);
+        this.members.remove(werewolf);
         werewolf.setPack(null);
         werewolf.setRank(null);
-        if (alphaCouple != null && (alphaCouple.male() == werewolf || alphaCouple.female() == werewolf)) {
-            alphaCouple = null;
+        if (this.alphaCouple != null && (this.alphaCouple.male() == werewolf || this.alphaCouple.female() == werewolf)) {
+            this.alphaCouple = null;
         }
     }
 
     private void reorganizeAlphaCouple() {
-        Optional<Werewolf> male = currentAlpha(Sex.MALE).filter(Werewolf::isAdult).or(() -> strongestAdult(Sex.MALE));
+        Optional<Werewolf> male = this.currentAlpha(Sex.MALE).filter(Werewolf::isAdult).or(() -> this.strongestAdult(Sex.MALE));
         if (male.isPresent()) {
-            formAlphaCouple(male.get());
+            this.formAlphaCouple(male.get());
         } else {
-            alphaCouple = null;
+            this.alphaCouple = null;
         }
     }
 
     private Optional<Werewolf> strongestAdult(Sex sex) {
-        return members.stream().filter(member -> member.getSex() == sex && member.isAdult())
+        return this.members.stream().filter(member -> member.getSex() == sex && member.isAdult())
                 .max(Comparator.comparingInt(Werewolf::getStrength));
     }
 
     private Optional<Werewolf> highestLevelAdult(Sex sex) {
-        return members.stream().filter(member -> member.getSex() == sex && member.isAdult())
+        return this.members.stream().filter(member -> member.getSex() == sex && member.isAdult())
                 .max(Comparator.comparingInt(Werewolf::getLevel));
     }
 
     private long countWithRank(Sex sex, Rank rank) {
-        return members.stream().filter(member -> member.getSex() == sex && member.getRank() == rank).count();
+        return this.members.stream().filter(member -> member.getSex() == sex && member.getRank() == rank).count();
     }
 }

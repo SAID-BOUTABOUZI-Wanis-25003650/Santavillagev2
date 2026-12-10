@@ -10,7 +10,9 @@ import fr.univamu.iut.santavillage.exception.ActionNotAllowedException;
  */
 public final class LivingSnowman extends Creature implements FantasticBeing {
 
-    /** Nombre maximal d'unités de temps consécutives supportées en intérieur. */
+    /**
+     * Nombre maximal d'unités de temps consécutives supportées en intérieur.
+     */
     public static final int MAX_INDOOR_TURNS = 3;
 
     private int indoorTurns;
@@ -38,8 +40,8 @@ public final class LivingSnowman extends Creature implements FantasticBeing {
 
     @Override
     public String behaveFantastically() throws ActionNotAllowedException {
-        performOwnActivity(Activity.BEING_FANTASTIC, FANTASTIC_MAGIC_GAIN);
-        return getName() + " fait tourbillonner la neige.";
+        this.performOwnActivity(Activity.BEING_FANTASTIC, FANTASTIC_MAGIC_GAIN);
+        return this.getName() + " fait tourbillonner la neige.";
     }
 
     /**
@@ -51,12 +53,12 @@ public final class LivingSnowman extends Creature implements FantasticBeing {
      * @return {@code true} si le bonhomme de neige vient de fondre
      */
     public boolean spendTurn(boolean indoor) {
-        if (!isAlive()) {
+        if (!this.isAlive()) {
             return false;
         }
-        indoorTurns = indoor ? indoorTurns + 1 : 0;
-        if (indoorTurns > MAX_INDOOR_TURNS) {
-            die();
+        this.indoorTurns = indoor ? this.indoorTurns + 1 : 0;
+        if (this.indoorTurns > MAX_INDOOR_TURNS) {
+            this.die();
             return true;
         }
         return false;
@@ -66,6 +68,6 @@ public final class LivingSnowman extends Creature implements FantasticBeing {
      * @return le nombre d'unités de temps consécutives passées en intérieur
      */
     public int getIndoorTurns() {
-        return indoorTurns;
+        return this.indoorTurns;
     }
 }

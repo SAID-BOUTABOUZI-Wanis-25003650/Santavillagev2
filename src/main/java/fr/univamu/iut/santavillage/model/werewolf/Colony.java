@@ -29,23 +29,41 @@ import fr.univamu.iut.santavillage.util.RandomPicker;
  */
 public class Colony {
 
-    /** Durée (en jours) d'un cycle de saisons des amours. */
+    /**
+     * Durée (en jours) d'un cycle de saisons des amours.
+     */
     public static final int MATING_CYCLE_DAYS = 6;
-    /** Durée (en jours) de la saison des amours au sein d'un cycle. */
+    /**
+     * Durée (en jours) de la saison des amours au sein d'un cycle.
+     */
     public static final int MATING_SEASON_DAYS = 1;
-    /** Probabilité qu'un lycanthrope vieillisse d'un an à chaque unité de temps. */
+    /**
+     * Probabilité qu'un lycanthrope vieillisse d'un an à chaque unité de temps.
+     */
     public static final double AGEING_PROBABILITY = 0.04;
-    /** Âge au-delà duquel un lycanthrope meurt de vieillesse. */
+    /**
+     * Âge au-delà duquel un lycanthrope meurt de vieillesse.
+     */
     public static final int MAX_AGE = 14;
-    /** Probabilité qu'un lycanthrope se transforme en humain à chaque unité de temps. */
+    /**
+     * Probabilité qu'un lycanthrope se transforme en humain à chaque unité de temps.
+     */
     public static final double HUMAN_TRANSFORMATION_PROBABILITY = 0.03;
-    /** Probabilité qu'un ω ou un prétendant α malheureux se disperse. */
+    /**
+     * Probabilité qu'un ω ou un prétendant α malheureux se disperse.
+     */
     public static final double DISPERSAL_PROBABILITY = 0.25;
-    /** Probabilité qu'un membre agresse un ω. */
+    /**
+     * Probabilité qu'un membre agresse un ω.
+     */
     public static final double OMEGA_AGGRESSION_PROBABILITY = 0.3;
-    /** Faim apaisée par une chasse en meute. */
+    /**
+     * Faim apaisée par une chasse en meute.
+     */
     public static final int PACK_HUNT_FOOD = 10;
-    /** Faim apaisée par une chasse en solitaire. */
+    /**
+     * Faim apaisée par une chasse en solitaire.
+     */
     public static final int SOLITARY_HUNT_FOOD = 5;
 
     private final Supplier<? extends Collection<Enclosure>> territories;
@@ -77,14 +95,14 @@ public class Colony {
      * @throws IllegalStateException si une meute occupe déjà cet enclos
      */
     public Pack foundPack(Enclosure territory, Collection<Werewolf> founders) {
-        Pack existing = packsByTerritory.get(territory);
+        Pack existing = this.packsByTerritory.get(territory);
         if (existing != null && !existing.isEmpty()) {
             throw new IllegalStateException("Une meute occupe déjà " + territory.getName() + ".");
         }
-        foundedPacks++;
+        this.foundedPacks++;
         Pack pack = new Pack(PackNames.name(foundedPacks), territory);
         pack.createHierarchy(founders);
-        packsByTerritory.put(territory, pack);
+        this.packsByTerritory.put(territory, pack);
         return pack;
     }
 
@@ -95,17 +113,17 @@ public class Colony {
      * @return les meutes fondées
      */
     public List<Pack> foundNewPacks() {
-        packsByTerritory.values().removeIf(Pack::isEmpty);
+        this.packsByTerritory.values().removeIf(Pack::isEmpty);
         List<Pack> founded = new ArrayList<>();
-        for (Enclosure territory : territories.get()) {
-            if (packsByTerritory.containsKey(territory)) {
+        for (Enclosure territory : this.territories.get()) {
+            if (this.packsByTerritory.containsKey(territory)) {
                 continue;
             }
             List<Werewolf> solitaries = solitariesIn(territory);
             boolean hasMale = solitaries.stream().anyMatch(w -> w.getSex() == Sex.MALE && w.isAdult());
             boolean hasFemale = solitaries.stream().anyMatch(w -> w.getSex() == Sex.FEMALE && w.isAdult());
             if (hasMale && hasFemale) {
-                founded.add(foundPack(territory, solitaries));
+                founded.add(this.foundPack(territory, solitaries));
             }
         }
         return founded;
@@ -116,14 +134,14 @@ public class Colony {
      * @return la meute occupant l'enclos, s'il y en a une
      */
     public Optional<Pack> getPack(Enclosure territory) {
-        return Optional.ofNullable(packsByTerritory.get(territory)).filter(pack -> !pack.isEmpty());
+        return Optional.ofNullable(this.packsByTerritory.get(territory)).filter(pack -> !pack.isEmpty());
     }
 
     /**
      * @return les meutes non vides de la colonie
      */
     public List<Pack> getPacks() {
-        return packsByTerritory.values().stream().filter(pack -> !pack.isEmpty()).toList();
+        return this.packsByTerritory.values().stream().filter(pack -> !pack.isEmpty()).toList();
     }
 
     /**
@@ -131,7 +149,7 @@ public class Colony {
      */
     public List<Werewolf> getAllWerewolves() {
         List<Werewolf> werewolves = new ArrayList<>();
-        for (Enclosure territory : territories.get()) {
+        for (Enclosure territory : this.territories.get()) {
             for (Resident resident : territory.getResidents()) {
                 if (resident instanceof Werewolf werewolf && werewolf.isAlive()) {
                     werewolves.add(werewolf);
@@ -146,14 +164,14 @@ public class Colony {
      */
     public String describeAllWerewolves() {
         StringBuilder text = new StringBuilder();
-        List<Pack> packs = getPacks();
+        List<Pack> packs = this.getPacks();
         if (packs.isEmpty()) {
             text.append("Aucune meute dans la colonie.").append(System.lineSeparator());
         }
         for (Pack pack : packs) {
             text.append(pack.describeMembers());
         }
-        List<Werewolf> solitaries = getAllWerewolves().stream().filter(Werewolf::isSolitary).toList();
+        List<Werewolf> solitaries = this.getAllWerewolves().stream().filter(Werewolf::isSolitary).toList();
         if (!solitaries.isEmpty()) {
             text.append("Solitaires :").append(System.lineSeparator());
             for (Werewolf solitary : solitaries) {
@@ -177,7 +195,7 @@ public class Colony {
     public List<Howl> broadcast(Howl howl) {
         List<Howl> transcript = new ArrayList<>();
         transcript.add(howl);
-        List<? extends HowlListener> listeners = getAllWerewolves();
+        List<? extends HowlListener> listeners = this.getAllWerewolves();
         for (HowlListener listener : listeners) {
             listener.hear(howl).ifPresent(transcript::add);
         }
@@ -208,20 +226,20 @@ public class Colony {
      */
     public List<String> evolve(int day, RandomGenerator random) {
         List<String> log = new ArrayList<>();
-        for (Pack pack : foundNewPacks()) {
+        for (Pack pack : this.foundNewPacks()) {
             log.add("Une nouvelle meute est fondée : " + pack.describe());
         }
         if (isMatingSeason(day)) {
-            reproduceAll(day, random, log);
+            this.reproduceAll(day, random, log);
         }
-        for (Pack pack : getPacks()) {
-            evolveHierarchy(pack, random, log);
+        for (Pack pack : this.getPacks()) {
+            this.evolveHierarchy(pack, random, log);
         }
-        hunt();
-        ageWerewolves(random, log);
-        randomHowl(random, log);
-        transformSomeIntoHumans(random, log);
-        for (Pack pack : packsByTerritory.values()) {
+        this.hunt();
+        this.ageWerewolves(random, log);
+        this.randomHowl(random, log);
+        this.transformSomeIntoHumans(random, log);
+        for (Pack pack : this.packsByTerritory.values()) {
             pack.removeDeadMembers();
         }
         return log;
@@ -229,11 +247,11 @@ public class Colony {
 
     private void reproduceAll(int day, RandomGenerator random, List<String> log) {
         int season = (day - 1) / MATING_CYCLE_DAYS;
-        for (Pack pack : getPacks()) {
-            if (lastMatingSeason.getOrDefault(pack, -1) == season) {
+        for (Pack pack : this.getPacks()) {
+            if (this.lastMatingSeason.getOrDefault(pack, -1) == season) {
                 continue;
             }
-            lastMatingSeason.put(pack, season);
+            this.lastMatingSeason.put(pack, season);
             List<Werewolf> litter = pack.reproduce(random);
             if (!litter.isEmpty()) {
                 log.add("Saison des amours : " + litter.size() + " louveteau(x) né(s) dans la meute " + pack.getName() + ".");
@@ -285,7 +303,7 @@ public class Colony {
      * est plus efficace que la chasse en solitaire.
      */
     private void hunt() {
-        for (Werewolf werewolf : getAllWerewolves()) {
+        for (Werewolf werewolf : this.getAllWerewolves()) {
             if (!werewolf.isResting() && !werewolf.isInHumanForm()) {
                 werewolf.feed(werewolf.isSolitary() ? SOLITARY_HUNT_FOOD : PACK_HUNT_FOOD);
             }
@@ -293,7 +311,7 @@ public class Colony {
     }
 
     private void ageWerewolves(RandomGenerator random, List<String> log) {
-        for (Werewolf werewolf : getAllWerewolves()) {
+        for (Werewolf werewolf : this.getAllWerewolves()) {
             if (!RandomPicker.chance(AGEING_PROBABILITY, random)) {
                 continue;
             }
@@ -307,15 +325,15 @@ public class Colony {
     }
 
     private void randomHowl(RandomGenerator random, List<String> log) {
-        List<Werewolf> howlers = getAllWerewolves().stream().filter(w -> !w.isSolitary() && w.canHowl()).toList();
+        List<Werewolf> howlers = this.getAllWerewolves().stream().filter(w -> !w.isSolitary() && w.canHowl()).toList();
         RandomPicker.pick(howlers, random).flatMap(Werewolf::howlBelonging).ifPresent(howl -> {
-            List<Howl> transcript = broadcast(howl);
+            List<Howl> transcript = this.broadcast(howl);
             log.add(howl.describe() + " : " + (transcript.size() - 1) + " réponse(s).");
         });
     }
 
     private void transformSomeIntoHumans(RandomGenerator random, List<String> log) {
-        for (Werewolf werewolf : getAllWerewolves()) {
+        for (Werewolf werewolf : this.getAllWerewolves()) {
             if (werewolf.isInHumanForm() || !RandomPicker.chance(HUMAN_TRANSFORMATION_PROBABILITY, random)) {
                 continue;
             }

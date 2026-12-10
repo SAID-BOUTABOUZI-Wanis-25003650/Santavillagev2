@@ -71,46 +71,46 @@ public class Village {
      */
     public void addBuilding(Building building) throws VillageException {
         Objects.requireNonNull(building);
-        if (getUsedArea() + building.getArea() > maxArea) {
+        if (this.getUsedArea() + building.getArea() > this.maxArea) {
             throw new VillageException("Pas assez de place pour construire " + building.getName()
                     + String.format(" (%.0f m² disponibles).", maxArea - getUsedArea()));
         }
-        if (findBuilding(building.getName()).isPresent()) {
+        if (this.findBuilding(building.getName()).isPresent()) {
             throw new VillageException("Un bâtiment s'appelle déjà « " + building.getName() + " ».");
         }
-        if ((building instanceof SantaHouse && getSantaHouse().isPresent())
-                || (building instanceof ClockTower && getClockTower().isPresent())) {
+        if ((building instanceof SantaHouse && this.getSantaHouse().isPresent())
+                || (building instanceof ClockTower && this.getClockTower().isPresent())) {
             throw new VillageException(building.getKindName() + " est un bâtiment unique.");
         }
-        buildings.add(building);
+        this.buildings.add(building);
     }
 
     /**
      * @return les bâtiments (vue non modifiable)
      */
     public List<Building> getBuildings() {
-        return Collections.unmodifiableList(buildings);
+        return Collections.unmodifiableList(this.buildings);
     }
 
     /**
      * @return les bâtiments pouvant accueillir des personnages
      */
     public List<Building> getHostingBuildings() {
-        return buildings.stream().filter(Building::canHostResidents).toList();
+        return this.buildings.stream().filter(Building::canHostResidents).toList();
     }
 
     /**
      * @return les enclos du village
      */
     public List<Enclosure> getEnclosures() {
-        return getBuildingsOfType(Enclosure.class);
+        return this.getBuildingsOfType(Enclosure.class);
     }
 
     /**
      * @return les réserves du village
      */
     public List<Storehouse> getStorehouses() {
-        return getBuildingsOfType(Storehouse.class);
+        return this.getBuildingsOfType(Storehouse.class);
     }
 
     /**
@@ -122,7 +122,7 @@ public class Village {
      */
     public <B extends Building> List<B> getBuildingsOfType(Class<B> type) {
         List<B> selected = new ArrayList<>();
-        for (Building building : buildings) {
+        for (Building building : this.buildings) {
             if (type.isInstance(building)) {
                 selected.add(type.cast(building));
             }
@@ -135,28 +135,28 @@ public class Village {
      * @return le bâtiment, s'il existe
      */
     public Optional<Building> findBuilding(String buildingName) {
-        return buildings.stream().filter(building -> building.getName().equalsIgnoreCase(buildingName)).findFirst();
+        return this.buildings.stream().filter(building -> building.getName().equalsIgnoreCase(buildingName)).findFirst();
     }
 
     /**
      * @return la tour de l'horloge, si elle est construite
      */
     public Optional<ClockTower> getClockTower() {
-        return getBuildingsOfType(ClockTower.class).stream().findFirst();
+        return this.getBuildingsOfType(ClockTower.class).stream().findFirst();
     }
 
     /**
      * @return la maison du Père Noël, si elle est construite
      */
     public Optional<SantaHouse> getSantaHouse() {
-        return getBuildingsOfType(SantaHouse.class).stream().findFirst();
+        return this.getBuildingsOfType(SantaHouse.class).stream().findFirst();
     }
 
     /**
      * @return la superficie occupée par les bâtiments
      */
     public double getUsedArea() {
-        return buildings.stream().mapToDouble(Building::getArea).sum();
+        return this.buildings.stream().mapToDouble(Building::getArea).sum();
     }
 
     // ------------------------------------------------------------------
@@ -172,10 +172,10 @@ public class Village {
      *                          ou si le bâtiment refuse le personnage
      */
     public void addResident(Resident resident, Building building) throws VillageException {
-        if (!buildings.contains(building)) {
+        if (!this.buildings.contains(building)) {
             throw new VillageException(building.getName() + " n'appartient pas au village.");
         }
-        if (getResidentCount() >= maxCapacity) {
+        if (this.getResidentCount() >= this.maxCapacity) {
             throw new VillageException("Le village a atteint sa capacité maximale (" + maxCapacity + ").");
         }
         building.welcome(resident);
@@ -186,7 +186,7 @@ public class Village {
      */
     public List<Resident> getAllResidents() {
         List<Resident> residents = new ArrayList<>();
-        for (Building building : buildings) {
+        for (Building building : this.buildings) {
             for (Resident resident : building.getResidents()) {
                 if (resident.isAlive()) {
                     residents.add(resident);
@@ -200,7 +200,7 @@ public class Village {
      * @return le nombre de personnages présents dans le village
      */
     public int getResidentCount() {
-        return getAllResidents().size();
+        return this.getAllResidents().size();
     }
 
     /**
@@ -208,7 +208,7 @@ public class Village {
      * @return le bâtiment dans lequel se trouve le personnage, s'il y est
      */
     public Optional<Building> findBuildingOf(Resident resident) {
-        return buildings.stream().filter(building -> building.getResidents().contains(resident)).findFirst();
+        return this.buildings.stream().filter(building -> building.getResidents().contains(resident)).findFirst();
     }
 
     /**
@@ -217,7 +217,7 @@ public class Village {
      * @throws ResidentNotFoundException si aucun personnage n'a cet identifiant
      */
     public Resident findResident(int id) throws ResidentNotFoundException {
-        return getAllResidents().stream().filter(resident -> resident.getId() == id).findFirst()
+        return this.getAllResidents().stream().filter(resident -> resident.getId() == id).findFirst()
                 .orElseThrow(() -> new ResidentNotFoundException("Aucun personnage n'a l'identifiant " + id + "."));
     }
 
@@ -225,7 +225,7 @@ public class Village {
      * @return la magie de Noël totale du village (la magie des enfants compte double)
      */
     public int getTotalMagic() {
-        return getAllResidents().stream().mapToInt(Resident::getMagicContribution).sum();
+        return this.getAllResidents().stream().mapToInt(Resident::getMagicContribution).sum();
     }
 
     /**
@@ -235,7 +235,7 @@ public class Village {
      * @return les personnages classés
      */
     public List<Resident> getRanking(SortAlgorithm algorithm) {
-        List<Resident> ranking = getAllResidents();
+        List<Resident> ranking = this.getAllResidents();
         algorithm.sort(ranking, Comparator.naturalOrder());
         return ranking;
     }
@@ -246,8 +246,8 @@ public class Village {
     public String describeAllResidents() {
         StringBuilder text = new StringBuilder();
         text.append(String.format("%s : %d personnage(s) sur %d places, magie de Noël totale %d%n",
-                name, getResidentCount(), maxCapacity, getTotalMagic()));
-        for (Building building : getHostingBuildings()) {
+                this.name, this.getResidentCount(), this.maxCapacity, this.getTotalMagic()));
+        for (Building building : this.getHostingBuildings()) {
             text.append(building.describe());
         }
         return text.toString();
@@ -258,7 +258,7 @@ public class Village {
      */
     public String describe() {
         return String.format("%s — superficie %.0f / %.0f m², %d bâtiment(s), %d / %d personnage(s)",
-                name, getUsedArea(), maxArea, buildings.size(), getResidentCount(), maxCapacity);
+                this.name, this.getUsedArea(), this.maxArea, this.buildings.size(), this.getResidentCount(), this.maxCapacity);
     }
 
     // ------------------------------------------------------------------
@@ -269,34 +269,34 @@ public class Village {
      * @return le nom du village
      */
     public String getName() {
-        return name;
+        return this.name;
     }
 
     /**
      * @return le Père Noël
      */
     public Santa getSanta() {
-        return santa;
+        return this.santa;
     }
 
     /**
      * @return la superficie maximale
      */
     public double getMaxArea() {
-        return maxArea;
+        return this.maxArea;
     }
 
     /**
      * @return la capacité d'accueil maximale
      */
     public int getMaxCapacity() {
-        return maxCapacity;
+        return this.maxCapacity;
     }
 
     /**
      * @return la colonie de lycanthropes
      */
     public Colony getColony() {
-        return colony;
+        return this.colony;
     }
 }

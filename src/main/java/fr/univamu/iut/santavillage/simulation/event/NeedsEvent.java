@@ -15,9 +15,13 @@ import fr.univamu.iut.santavillage.util.RandomPicker;
  */
 public class NeedsEvent implements SimulationEvent {
 
-    /** Probabilité qu'un personnage soit affecté. */
+    /**
+     * Probabilité qu'un personnage soit affecté.
+     */
     public static final double PROBABILITY = 0.25;
-    /** Intensité maximale d'un effet. */
+    /**
+     * Intensité maximale d'un effet.
+     */
     public static final int MAX_AMOUNT = 12;
 
     @Override

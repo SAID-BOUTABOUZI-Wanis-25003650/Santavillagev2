@@ -99,7 +99,7 @@ public abstract class Building {
      * @return {@code true} si le bâtiment peut accueillir des personnages
      */
     public boolean canHostResidents() {
-        return capacity > 0;
+        return this.capacity > 0;
     }
 
     /**
@@ -120,8 +120,8 @@ public abstract class Building {
      * Salit le bâtiment selon son taux de salissure.
      */
     public void getDirty() {
-        if (requiresMaintenance()) {
-            cleanliness = cleanliness.degrade(getDirtinessRate());
+        if (this.requiresMaintenance()) {
+            this.cleanliness = this.cleanliness.degrade(this.getDirtinessRate());
         }
     }
 
@@ -131,37 +131,37 @@ public abstract class Building {
      * @throws MaintenanceNotPossibleException si l'entretien est impossible
      */
     public void maintain() throws MaintenanceNotPossibleException {
-        if (!requiresMaintenance()) {
+        if (!this.requiresMaintenance()) {
             throw new MaintenanceNotPossibleException(name + " ne nécessite pas d'entretien.");
         }
-        if (!cleanliness.isDirty()) {
+        if (!this.cleanliness.isDirty()) {
             throw new MaintenanceNotPossibleException(name + " n'est pas sale (propreté " + cleanliness + ").");
         }
-        if (getResidentCount() > 0) {
+        if (this.getResidentCount() > 0) {
             throw new MaintenanceNotPossibleException(name + " doit être vide pour être entretenu.");
         }
-        cleanliness = Cleanliness.GOOD;
+        this.cleanliness = Cleanliness.GOOD;
     }
 
     /**
      * @return {@code true} si le bâtiment est sale et vide, donc entretenable
      */
     public boolean canBeMaintained() {
-        return requiresMaintenance() && cleanliness.isDirty() && getResidentCount() == 0;
+        return this.requiresMaintenance() && this.cleanliness.isDirty() && this.getResidentCount() == 0;
     }
 
     /**
      * @return le nombre de personnages présents
      */
     public int getResidentCount() {
-        return getResidents().size();
+        return this.getResidents().size();
     }
 
     /**
      * @return {@code true} si la capacité d'accueil est atteinte
      */
     public boolean isFull() {
-        return getResidentCount() >= capacity;
+        return this.getResidentCount() >= this.capacity;
     }
 
     /**
@@ -169,7 +169,7 @@ public abstract class Building {
      */
     public int getTotalMagic() {
         int total = 0;
-        for (Resident resident : getResidents()) {
+        for (Resident resident : this.getResidents()) {
             total += resident.getMagicContribution();
         }
         return total;
@@ -179,35 +179,35 @@ public abstract class Building {
      * @return le nom du bâtiment
      */
     public String getName() {
-        return name;
+        return this.name;
     }
 
     /**
      * @return la superficie en m²
      */
     public double getArea() {
-        return area;
+        return this.area;
     }
 
     /**
      * @return la capacité d'accueil
      */
     public int getCapacity() {
-        return capacity;
+        return this.capacity;
     }
 
     /**
      * @return {@code true} si le bâtiment est ouvert (en plein air)
      */
     public boolean isOpen() {
-        return open;
+        return this.open;
     }
 
     /**
      * @return le degré de propreté
      */
     public Cleanliness getCleanliness() {
-        return cleanliness;
+        return this.cleanliness;
     }
 
     /**
@@ -224,12 +224,12 @@ public abstract class Building {
      */
     public String describe() {
         StringBuilder text = new StringBuilder();
-        text.append(String.format("%s [%s]%n", name, getKindName()));
+        text.append(String.format("%s [%s]%n", this.name, this.getKindName()));
         text.append(String.format("  superficie : %.0f m² | %s | propreté : %s%n",
-                area, open ? "ouvert" : "fermé", requiresMaintenance() ? cleanliness : "sans entretien"));
-        if (canHostResidents()) {
-            text.append(String.format("  occupation : %d / %d%n", getResidentCount(), capacity));
-            for (Resident resident : getResidents()) {
+                this.area, this.open ? "ouvert" : "fermé", this.requiresMaintenance() ? this.cleanliness : "sans entretien"));
+        if (this.canHostResidents()) {
+            text.append(String.format("  occupation : %d / %d%n", this.getResidentCount(), this.capacity));
+            for (Resident resident : this.getResidents()) {
                 text.append("    ").append(resident.describe()).append(System.lineSeparator());
             }
         }
@@ -238,6 +238,6 @@ public abstract class Building {
 
     @Override
     public String toString() {
-        return name;
+        return this.name;
     }
 }

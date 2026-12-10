@@ -45,7 +45,7 @@ public enum Rank {
      * @return {@code true} si ce rang domine strictement l'autre
      */
     public boolean dominates(Rank other) {
-        return ordinal() < other.ordinal();
+        return this.ordinal() < other.ordinal();
     }
 
     /**
@@ -56,7 +56,7 @@ public enum Rank {
      */
     public Rank lower() {
         Rank[] ranks = values();
-        int next = ordinal() + 1;
+        int next = this.ordinal() + 1;
         return next < OMEGA.ordinal() ? ranks[next] : this;
     }
 
@@ -75,11 +75,11 @@ public enum Rank {
      * @return la lettre grecque du rang
      */
     public char getLetter() {
-        return letter;
+        return this.letter;
     }
 
     @Override
     public String toString() {
-        return String.valueOf(letter);
+        return String.valueOf(this.letter);
     }
 }
